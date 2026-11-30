@@ -1,0 +1,13 @@
+# Only HI03H11_L01_S01/ is served (vercel.json outputDirectory). Everything below is dev-side.
+_tools/
+_masters/
+_backup/
+.vscode/
+**/__pycache__/
+*.py
+*.md
+*.xlsx
+*.pdf
+.DS_Store
+Thumbs.db
+~$*

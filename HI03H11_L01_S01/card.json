@@ -1,0 +1,1592 @@
+{
+ "version": "0.1",
+ "skill_code": "HI03H11_L01_S01",
+ "lo_code": "HI03H11_L01",
+ "grade": "03",
+ "attribute": "H11",
+ "skill_type": "CORE",
+ "part_label": "",
+ "medium": "hi",
+ "title": {
+  "hi": "बिन्दु और चंद्र बिन्दु",
+  "en": "Bindu & Chandrabindu (anusvar / anunasik)"
+ },
+ "subtitle_hi": "",
+ "theme": "toybox",
+ "skill_description_hi": "अनुस्वार (ं) और अनुनासिक (ँ) वाले शब्द पढ़ता और पहचानता है।",
+ "landing_audio": "vo_landing",
+ "landing_hero": {
+  "kind": "matra_train",
+  "matras": [
+   "ं",
+   "ँ"
+  ],
+  "balloon_colors": [
+   3,
+   4
+  ]
+ },
+ "phase_transition_audio": {
+  "tutorial": "vo_pt_tutorial",
+  "guided": "vo_pt_guided",
+  "practice": "vo_pt_practice"
+ },
+ "phase_transition_title": {
+  "tutorial": "चलिए, शुरू करें!",
+  "guided": "अब हम पहचानेंगे!",
+  "practice": "आख़िरी चुनौती — तैयार?"
+ },
+ "phase_distribution": {
+  "tutorial": 6,
+  "guided": 5,
+  "practice": 8
+ },
+ "ui_sfx": {
+  "play": "sfx_play_button",
+  "next": "sfx_next_button"
+ },
+ "gate": {
+  "at": {
+   "round3": "MG1"
+  },
+  "title_cue_ms": {
+   "tutorial": 0,
+   "guided": 0,
+   "practice": 0
+  }
+ },
+ "scaffold_rules": {
+  "nudge_timeout_ms": {
+   "guided": 6000,
+   "practice": 8000
+  },
+  "max_attempts": 3,
+  "hint_levels": 3,
+  "hand_on_attempt": 3,
+  "hand_on_hint3": true,
+  "lock_after_hint3": true,
+  "reveal_on_attempt": null,
+  "silent_on_late_correct": true
+ },
+ "signals_expected": [
+  "slide_entered",
+  "slide_completed",
+  "train_tap_first_try",
+  "matra_sort_item",
+  "matra_sort_first_try",
+  "word_build_item",
+  "word_build_first_try",
+  "sentence_complete_first_try",
+  "frog_jump_item",
+  "frog_jump_done",
+  "answer_wrong",
+  "hint_shown",
+  "phase_transition",
+  "mastery_score",
+  "lesson_completed"
+ ],
+ "_emoji_fallback": {
+  "obj_bandar": "🐒",
+  "obj_anda": "🥚",
+  "obj_santra": "🍊",
+  "obj_patang": "🪁",
+  "obj_angoor": "🍇",
+  "obj_mandir": "🛕",
+  "obj_danda": "🪵",
+  "obj_ghanti": "🔔",
+  "obj_kangan": "💍",
+  "obj_pankh": "🪶",
+  "obj_chand": "🌙",
+  "obj_aankh": "👁️",
+  "obj_poonchh": "🐿️",
+  "obj_oont": "🐫",
+  "obj_moonchh": "🥸",
+  "obj_kaanch": "🪟",
+  "obj_saanp": "🐍",
+  "obj_paanch": "🖐️",
+  "obj_daant": "🦷",
+  "obj_maa": "👩‍👦",
+  "obj_kuaan": "🪣",
+  "scn_raat": "🌙"
+ },
+ "assets": {
+  "audio": {
+   "vo_ak_ban": "assets/Audio/vo_ak_ban.ogg",
+   "vo_ak_daan": "assets/Audio/vo_ak_daan.ogg",
+   "vo_ak_kaan": "assets/Audio/vo_ak_kaan.ogg",
+   "vo_ak_kan": "assets/Audio/vo_ak_kan.ogg",
+   "vo_ak_poon": "assets/Audio/vo_ak_poon.ogg",
+   "vo_ak_san": "assets/Audio/vo_ak_san.ogg",
+   "vo_cel_prompt": "assets/Audio/vo_cel_prompt.ogg",
+   "vo_frog_prompt": "assets/Audio/vo_frog_prompt.ogg",
+   "vo_frog_r1": "assets/Audio/vo_frog_r1.ogg",
+   "vo_frog_r1_again": "assets/Audio/vo_frog_r1_again.ogg",
+   "vo_frog_r2": "assets/Audio/vo_frog_r2.ogg",
+   "vo_frog_r2_again": "assets/Audio/vo_frog_r2_again.ogg",
+   "vo_g0_h3_bandar": "assets/Audio/vo_g0_h3_bandar.ogg",
+   "vo_g0_h3_chand": "assets/Audio/vo_g0_h3_chand.ogg",
+   "vo_g0_ok_bandar": "assets/Audio/vo_g0_ok_bandar.ogg",
+   "vo_g0_ok_chand": "assets/Audio/vo_g0_ok_chand.ogg",
+   "vo_g0_prompt": "assets/Audio/vo_g0_prompt.ogg",
+   "vo_g0d_angoor": "assets/Audio/vo_g0d_angoor.ogg",
+   "vo_g0d_end": "assets/Audio/vo_g0d_end.ogg",
+   "vo_g0d_oont": "assets/Audio/vo_g0d_oont.ogg",
+   "vo_g0d_prompt": "assets/Audio/vo_g0d_prompt.ogg",
+   "vo_g1_correct": "assets/Audio/vo_g1_correct.ogg",
+   "vo_g1_h2": "assets/Audio/vo_g1_h2.ogg",
+   "vo_g1_h3": "assets/Audio/vo_g1_h3.ogg",
+   "vo_g2_correct": "assets/Audio/vo_g2_correct.ogg",
+   "vo_g2_h2": "assets/Audio/vo_g2_h2.ogg",
+   "vo_g2_h3": "assets/Audio/vo_g2_h3.ogg",
+   "vo_g3_h3_anda": "assets/Audio/vo_g3_h3_anda.ogg",
+   "vo_g3_h3_moonchh": "assets/Audio/vo_g3_h3_moonchh.ogg",
+   "vo_g3_h3_paanch": "assets/Audio/vo_g3_h3_paanch.ogg",
+   "vo_g3_h3_patang": "assets/Audio/vo_g3_h3_patang.ogg",
+   "vo_g3_prompt": "assets/Audio/vo_g3_prompt.ogg",
+   "vo_landing": "assets/Audio/vo_landing.ogg",
+   "vo_letter_anu": "assets/Audio/vo_letter_anu.ogg",
+   "vo_letter_chb": "assets/Audio/vo_letter_chb.ogg",
+   "vo_matra_anu": "assets/Audio/vo_matra_anu.ogg",
+   "vo_matra_chb": "assets/Audio/vo_matra_chb.ogg",
+   "vo_meet_patang": "assets/Audio/vo_meet_patang.ogg",
+   "vo_meet_poonchh": "assets/Audio/vo_meet_poonchh.ogg",
+   "vo_mic_nudge": "assets/Audio/vo_mic_nudge.ogg",
+   "vo_name_aankh": "assets/Audio/vo_name_aankh.ogg",
+   "vo_name_anda": "assets/Audio/vo_name_anda.ogg",
+   "vo_name_andhera": "assets/Audio/vo_name_andhera.ogg",
+   "vo_name_angoor": "assets/Audio/vo_name_angoor.ogg",
+   "vo_name_bandar": "assets/Audio/vo_name_bandar.ogg",
+   "vo_name_chand": "assets/Audio/vo_name_chand.ogg",
+   "vo_name_daant": "assets/Audio/vo_name_daant.ogg",
+   "vo_name_danda": "assets/Audio/vo_name_danda.ogg",
+   "vo_name_ghanti": "assets/Audio/vo_name_ghanti.ogg",
+   "vo_name_kaanch": "assets/Audio/vo_name_kaanch.ogg",
+   "vo_name_kambal": "assets/Audio/vo_name_kambal.ogg",
+   "vo_name_kangan": "assets/Audio/vo_name_kangan.ogg",
+   "vo_name_kuaan": "assets/Audio/vo_name_kuaan.ogg",
+   "vo_name_maa": "assets/Audio/vo_name_maa.ogg",
+   "vo_name_mandir": "assets/Audio/vo_name_mandir.ogg",
+   "vo_name_moonchh": "assets/Audio/vo_name_moonchh.ogg",
+   "vo_name_oont": "assets/Audio/vo_name_oont.ogg",
+   "vo_name_paanch": "assets/Audio/vo_name_paanch.ogg",
+   "vo_name_pankh": "assets/Audio/vo_name_pankh.ogg",
+   "vo_name_patang": "assets/Audio/vo_name_patang.ogg",
+   "vo_name_poonchh": "assets/Audio/vo_name_poonchh.ogg",
+   "vo_name_raat": "assets/Audio/vo_name_raat.ogg",
+   "vo_name_saanp": "assets/Audio/vo_name_saanp.ogg",
+   "vo_name_santra": "assets/Audio/vo_name_santra.ogg",
+   "vo_name_thand": "assets/Audio/vo_name_thand.ogg",
+   "vo_p1_h1": "assets/Audio/vo_p1_h1.ogg",
+   "vo_p1_h2": "assets/Audio/vo_p1_h2.ogg",
+   "vo_p1_h3_any": "assets/Audio/vo_p1_h3_any.ogg",
+   "vo_p1_h3_bandar": "assets/Audio/vo_p1_h3_bandar.ogg",
+   "vo_p1_h3_daant": "assets/Audio/vo_p1_h3_daant.ogg",
+   "vo_p1_h3_kangan": "assets/Audio/vo_p1_h3_kangan.ogg",
+   "vo_p1_h3_poonchh": "assets/Audio/vo_p1_h3_poonchh.ogg",
+   "vo_p1_prompt": "assets/Audio/vo_p1_prompt.ogg",
+   "vo_p2_h1": "assets/Audio/vo_p2_h1.ogg",
+   "vo_p2_h3_chand": "assets/Audio/vo_p2_h3_chand.ogg",
+   "vo_p2_h3_mandir": "assets/Audio/vo_p2_h3_mandir.ogg",
+   "vo_p2_h3_poonchh": "assets/Audio/vo_p2_h3_poonchh.ogg",
+   "vo_p2_h3_santra": "assets/Audio/vo_p2_h3_santra.ogg",
+   "vo_p2_ok_chand": "assets/Audio/vo_p2_ok_chand.ogg",
+   "vo_p2_ok_mandir": "assets/Audio/vo_p2_ok_mandir.ogg",
+   "vo_p2_ok_poonchh": "assets/Audio/vo_p2_ok_poonchh.ogg",
+   "vo_p2_ok_santra": "assets/Audio/vo_p2_ok_santra.ogg",
+   "vo_p2_prompt": "assets/Audio/vo_p2_prompt.ogg",
+   "vo_p3_correct": "assets/Audio/vo_p3_correct.ogg",
+   "vo_p3_try_andhera": "assets/Audio/vo_p3_try_andhera.ogg",
+   "vo_p3_try_angoor": "assets/Audio/vo_p3_try_angoor.ogg",
+   "vo_p3_try_chand": "assets/Audio/vo_p3_try_chand.ogg",
+   "vo_p3_try_kambal": "assets/Audio/vo_p3_try_kambal.ogg",
+   "vo_p3_try_raat": "assets/Audio/vo_p3_try_raat.ogg",
+   "vo_p3_try_thand": "assets/Audio/vo_p3_try_thand.ogg",
+   "vo_p4_correct": "assets/Audio/vo_p4_correct.ogg",
+   "vo_p4_try_andhera": "assets/Audio/vo_p4_try_andhera.ogg",
+   "vo_p4_try_angoor": "assets/Audio/vo_p4_try_angoor.ogg",
+   "vo_p4_try_chand": "assets/Audio/vo_p4_try_chand.ogg",
+   "vo_p4_try_kambal": "assets/Audio/vo_p4_try_kambal.ogg",
+   "vo_p4_try_raat": "assets/Audio/vo_p4_try_raat.ogg",
+   "vo_p4_try_thand": "assets/Audio/vo_p4_try_thand.ogg",
+   "vo_p5_correct": "assets/Audio/vo_p5_correct.ogg",
+   "vo_p5_try_andhera": "assets/Audio/vo_p5_try_andhera.ogg",
+   "vo_p5_try_angoor": "assets/Audio/vo_p5_try_angoor.ogg",
+   "vo_p5_try_chand": "assets/Audio/vo_p5_try_chand.ogg",
+   "vo_p5_try_kambal": "assets/Audio/vo_p5_try_kambal.ogg",
+   "vo_p5_try_raat": "assets/Audio/vo_p5_try_raat.ogg",
+   "vo_p5_try_thand": "assets/Audio/vo_p5_try_thand.ogg",
+   "vo_p6_correct": "assets/Audio/vo_p6_correct.ogg",
+   "vo_p6_try_andhera": "assets/Audio/vo_p6_try_andhera.ogg",
+   "vo_p6_try_angoor": "assets/Audio/vo_p6_try_angoor.ogg",
+   "vo_p6_try_chand": "assets/Audio/vo_p6_try_chand.ogg",
+   "vo_p6_try_kambal": "assets/Audio/vo_p6_try_kambal.ogg",
+   "vo_p6_try_raat": "assets/Audio/vo_p6_try_raat.ogg",
+   "vo_p6_try_thand": "assets/Audio/vo_p6_try_thand.ogg",
+   "vo_pair_anu": "assets/Audio/vo_pair_anu.ogg",
+   "vo_pair_chb": "assets/Audio/vo_pair_chb.ogg",
+   "vo_pt_guided": "assets/Audio/vo_pt_guided.ogg",
+   "vo_pt_practice": "assets/Audio/vo_pt_practice.ogg",
+   "vo_pt_tutorial": "assets/Audio/vo_pt_tutorial.ogg",
+   "vo_sc_h1": "assets/Audio/vo_sc_h1.ogg",
+   "vo_sc_h2": "assets/Audio/vo_sc_h2.ogg",
+   "vo_sc_h3": "assets/Audio/vo_sc_h3.ogg",
+   "vo_sc_prompt": "assets/Audio/vo_sc_prompt.ogg",
+   "vo_shabash": "assets/Audio/vo_shabash.ogg",
+   "vo_sort_h1": "assets/Audio/vo_sort_h1.ogg",
+   "vo_t2_bandar": "assets/Audio/vo_t2_bandar.ogg",
+   "vo_t2_chand": "assets/Audio/vo_t2_chand.ogg",
+   "vo_t2_tap": "assets/Audio/vo_t2_tap.ogg",
+   "vo_t3_base": "assets/Audio/vo_t3_base.ogg",
+   "vo_t3_onset": "assets/Audio/vo_t3_onset.ogg",
+   "vo_t3_prompt": "assets/Audio/vo_t3_prompt.ogg",
+   "vo_t3_result": "assets/Audio/vo_t3_result.ogg",
+   "vo_t4_prompt": "assets/Audio/vo_t4_prompt.ogg",
+   "vo_t5_base": "assets/Audio/vo_t5_base.ogg",
+   "vo_t5_onset": "assets/Audio/vo_t5_onset.ogg",
+   "vo_t5_prompt": "assets/Audio/vo_t5_prompt.ogg",
+   "vo_t5_result": "assets/Audio/vo_t5_result.ogg",
+   "vo_t6_prompt": "assets/Audio/vo_t6_prompt.ogg",
+   "vo_tap_h1": "assets/Audio/vo_tap_h1.ogg",
+   "vo_tap_prompt_anu": "assets/Audio/vo_tap_prompt_anu.ogg",
+   "vo_tap_prompt_chb": "assets/Audio/vo_tap_prompt_chb.ogg",
+   "vo_try_again": "assets/Audio/vo_try_again.ogg",
+   "vo_wb_bandar": "assets/Audio/vo_wb_bandar.ogg",
+   "vo_wb_daant": "assets/Audio/vo_wb_daant.ogg",
+   "vo_wb_kangan": "assets/Audio/vo_wb_kangan.ogg",
+   "vo_wb_poonchh": "assets/Audio/vo_wb_poonchh.ogg",
+   "sfx_celebrate": "assets/Audio/sfx_celebrate.ogg",
+   "sfx_correct": "assets/Audio/sfx_correct.ogg",
+   "sfx_wrong": "assets/Audio/sfx_wrong.ogg",
+   "sfx_tap": "assets/Audio/sfx_tap.ogg",
+   "sfx_pop": "assets/Audio/sfx_pop.ogg",
+   "sfx_fb_correct": "assets/Audio/sfx_fb_correct.ogg",
+   "sfx_fb_incorrect": "assets/Audio/sfx_fb_incorrect.ogg",
+   "sfx_play_button": "assets/Audio/sfx_play_button.ogg",
+   "sfx_next_button": "assets/Audio/sfx_next_button.ogg",
+   "sfx_train_move": "assets/Audio/sfx_train_move.ogg",
+   "sfx_whistle": "assets/Audio/sfx_whistle.ogg",
+   "sfx_balloon_up": "assets/Audio/sfx_balloon_up.ogg",
+   "sfx_frog_jump": "assets/Audio/sfx_frog_jump.ogg",
+   "sfx_frog_land": "assets/Audio/sfx_frog_land.ogg",
+   "sfx_frog_splash": "assets/Audio/sfx_frog_splash.ogg",
+   "sfx_frog_croak": "assets/Audio/sfx_frog_croak.ogg",
+   "sfx_whoosh": "assets/Audio/sfx_whoosh.ogg"
+  },
+  "audio_text": {
+   "vo_pair_anu": "यह बिन्दु है। इसका चिह्न एक बिन्दु जैसा ही होता है। इसे बोलते समय नाक की सहायता लेते हैं।",
+   "vo_pair_chb": "यह है चंद्रबिन्दु। यह चाँद के ऊपर बिंदी जैसा दिखता है। जब किसी स्वर पर चंद्रबिन्दु लगता है, तो उसकी आवाज़ नाक और मुँह दोनों से निकलती है।",
+   "vo_t2_bandar": "यह शब्द देखिए — बंदर। बंदर शब्द में ब के ऊपर बिन्दु लगा है।",
+   "vo_name_bandar": "बंदर",
+   "vo_t2_chand": "यह शब्द देखिए — चाँद। चाँद शब्द में च के ऊपर चंद्रबिन्दु लगा है।",
+   "vo_name_chand": "चाँद",
+   "vo_t2_tap": "दोनों शब्दों को छूकर सुनिए।",
+   "vo_t3_prompt": "संतरा शब्द में स पर बिन्दु लगा है। इसे अं पढ़ते हैं।",
+   "vo_t3_base": "यह अक्षर देखिए, स।",
+   "vo_t3_onset": "स पर बिन्दु लगने से बना सं।",
+   "vo_t3_result": "सं, त, रा — इस तरह शब्द बना संतरा।",
+   "vo_mic_nudge": "इस बटन पर टैप कीजिए और बोलिए।",
+   "vo_meet_patang": "पतंग, इसमें त पर बिन्दु लगा है। बोलकर देखिए।",
+   "vo_t4_prompt": "आइए, अं के चिह्न वाले कुछ अन्य शब्द देखते हैं।",
+   "vo_t5_prompt": "आँख शब्द में आ पर चंद्रबिन्दु लगा है।",
+   "vo_t5_base": "यह अक्षर देखिए, आ।",
+   "vo_t5_onset": "आ पर चंद्रबिन्दु लगाने से बना आँ।",
+   "vo_t5_result": "आँ और ख मिलकर बना आँख। अब आप भी बोलकर देखिए — आँख।",
+   "vo_meet_poonchh": "पूँछ, इसमें पू पर चंद्रबिन्दु का चिह्न है। बोलकर देखिए।",
+   "vo_t6_prompt": "आइए, अँ के चिह्न वाले कुछ अन्य शब्द देखते हैं।",
+   "vo_sort_h1": "फिर से कोशिश कीजिए। देखिए, इस शब्द पर कौन-सा चिह्न लगा है।",
+   "vo_g0d_oont": "ऊँट शब्द में ऊ पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
+   "vo_name_oont": "ऊँट",
+   "vo_g0d_angoor": "अंगूर शब्द में अ पर बिन्दु लगा है, इसे बिन्दु वाले गुब्बारे में डालेंगे।",
+   "vo_name_angoor": "अंगूर",
+   "vo_g0d_prompt": "देखिए, शब्दों को उनके सही चिह्न वाले गुब्बारे में कैसे डालते हैं।",
+   "vo_g0d_end": "अब आप करके देखिए।",
+   "vo_g0_ok_bandar": "शाबाश! बंदर में ब के ऊपर बिन्दु लगा है।",
+   "vo_g0_h3_bandar": "बंदर शब्द में ब पर बिन्दु लगा है, इसे बिन्दु वाले गुब्बारे में डालिए।",
+   "vo_g0_ok_chand": "शाबाश! चाँद में चा के ऊपर चंद्रबिन्दु लगा है।",
+   "vo_g0_h3_chand": "चाँद शब्द में चा पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालिए।",
+   "vo_g0_prompt": "हर शब्द को उसके सही चिह्न वाले गुब्बारे में डालिए।",
+   "vo_tap_prompt_anu": "जिस गुब्बारे में बिन्दु का चिह्न है, उस पर टैप कीजिए।",
+   "vo_tap_h1": "ध्यान से देखिए, यह बिन्दु है या चंद्रबिन्दु।",
+   "vo_g1_h2": "मंदिर, मूँछ, काँच।",
+   "vo_g1_h3": "मंदिर शब्द में म पर बिन्दु लगा है, यह सही उत्तर है। इस पर टैप कीजिए।",
+   "vo_g1_correct": "शाबाश! मंदिर शब्द में म पर बिन्दु का चिह्न है।",
+   "vo_name_mandir": "मंदिर",
+   "vo_name_moonchh": "मूँछ",
+   "vo_name_kaanch": "काँच",
+   "vo_tap_prompt_chb": "जिस गुब्बारे में चंद्रबिन्दु का चिह्न है, उस पर टैप कीजिए।",
+   "vo_g2_h2": "साँप, डंडा, घंटी।",
+   "vo_g2_h3": "साँप शब्द में सा पर चंद्रबिन्दु लगा है, यह सही उत्तर है। इस पर टैप कीजिए।",
+   "vo_g2_correct": "शाबाश! साँप शब्द में सा पर चंद्रबिन्दु का चिह्न है।",
+   "vo_name_saanp": "साँप",
+   "vo_name_danda": "डंडा",
+   "vo_name_ghanti": "घंटी",
+   "vo_shabash": "शाबाश!",
+   "vo_name_paanch": "पाँच",
+   "vo_g3_h3_paanch": "पाँच शब्द में पा पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
+   "vo_name_patang": "पतंग",
+   "vo_g3_h3_patang": "पतंग शब्द में त पर बिन्दु लगा है, इसे बिन्दु वाले गुब्बारे में डालेंगे।",
+   "vo_g3_h3_moonchh": "मूँछ शब्द में मू पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
+   "vo_name_anda": "अंडा",
+   "vo_g3_h3_anda": "अंडा शब्द में अ पर बिन्दु लगा है, इसे बिन्दु वाले गुब्बारे में डालेंगे।",
+   "vo_g3_prompt": "हर शब्द को उसके सही चिह्न वाले गुब्बारे में डालिए।",
+   "vo_name_daant": "दाँत",
+   "vo_p1_h3_daant": "दाँ को दाँत वाले गुब्बारे में डालिए। दाँत।",
+   "vo_wb_daant": "शाबाश! दाँत शब्द बन गया।",
+   "vo_name_kangan": "कंगन",
+   "vo_p1_h3_kangan": "कं को कंगन वाले गुब्बारे में डालिए। कंगन।",
+   "vo_wb_kangan": "शाबाश! कंगन शब्द बन गया।",
+   "vo_p1_h3_bandar": "बं को बंदर वाले गुब्बारे में डालिए। बंदर।",
+   "vo_wb_bandar": "शाबाश! बंदर शब्द बन गया।",
+   "vo_name_poonchh": "पूँछ",
+   "vo_p1_h3_poonchh": "पूँ को पूँछ वाले गुब्बारे में डालिए। पूँछ।",
+   "vo_wb_poonchh": "शाबाश! पूँछ शब्द बन गया।",
+   "vo_ak_daan": "दाँ",
+   "vo_ak_kan": "कं",
+   "vo_ak_ban": "बं",
+   "vo_ak_poon": "पूँ",
+   "vo_ak_kaan": "काँ",
+   "vo_ak_san": "सं",
+   "vo_p1_prompt": "चित्र देखकर सही अक्षर से शब्द पूरा कीजिए।",
+   "vo_p1_h1": "फिर से देखिए, चित्र का नाम सोचिए और देखिए सही शब्द बनाने के लिए कौन-सा अक्षर लगेगा।",
+   "vo_p1_h2": "दाँत, कंगन, बंदर, पूँछ।",
+   "vo_p1_h3_any": "जो अक्षर चमक रहा है, उसे सही गुब्बारे में डालिए।",
+   "vo_p2_ok_poonchh": "शाबाश! पूँछ शब्द में चंद्रबिन्दु लगा है।",
+   "vo_p2_h3_poonchh": "पूँछ शब्द में पू पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
+   "vo_p2_ok_chand": "शाबाश! चाँद शब्द में चंद्रबिन्दु लगा है।",
+   "vo_p2_h3_chand": "चाँद शब्द में चा पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
+   "vo_p2_ok_santra": "शाबाश! संतरा शब्द में बिन्दु लगा है।",
+   "vo_name_santra": "संतरा",
+   "vo_p2_h3_santra": "संतरा शब्द में स पर बिन्दु लगा है, इसे बिन्दु वाले गुब्बारे में डालेंगे।",
+   "vo_p2_ok_mandir": "शाबाश! मंदिर शब्द में बिन्दु लगा है।",
+   "vo_p2_h3_mandir": "मंदिर शब्द में म पर बिन्दु लगा है, इसे बिन्दु वाले गुब्बारे में डालेंगे।",
+   "vo_p2_h1": "शब्द को बोलकर देखिए और सोचिए, इस शब्द में कौन-सा चिह्न लगता है।",
+   "vo_p2_prompt": "चित्र का नाम सुनिए और उसे सही चिह्न वाले गुब्बारे में डालिए।",
+   "vo_name_andhera": "अँधेरा",
+   "vo_p3_try_andhera": "अँधेरा हो चुका था।",
+   "vo_name_raat": "रात",
+   "vo_p3_try_raat": "रात हो चुका था।",
+   "vo_p3_try_chand": "चाँद हो चुका था।",
+   "vo_name_thand": "ठंड",
+   "vo_p3_try_thand": "ठंड हो चुका था।",
+   "vo_name_kambal": "कंबल",
+   "vo_p3_try_kambal": "कंबल हो चुका था।",
+   "vo_p3_try_angoor": "अंगूर हो चुका था।",
+   "vo_sc_prompt": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
+   "vo_sc_h1": "वाक्य पढ़िए और देखिए, खाली जगह में कौन-सा शब्द आएगा।",
+   "vo_sc_h2": "हर शब्द को खाली जगह में रखकर सुनिए।",
+   "vo_sc_h3": "यह सही शब्द है, इस पर टैप कीजिए।",
+   "vo_p3_correct": "अँधेरा हो चुका था।",
+   "vo_p4_try_andhera": "आसमान में अँधेरा चमक रहा था।",
+   "vo_p4_try_raat": "आसमान में रात चमक रहा था।",
+   "vo_p4_try_chand": "आसमान में चाँद चमक रहा था।",
+   "vo_p4_try_thand": "आसमान में ठंड चमक रहा था।",
+   "vo_p4_try_kambal": "आसमान में कंबल चमक रहा था।",
+   "vo_p4_try_angoor": "आसमान में अंगूर चमक रहा था।",
+   "vo_p4_correct": "आसमान में चाँद चमक रहा था।",
+   "vo_p5_try_andhera": "बाहर बहुत अँधेरा थी।",
+   "vo_p5_try_raat": "बाहर बहुत रात थी।",
+   "vo_p5_try_chand": "बाहर बहुत चाँद थी।",
+   "vo_p5_try_thand": "बाहर बहुत ठंड थी।",
+   "vo_p5_try_kambal": "बाहर बहुत कंबल थी।",
+   "vo_p5_try_angoor": "बाहर बहुत अंगूर थी।",
+   "vo_p5_correct": "बाहर बहुत ठंड थी।",
+   "vo_p6_try_andhera": "रीना ने अँधेरा ओढ़ा और वह सो गई।",
+   "vo_p6_try_raat": "रीना ने रात ओढ़ा और वह सो गई।",
+   "vo_p6_try_chand": "रीना ने चाँद ओढ़ा और वह सो गई।",
+   "vo_p6_try_thand": "रीना ने ठंड ओढ़ा और वह सो गई।",
+   "vo_p6_try_kambal": "रीना ने कंबल ओढ़ा और वह सो गई।",
+   "vo_p6_try_angoor": "रीना ने अंगूर ओढ़ा और वह सो गई।",
+   "vo_p6_correct": "रीना ने कंबल ओढ़ा और वह सो गई।",
+   "vo_name_maa": "माँ",
+   "vo_name_aankh": "आँख",
+   "vo_name_kuaan": "कुआँ",
+   "vo_name_pankh": "पंख",
+   "vo_frog_prompt": "शब्द पढ़िए और मेंढक को सही पत्ते पर पहुँचाइए।",
+   "vo_frog_r1": "इस मेंढक पर बिन्दु का चिह्न है। जिस पत्ते पर बिन्दु वाला शब्द है, मेंढक को उस पत्ते पर पहुँचाइए।",
+   "vo_frog_r1_again": "बिन्दु वाले शब्द के पत्ते पर टैप कीजिए।",
+   "vo_frog_r2": "अब मेंढक पर चंद्रबिन्दु का चिह्न है। जिस पत्ते पर चंद्रबिन्दु वाला शब्द है, मेंढक को उस पत्ते पर पहुँचाइए।",
+   "vo_frog_r2_again": "चंद्रबिन्दु वाले शब्द के पत्ते पर टैप कीजिए।",
+   "vo_cel_prompt": "बहुत बढ़िया, दोस्त! तुमने कमाल कर दिया!",
+   "vo_matra_anu": "बिन्दु",
+   "vo_matra_chb": "चंद्रबिन्दु",
+   "vo_letter_anu": "अं",
+   "vo_letter_chb": "अँ",
+   "vo_landing": "नमस्ते दोस्त! मैं हूँ स्विफ्टी, आज हम बिन्दु और चंद्र बिन्दु वाले शब्द पढ़ेंगे।",
+   "vo_try_again": "एक बार फिर सुनिए।",
+   "vo_pt_tutorial": "चलिए, शुरू करें!",
+   "vo_pt_guided": "अब हम पहचानेंगे!",
+   "vo_pt_practice": "आख़िरी चुनौती — तैयार?"
+  },
+  "image": {
+   "obj_aankh": "assets/Images/obj_aankh.webp",
+   "obj_anda": "assets/Images/obj_anda.webp",
+   "obj_angoor": "assets/Images/obj_angoor.webp",
+   "obj_bandar": "assets/Images/obj_bandar.webp",
+   "obj_chand": "assets/Images/obj_chand.webp",
+   "obj_daant": "assets/Images/obj_daant.webp",
+   "obj_kangan": "assets/Images/obj_kangan.webp",
+   "obj_mandir": "assets/Images/obj_mandir.webp",
+   "obj_moonchh": "assets/Images/obj_moonchh.webp",
+   "obj_oont": "assets/Images/obj_oont.webp",
+   "obj_paanch": "assets/Images/obj_paanch.webp",
+   "obj_patang": "assets/Images/obj_patang.webp",
+   "obj_poonchh": "assets/Images/obj_poonchh.webp",
+   "obj_santra": "assets/Images/obj_santra.webp",
+   "scn_raat": "assets/Images/scn_raat.webp"
+  },
+  "audio_ext": "ogg",
+  "img_ext": "webp"
+ },
+ "slides": [
+  {
+   "id": "T1",
+   "phase": "tutorial",
+   "eis": "enactive",
+   "type": "SIGN_INTRO",
+   "prompt_hi": "(◌ं) और (◌ँ)",
+   "audio": {},
+   "data": {
+    "signs": [
+     {
+      "matra": "ं",
+      "name": "बिन्दु",
+      "audio": "vo_pair_anu",
+      "name_audio": "vo_matra_anu",
+      "cues": {
+       "shape": 1142
+      }
+     },
+     {
+      "matra": "ँ",
+      "name": "चंद्रबिन्दु",
+      "audio": "vo_pair_chb",
+      "name_audio": "vo_matra_chb",
+      "cues": {
+       "moon": 1809,
+       "dot": 2714
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "PAIR_LISTEN",
+   "prompt_hi": "",
+   "audio": {
+    "tap": "vo_t2_tap"
+   },
+   "data": {
+    "cards": [
+     {
+      "word": "बंदर",
+      "matra": "ं",
+      "img": "obj_bandar",
+      "emoji": "🐒",
+      "audio": "vo_name_bandar",
+      "line": "vo_t2_bandar",
+      "glow_ms": 3995
+     },
+     {
+      "word": "चाँद",
+      "matra": "ँ",
+      "img": "obj_chand",
+      "emoji": "🌙",
+      "audio": "vo_name_chand",
+      "line": "vo_t2_chand",
+      "glow_ms": 3812
+     }
+    ],
+    "no_heading": true
+   }
+  },
+  {
+   "id": "T3",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "MATRA_BUILD",
+   "prompt_hi": "",
+   "audio": {
+    "prompt": "vo_t3_prompt",
+    "base": "vo_t3_base",
+    "onset": "vo_t3_onset",
+    "result": "vo_t3_result"
+   },
+   "data": {
+    "base_word": "स",
+    "consonant": "स",
+    "matra": "ं",
+    "syllable": "सं",
+    "result_word": "संतरा",
+    "result_img": "obj_santra",
+    "result_emoji": "🍊",
+    "no_result_pic": false,
+    "travel": "down",
+    "syl_ms": 2146,
+    "join_ms": 2864,
+    "sound_ms": null,
+    "drop_ms": 2146,
+    "pic_ms": 2864,
+    "tail_ms": 429,
+    "base_img": null,
+    "base_emoji": null,
+    "no_base_pic": true,
+    "cap_base": null,
+    "cap_mid": null,
+    "cap_result": null,
+    "mic": true,
+    "mic_nudge_audio": "vo_mic_nudge",
+    "no_heading": true
+   }
+  },
+  {
+   "id": "T4",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "MEET_PAIR",
+   "prompt_hi": "",
+   "audio": {
+    "prompt": "vo_t4_prompt"
+   },
+   "data": {
+    "examples": [
+     {
+      "word": "पतंग",
+      "matra": "ं",
+      "img": "obj_patang",
+      "emoji": "🪁",
+      "no_pic": false,
+      "audio_line": "vo_meet_patang",
+      "pic_ms": 2700,
+      "matra_ms": 1464,
+      "matra_audio": null
+     }
+    ],
+    "mic_nudge_audio": "vo_mic_nudge",
+    "mic_nudge_now": true,
+    "no_heading": true
+   }
+  },
+  {
+   "id": "T5",
+   "phase": "tutorial",
+   "eis": "symbolic",
+   "type": "MATRA_BUILD",
+   "prompt_hi": "",
+   "audio": {
+    "prompt": "vo_t5_prompt",
+    "base": "vo_t5_base",
+    "onset": "vo_t5_onset",
+    "result": "vo_t5_result"
+   },
+   "data": {
+    "base_word": "आ",
+    "consonant": "आ",
+    "matra": "ँ",
+    "syllable": "आँ",
+    "result_word": "आँख",
+    "result_img": "obj_aankh",
+    "result_emoji": "👁️",
+    "no_result_pic": false,
+    "travel": "down",
+    "syl_ms": 2448,
+    "join_ms": 1512,
+    "sound_ms": null,
+    "drop_ms": 2448,
+    "pic_ms": 1512,
+    "tail_ms": 465,
+    "base_img": null,
+    "base_emoji": null,
+    "no_base_pic": true,
+    "cap_base": null,
+    "cap_mid": null,
+    "cap_result": null,
+    "mic": true,
+    "mic_nudge_audio": "vo_mic_nudge",
+    "no_heading": true
+   }
+  },
+  {
+   "id": "T6",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "MEET_PAIR",
+   "prompt_hi": "",
+   "audio": {
+    "prompt": "vo_t6_prompt"
+   },
+   "data": {
+    "examples": [
+     {
+      "word": "पूँछ",
+      "matra": "ँ",
+      "img": "obj_poonchh",
+      "emoji": "🐿️",
+      "no_pic": false,
+      "audio_line": "vo_meet_poonchh",
+      "pic_ms": 700,
+      "matra_ms": 1439,
+      "matra_audio": null
+     }
+    ],
+    "mic_nudge_audio": "vo_mic_nudge",
+    "mic_nudge_now": true,
+    "no_heading": true
+   }
+  },
+  {
+   "id": "G0D",
+   "phase": "guided",
+   "eis": "iconic",
+   "type": "TRAIN_SORT",
+   "prompt_hi": "देखिए, शब्दों को सही चिह्न वाले गुब्बारे में कैसे डालते हैं।",
+   "audio": {
+    "prompt": "vo_g0d_prompt",
+    "outro": "vo_g0d_end"
+   },
+   "data": {
+    "kind": "word",
+    "single": true,
+    "demo": true,
+    "keep_train_next": true,
+    "bins": [
+     {
+      "key": "ं",
+      "label": "ं",
+      "audio": "vo_matra_anu",
+      "matra": "ं"
+     },
+     {
+      "key": "ँ",
+      "label": "ँ",
+      "audio": "vo_matra_chb",
+      "matra": "ँ"
+     }
+    ],
+    "cards": [
+     {
+      "bin": "ँ",
+      "word": "ऊँट",
+      "img": "obj_oont",
+      "emoji": "🐫",
+      "audio": "vo_name_oont",
+      "correct_audio": "vo_g0d_oont"
+     },
+     {
+      "bin": "ं",
+      "word": "अंगूर",
+      "img": "obj_angoor",
+      "emoji": "🍇",
+      "audio": "vo_name_angoor",
+      "correct_audio": "vo_g0d_angoor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G0",
+   "phase": "guided",
+   "eis": "enactive",
+   "type": "TRAIN_SORT",
+   "prompt_hi": "हर शब्द को सही चिह्न वाले गुब्बारे में डालिए।",
+   "audio": {
+    "prompt": "vo_g0_prompt",
+    "hint1": "vo_sort_h1"
+   },
+   "data": {
+    "kind": "word",
+    "bins": [
+     {
+      "key": "ं",
+      "label": "ं",
+      "audio": "vo_matra_anu",
+      "matra": "ं"
+     },
+     {
+      "key": "ँ",
+      "label": "ँ",
+      "audio": "vo_matra_chb",
+      "matra": "ँ"
+     }
+    ],
+    "cards": [
+     {
+      "bin": "ं",
+      "word": "बंदर",
+      "img": "obj_bandar",
+      "emoji": "🐒",
+      "audio": "vo_name_bandar",
+      "correct_audio": "vo_g0_ok_bandar",
+      "hint2_audio": "vo_name_bandar",
+      "hint3_audio": "vo_g0_h3_bandar"
+     },
+     {
+      "bin": "ँ",
+      "word": "चाँद",
+      "img": "obj_chand",
+      "emoji": "🌙",
+      "audio": "vo_name_chand",
+      "correct_audio": "vo_g0_ok_chand",
+      "hint2_audio": "vo_name_chand",
+      "hint3_audio": "vo_g0_h3_chand"
+     }
+    ],
+    "single": true
+   }
+  },
+  {
+   "id": "G1",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "TRAIN_TAP",
+   "prompt_hi": "जिस गुब्बारे में (◌ं) बिन्दु का चिह्न है, उस पर टैप कीजिए।",
+   "audio": {
+    "prompt": "vo_tap_prompt_anu",
+    "hint1": "vo_tap_h1",
+    "hint2": "vo_g1_h2",
+    "hint3": "vo_g1_h3",
+    "correct": "vo_g1_correct"
+   },
+   "data": {
+    "target": "मंदिर",
+    "matra": "ं",
+    "coaches": [
+     {
+      "word": "मंदिर",
+      "correct": true,
+      "audio": "vo_name_mandir",
+      "matra": "ं"
+     },
+     {
+      "word": "मूँछ",
+      "correct": false,
+      "audio": "vo_name_moonchh",
+      "matra": "ँ"
+     },
+     {
+      "word": "काँच",
+      "correct": false,
+      "audio": "vo_name_kaanch",
+      "matra": "ँ"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G2",
+   "phase": "guided",
+   "eis": "symbolic",
+   "type": "TRAIN_TAP",
+   "prompt_hi": "जिस गुब्बारे में (◌ँ) चंद्रबिन्दु का चिह्न है, उस पर टैप कीजिए।",
+   "audio": {
+    "prompt": "vo_tap_prompt_chb",
+    "hint1": "vo_tap_h1",
+    "hint2": "vo_g2_h2",
+    "hint3": "vo_g2_h3",
+    "correct": "vo_g2_correct"
+   },
+   "data": {
+    "target": "साँप",
+    "matra": "ँ",
+    "coaches": [
+     {
+      "word": "साँप",
+      "correct": true,
+      "audio": "vo_name_saanp",
+      "matra": "ँ"
+     },
+     {
+      "word": "डंडा",
+      "correct": false,
+      "audio": "vo_name_danda",
+      "matra": "ं"
+     },
+     {
+      "word": "घंटी",
+      "correct": false,
+      "audio": "vo_name_ghanti",
+      "matra": "ं"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G3",
+   "phase": "guided",
+   "eis": "enactive",
+   "type": "TRAIN_SORT",
+   "prompt_hi": "हर शब्द को सही चिह्न वाले गुब्बारे में डालिए।",
+   "audio": {
+    "prompt": "vo_g3_prompt",
+    "hint1": "vo_sort_h1"
+   },
+   "data": {
+    "kind": "word",
+    "bins": [
+     {
+      "key": "ं",
+      "label": "ं",
+      "audio": "vo_matra_anu",
+      "matra": "ं"
+     },
+     {
+      "key": "ँ",
+      "label": "ँ",
+      "audio": "vo_matra_chb",
+      "matra": "ँ"
+     }
+    ],
+    "cards": [
+     {
+      "bin": "ँ",
+      "word": "पाँच",
+      "img": "obj_paanch",
+      "emoji": "🖐️",
+      "audio": "vo_name_paanch",
+      "correct_audio": "vo_shabash",
+      "hint2_audio": "vo_name_paanch",
+      "hint3_audio": "vo_g3_h3_paanch"
+     },
+     {
+      "bin": "ं",
+      "word": "पतंग",
+      "img": "obj_patang",
+      "emoji": "🪁",
+      "audio": "vo_name_patang",
+      "correct_audio": "vo_shabash",
+      "hint2_audio": "vo_name_patang",
+      "hint3_audio": "vo_g3_h3_patang"
+     },
+     {
+      "bin": "ँ",
+      "word": "मूँछ",
+      "img": "obj_moonchh",
+      "emoji": "🥸",
+      "audio": "vo_name_moonchh",
+      "correct_audio": "vo_shabash",
+      "hint2_audio": "vo_name_moonchh",
+      "hint3_audio": "vo_g3_h3_moonchh"
+     },
+     {
+      "bin": "ं",
+      "word": "अंडा",
+      "img": "obj_anda",
+      "emoji": "🥚",
+      "audio": "vo_name_anda",
+      "correct_audio": "vo_shabash",
+      "hint2_audio": "vo_name_anda",
+      "hint3_audio": "vo_g3_h3_anda"
+     }
+    ],
+    "single": false
+   }
+  },
+  {
+   "id": "P1",
+   "phase": "practice",
+   "eis": "enactive",
+   "type": "WORD_BUILD",
+   "prompt_hi": "चित्र देखकर सही अक्षर से शब्द पूरा कीजिए।",
+   "audio": {
+    "prompt": "vo_p1_prompt",
+    "hint1": "vo_p1_h1",
+    "hint2": "vo_p1_h2",
+    "hint3": "vo_p1_h3_any"
+   },
+   "data": {
+    "slots": [
+     {
+      "word": "दाँत",
+      "head": "दाँ",
+      "tail": "त",
+      "matra": "ँ",
+      "img": "obj_daant",
+      "emoji": "🦷",
+      "name_audio": "vo_name_daant",
+      "hint3_audio": "vo_p1_h3_daant",
+      "correct_audio": "vo_wb_daant"
+     },
+     {
+      "word": "कंगन",
+      "head": "कं",
+      "tail": "गन",
+      "matra": "ं",
+      "img": "obj_kangan",
+      "emoji": "💍",
+      "name_audio": "vo_name_kangan",
+      "hint3_audio": "vo_p1_h3_kangan",
+      "correct_audio": "vo_wb_kangan"
+     },
+     {
+      "word": "बंदर",
+      "head": "बं",
+      "tail": "दर",
+      "matra": "ं",
+      "img": "obj_bandar",
+      "emoji": "🐒",
+      "name_audio": "vo_name_bandar",
+      "hint3_audio": "vo_p1_h3_bandar",
+      "correct_audio": "vo_wb_bandar"
+     },
+     {
+      "word": "पूँछ",
+      "head": "पूँ",
+      "tail": "छ",
+      "matra": "ँ",
+      "img": "obj_poonchh",
+      "emoji": "🐿️",
+      "name_audio": "vo_name_poonchh",
+      "hint3_audio": "vo_p1_h3_poonchh",
+      "correct_audio": "vo_wb_poonchh"
+     }
+    ],
+    "options": [
+     {
+      "akshar": "दाँ",
+      "audio": "vo_ak_daan"
+     },
+     {
+      "akshar": "कं",
+      "audio": "vo_ak_kan"
+     },
+     {
+      "akshar": "बं",
+      "audio": "vo_ak_ban"
+     },
+     {
+      "akshar": "पूँ",
+      "audio": "vo_ak_poon"
+     },
+     {
+      "akshar": "काँ",
+      "audio": "vo_ak_kaan"
+     },
+     {
+      "akshar": "सं",
+      "audio": "vo_ak_san"
+     }
+    ]
+   }
+  },
+  {
+   "id": "P2",
+   "phase": "practice",
+   "eis": "enactive",
+   "type": "TRAIN_SORT",
+   "prompt_hi": "चित्र का नाम सुनिए और उसे सही चिह्न वाले गुब्बारे में डालिए।",
+   "audio": {
+    "prompt": "vo_p2_prompt",
+    "hint1": "vo_p2_h1"
+   },
+   "data": {
+    "kind": "picture",
+    "bins": [
+     {
+      "key": "ं",
+      "label": "ं",
+      "audio": "vo_matra_anu",
+      "matra": "ं"
+     },
+     {
+      "key": "ँ",
+      "label": "ँ",
+      "audio": "vo_matra_chb",
+      "matra": "ँ"
+     }
+    ],
+    "cards": [
+     {
+      "bin": "ँ",
+      "word": "पूँछ",
+      "img": "obj_poonchh",
+      "emoji": "🐿️",
+      "audio": "vo_name_poonchh",
+      "correct_audio": "vo_p2_ok_poonchh",
+      "hint2_audio": "vo_name_poonchh",
+      "hint3_audio": "vo_p2_h3_poonchh"
+     },
+     {
+      "bin": "ँ",
+      "word": "चाँद",
+      "img": "obj_chand",
+      "emoji": "🌙",
+      "audio": "vo_name_chand",
+      "correct_audio": "vo_p2_ok_chand",
+      "hint2_audio": "vo_name_chand",
+      "hint3_audio": "vo_p2_h3_chand"
+     },
+     {
+      "bin": "ं",
+      "word": "संतरा",
+      "img": "obj_santra",
+      "emoji": "🍊",
+      "audio": "vo_name_santra",
+      "correct_audio": "vo_p2_ok_santra",
+      "hint2_audio": "vo_name_santra",
+      "hint3_audio": "vo_p2_h3_santra"
+     },
+     {
+      "bin": "ं",
+      "word": "मंदिर",
+      "img": "obj_mandir",
+      "emoji": "🛕",
+      "audio": "vo_name_mandir",
+      "correct_audio": "vo_p2_ok_mandir",
+      "hint2_audio": "vo_name_mandir",
+      "hint3_audio": "vo_p2_h3_mandir"
+     }
+    ],
+    "single": false
+   }
+  },
+  {
+   "id": "P3",
+   "phase": "practice",
+   "eis": "symbolic",
+   "type": "SENTENCE_COMPLETE",
+   "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
+   "audio": {
+    "prompt": "vo_sc_prompt",
+    "hint1": "vo_sc_h1",
+    "hint2": "vo_sc_h2",
+    "hint3": "vo_sc_h3",
+    "correct": "vo_p3_correct"
+   },
+   "data": {
+    "scene_img": "scn_raat",
+    "scene_emoji": "🌙",
+    "sentence_pre": "",
+    "sentence_post": " हो चुका था।",
+    "answer": "अँधेरा",
+    "options": [
+     {
+      "word": "अँधेरा",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_andhera",
+      "sentence_audio": "vo_p3_try_andhera"
+     },
+     {
+      "word": "रात",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_raat",
+      "sentence_audio": "vo_p3_try_raat"
+     },
+     {
+      "word": "चाँद",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_chand",
+      "sentence_audio": "vo_p3_try_chand"
+     },
+     {
+      "word": "ठंड",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_thand",
+      "sentence_audio": "vo_p3_try_thand"
+     },
+     {
+      "word": "कंबल",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_kambal",
+      "sentence_audio": "vo_p3_try_kambal"
+     },
+     {
+      "word": "अंगूर",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_angoor",
+      "sentence_audio": "vo_p3_try_angoor"
+     }
+    ],
+    "opts_text_only": true,
+    "sentence_on_correct": null,
+    "sentence_full": "अँधेरा हो चुका था।",
+    "scene_glow": []
+   }
+  },
+  {
+   "id": "P4",
+   "phase": "practice",
+   "eis": "symbolic",
+   "type": "SENTENCE_COMPLETE",
+   "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
+   "audio": {
+    "prompt": "vo_sc_prompt",
+    "hint1": "vo_sc_h1",
+    "hint2": "vo_sc_h2",
+    "hint3": "vo_sc_h3",
+    "correct": "vo_p4_correct"
+   },
+   "data": {
+    "scene_img": "scn_raat",
+    "scene_emoji": "🌙",
+    "sentence_pre": "आसमान में ",
+    "sentence_post": " चमक रहा था।",
+    "answer": "चाँद",
+    "options": [
+     {
+      "word": "अँधेरा",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_andhera",
+      "sentence_audio": "vo_p4_try_andhera"
+     },
+     {
+      "word": "रात",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_raat",
+      "sentence_audio": "vo_p4_try_raat"
+     },
+     {
+      "word": "चाँद",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_chand",
+      "sentence_audio": "vo_p4_try_chand"
+     },
+     {
+      "word": "ठंड",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_thand",
+      "sentence_audio": "vo_p4_try_thand"
+     },
+     {
+      "word": "कंबल",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_kambal",
+      "sentence_audio": "vo_p4_try_kambal"
+     },
+     {
+      "word": "अंगूर",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_angoor",
+      "sentence_audio": "vo_p4_try_angoor"
+     }
+    ],
+    "opts_text_only": true,
+    "sentence_on_correct": null,
+    "sentence_full": "आसमान में चाँद चमक रहा था।",
+    "scene_glow": []
+   }
+  },
+  {
+   "id": "P5",
+   "phase": "practice",
+   "eis": "symbolic",
+   "type": "SENTENCE_COMPLETE",
+   "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
+   "audio": {
+    "prompt": "vo_sc_prompt",
+    "hint1": "vo_sc_h1",
+    "hint2": "vo_sc_h2",
+    "hint3": "vo_sc_h3",
+    "correct": "vo_p5_correct"
+   },
+   "data": {
+    "scene_img": "scn_raat",
+    "scene_emoji": "🌙",
+    "sentence_pre": "बाहर बहुत ",
+    "sentence_post": " थी।",
+    "answer": "ठंड",
+    "options": [
+     {
+      "word": "अँधेरा",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_andhera",
+      "sentence_audio": "vo_p5_try_andhera"
+     },
+     {
+      "word": "रात",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_raat",
+      "sentence_audio": "vo_p5_try_raat"
+     },
+     {
+      "word": "चाँद",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_chand",
+      "sentence_audio": "vo_p5_try_chand"
+     },
+     {
+      "word": "ठंड",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_thand",
+      "sentence_audio": "vo_p5_try_thand"
+     },
+     {
+      "word": "कंबल",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_kambal",
+      "sentence_audio": "vo_p5_try_kambal"
+     },
+     {
+      "word": "अंगूर",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_angoor",
+      "sentence_audio": "vo_p5_try_angoor"
+     }
+    ],
+    "opts_text_only": true,
+    "sentence_on_correct": null,
+    "sentence_full": "बाहर बहुत ठंड थी।",
+    "scene_glow": []
+   }
+  },
+  {
+   "id": "P6",
+   "phase": "practice",
+   "eis": "symbolic",
+   "type": "SENTENCE_COMPLETE",
+   "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
+   "audio": {
+    "prompt": "vo_sc_prompt",
+    "hint1": "vo_sc_h1",
+    "hint2": "vo_sc_h2",
+    "hint3": "vo_sc_h3",
+    "correct": "vo_p6_correct"
+   },
+   "data": {
+    "scene_img": "scn_raat",
+    "scene_emoji": "🌙",
+    "sentence_pre": "रीना ने ",
+    "sentence_post": " ओढ़ा और वह सो गई।",
+    "answer": "कंबल",
+    "options": [
+     {
+      "word": "अँधेरा",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_andhera",
+      "sentence_audio": "vo_p6_try_andhera"
+     },
+     {
+      "word": "रात",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_raat",
+      "sentence_audio": "vo_p6_try_raat"
+     },
+     {
+      "word": "चाँद",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_chand",
+      "sentence_audio": "vo_p6_try_chand"
+     },
+     {
+      "word": "ठंड",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_thand",
+      "sentence_audio": "vo_p6_try_thand"
+     },
+     {
+      "word": "कंबल",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_kambal",
+      "sentence_audio": "vo_p6_try_kambal"
+     },
+     {
+      "word": "अंगूर",
+      "img": null,
+      "emoji": null,
+      "audio": "vo_name_angoor",
+      "sentence_audio": "vo_p6_try_angoor"
+     }
+    ],
+    "opts_text_only": true,
+    "sentence_on_correct": null,
+    "sentence_full": "रीना ने कंबल ओढ़ा और वह सो गई।",
+    "scene_glow": []
+   }
+  },
+  {
+   "id": "MG1",
+   "phase": "practice",
+   "eis": "enactive",
+   "type": "FROG_JUMP",
+   "prompt_hi": "शब्द पढ़िए और मेंढक को सही पत्ते पर पहुँचाइए।",
+   "audio": {
+    "prompt": "vo_frog_prompt",
+    "ok": "vo_shabash"
+   },
+   "data": {
+    "rounds": [
+     {
+      "sign": "ं",
+      "turns": [
+       {
+        "target": {
+         "word": "बंदर",
+         "audio": "vo_name_bandar"
+        },
+        "other": {
+         "word": "माँ",
+         "audio": "vo_name_maa"
+        }
+       },
+       {
+        "target": {
+         "word": "संतरा",
+         "audio": "vo_name_santra"
+        },
+        "other": {
+         "word": "आँख",
+         "audio": "vo_name_aankh"
+        }
+       },
+       {
+        "target": {
+         "word": "अंगूर",
+         "audio": "vo_name_angoor"
+        },
+        "other": {
+         "word": "कुआँ",
+         "audio": "vo_name_kuaan"
+        }
+       },
+       {
+        "target": {
+         "word": "पतंग",
+         "audio": "vo_name_patang"
+        },
+        "other": {
+         "word": "साँप",
+         "audio": "vo_name_saanp"
+        }
+       },
+       {
+        "target": {
+         "word": "घंटी",
+         "audio": "vo_name_ghanti"
+        },
+        "other": {
+         "word": "दाँत",
+         "audio": "vo_name_daant"
+        }
+       },
+       {
+        "target": {
+         "word": "पंख",
+         "audio": "vo_name_pankh"
+        },
+        "other": {
+         "word": "पाँच",
+         "audio": "vo_name_paanch"
+        }
+       }
+      ],
+      "intro": "vo_frog_r1",
+      "again": "vo_frog_r1_again"
+     },
+     {
+      "sign": "ँ",
+      "turns": [
+       {
+        "target": {
+         "word": "कुआँ",
+         "audio": "vo_name_kuaan"
+        },
+        "other": {
+         "word": "बंदर",
+         "audio": "vo_name_bandar"
+        }
+       },
+       {
+        "target": {
+         "word": "साँप",
+         "audio": "vo_name_saanp"
+        },
+        "other": {
+         "word": "संतरा",
+         "audio": "vo_name_santra"
+        }
+       },
+       {
+        "target": {
+         "word": "दाँत",
+         "audio": "vo_name_daant"
+        },
+        "other": {
+         "word": "अंगूर",
+         "audio": "vo_name_angoor"
+        }
+       },
+       {
+        "target": {
+         "word": "पाँच",
+         "audio": "vo_name_paanch"
+        },
+        "other": {
+         "word": "पतंग",
+         "audio": "vo_name_patang"
+        }
+       },
+       {
+        "target": {
+         "word": "माँ",
+         "audio": "vo_name_maa"
+        },
+        "other": {
+         "word": "घंटी",
+         "audio": "vo_name_ghanti"
+        }
+       },
+       {
+        "target": {
+         "word": "आँख",
+         "audio": "vo_name_aankh"
+        },
+        "other": {
+         "word": "पंख",
+         "audio": "vo_name_pankh"
+        }
+       }
+      ],
+      "intro": "vo_frog_r2",
+      "again": "vo_frog_r2_again"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CEL",
+   "phase": "practice",
+   "eis": "iconic",
+   "type": "CELEBRATION",
+   "prompt_hi": "बहुत बढ़िया, दोस्त! तुमने कमाल कर दिया!",
+   "audio": {
+    "prompt": "vo_cel_prompt"
+   },
+   "data": {}
+  }
+ ],
+ "end_anim": {
+  "base": "assets/UI/celebration/",
+  "vo": "vo_cel_prompt",
+  "meta": {
+   "cols": 6,
+   "frames": 36,
+   "fw": 329,
+   "fh": 440,
+   "shabaash": {
+    "src": "cel_shabaash.webp",
+    "pre": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "word": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "post": [
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   },
+   "talk": {
+    "src": "cel_talk.webp",
+    "open": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     15,
+     16,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     28,
+     29,
+     30,
+     31,
+     32
+    ]
+   },
+   "idle": {
+    "src": "cel_idle.webp",
+    "loop": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ]
+   }
+  },
+  "track": {
+   "bits": "0110000000111000000011100000001110000011111000000001100000000000000000111111110000001100000001111100011100000001110000000",
+   "step_ms": 25,
+   "ms": 3031
+  }
+ }
+}
