@@ -33,8 +33,8 @@
  },
  "phase_transition_title": {
   "tutorial": "चलिए, शुरू करें!",
-  "guided": "अब हम पहचानेंगे!",
-  "practice": "आख़िरी चुनौती — तैयार?"
+  "guided": "चलिए, साथ में करें!",
+  "practice": "अब आपकी बारी!"
  },
  "phase_distribution": {
   "tutorial": 6,
@@ -57,9 +57,11 @@
  },
  "scaffold_rules": {
   "nudge_timeout_ms": {
-   "guided": 6000,
-   "practice": 8000
+   "tutorial": 13000,
+   "guided": 13000,
+   "practice": 13000
   },
+  "idle_vo_replay_ms": 13000,
   "max_attempts": 3,
   "hint_levels": 3,
   "hand_on_attempt": 3,
@@ -414,8 +416,8 @@
    "vo_landing": "नमस्ते दोस्त! मैं हूँ स्विफ्टी, आज हम बिन्दु और चंद्र बिन्दु वाले शब्द पढ़ेंगे।",
    "vo_try_again": "एक बार फिर सुनिए।",
    "vo_pt_tutorial": "चलिए, शुरू करें!",
-   "vo_pt_guided": "अब हम पहचानेंगे!",
-   "vo_pt_practice": "आख़िरी चुनौती — तैयार?"
+   "vo_pt_guided": "चलिए, साथ में करें!",
+   "vo_pt_practice": "अब आपकी बारी!"
   },
   "image": {
    "obj_aankh": "assets/Images/obj_aankh.webp",

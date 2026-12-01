@@ -4899,6 +4899,26 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 .slide-host:has(.wb-blank) > .bl-shell{ flex:0 0 auto !important; height:auto !important; margin-top:0 !important; }
 .bl-coach .coach-label:has(img,.cl-emoji){ height:auto; }
 
+/* ===== [HI03 checklist 2026-12-01] title screen ===== */
+/* bigger centre card (user: «increase the size of the title center box») */
+.hi03-cover .sg-card{ width:1220px !important; height:640px !important; }
+.hi03-cover .sg-title{ font-size:86px; }
+/* standard speaker on the title = 70 px */
+.hi03-cover .sg-vo{ width:70px !important; height:70px !important; left:90px; bottom:-20px; }
+.hi03-cover .sg-vo svg{ width:100%; height:100%; }
+/* while ▶ pulses nothing else moves except the subtle sky (clouds/sparkles): the balloons hold still */
+.hi03-cover .bl-shell.bl-bob .bl-coach,
+.hi03-cover .bl-shell.bl-bob .bl-coach .bl-img,
+.hi03-cover .bl-shell.bl-bob .bl-coach .bl-svg,
+.hi03-cover .bl-shell.bl-bob .bl-coach .bl-art .bl-svg,
+.hi03-cover .bl-shell.bl-bob .bl-coach .bl-art .bl-glow{ animation:none !important; }
+.hi03-cover .bl-body .bl-glow{ opacity:.75; }
+
+/* [HI03 checklist] an incorrect response is NEVER shown in red - wiggle + a soft grey-blue only */
+:root{ --wrong:#9AA8BE; --wrong-bg:#EEF2F8; }
+.train-coach.is-shake .coach-body{ filter:drop-shadow(0 0 2px rgba(120,135,160,.6)) drop-shadow(0 0 10px rgba(120,135,160,.35)) !important; }
+.opt-cell.wrong, .opt-cell.wrong-flash, .stage.thm-toybox .opt-cell.wrong-flash, .opt-cell.crossed{ box-shadow:0 0 0 4px var(--wrong), 0 6px 14px rgba(120,135,160,.25) !important; }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=cad828787c0a"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_3.webp?v=cad828787c0a"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_4.webp?v=cad828787c0a">
@@ -5090,8 +5110,8 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
  },
  "phase_transition_title": {
   "tutorial": "चलिए, शुरू करें!",
-  "guided": "अब हम पहचानेंगे!",
-  "practice": "आख़िरी चुनौती — तैयार?"
+  "guided": "चलिए, साथ में करें!",
+  "practice": "अब आपकी बारी!"
  },
  "phase_distribution": {
   "tutorial": 6,
@@ -5114,9 +5134,11 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
  },
  "scaffold_rules": {
   "nudge_timeout_ms": {
-   "guided": 6000,
-   "practice": 8000
+   "tutorial": 13000,
+   "guided": 13000,
+   "practice": 13000
   },
+  "idle_vo_replay_ms": 13000,
   "max_attempts": 3,
   "hint_levels": 3,
   "hand_on_attempt": 3,
@@ -5471,8 +5493,8 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
    "vo_landing": "नमस्ते दोस्त! मैं हूँ स्विफ्टी, आज हम बिन्दु और चंद्र बिन्दु वाले शब्द पढ़ेंगे।",
    "vo_try_again": "एक बार फिर सुनिए।",
    "vo_pt_tutorial": "चलिए, शुरू करें!",
-   "vo_pt_guided": "अब हम पहचानेंगे!",
-   "vo_pt_practice": "आख़िरी चुनौती — तैयार?"
+   "vo_pt_guided": "चलिए, साथ में करें!",
+   "vo_pt_practice": "अब आपकी बारी!"
   },
   "image": {
    "obj_aankh": "assets/Images/obj_aankh.webp",
@@ -7059,7 +7081,7 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "7a59a1279fae";
+var __AUDIO_V = "3af595d64bc7";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
@@ -14649,7 +14671,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         if(!mic){ after(); return; }
         const live = ()=> CARD.slides[state.idx] === slide && myGen === _voGen;
         let idleT = 0, done = false;
-        const arm = ()=>{ clearTimeout(idleT); idleT = setTimeout(remind, 7000); };
+        const arm = ()=>{ clearTimeout(idleT); idleT = setTimeout(remind, 13000); };
         const remind = ()=>{ if(done || !live()) return;
           pointNudgeAt(mic);
           sayOpt(clip(d.mic_nudge_audio), ()=>{ if(!done && live()) arm(); }); };
@@ -15241,7 +15263,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       function bumpIdle(){ lastAct = Date.now(); }
       idleTimer = setInterval(()=>{
         if(state.locked) return;
-        if(Date.now() - lastAct < 7000) return;
+        if(Date.now() - lastAct < 13000) return;
         const tgt = words.find(x => d.rounds[round].targets.indexOf(x.dataset.w) >= 0 &&
                                     !x.classList.contains("ps-hit"));
         ghost.classList.remove("gh-dim");
@@ -18844,7 +18866,7 @@ if(document.fonts && document.fonts.load){
     mic.setAttribute("aria-label", "बोलिए"); mic.innerHTML = MIC_CHIP_SVG;
     anchor.appendChild(mic);
     let idleT = 0, over = false;
-    const arm = ()=>{ clearTimeout(idleT); idleT = setTimeout(remind, 7000); };
+    const arm = ()=>{ clearTimeout(idleT); idleT = setTimeout(remind, 13000); };
     const remind = ()=>{ if(over || !live()) return;
       if(typeof pointNudgeAt === "function") pointNudgeAt(mic);
       sayOpt(clip(nudgeId), ()=>{ if(!over && live()) arm(); }); };
@@ -19875,7 +19897,7 @@ if(document.fonts && document.fonts.load){
         const q = window.__ltWaiters; window.__ltWaiters = [];
         q.forEach(fn => { try{ fn(); }catch(e){} });
       };
-      window.landingTrainReady = (fn)=>{ if(window.__ltReady) fn(); else window.__ltWaiters.push(fn); };
+      window.landingTrainReady = (fn)=>{ if(window.__ltReady || document.querySelector(".hi03-cover")) fn(); else window.__ltWaiters.push(fn); };  /* [HI03 checklist] the greeting starts as soon as the title loads */
       /* [r88] two things finish the arrival: the matras landing, and the title written on its
          cloud. The greeting waits for both. */
       window.__ltSteps = 0;
