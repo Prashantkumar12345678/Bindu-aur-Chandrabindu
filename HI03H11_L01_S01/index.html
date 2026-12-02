@@ -4919,6 +4919,11 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 .train-coach.is-shake .coach-body{ filter:drop-shadow(0 0 2px rgba(120,135,160,.6)) drop-shadow(0 0 10px rgba(120,135,160,.35)) !important; }
 .opt-cell.wrong, .opt-cell.wrong-flash, .stage.thm-toybox .opt-cell.wrong-flash, .opt-cell.crossed{ box-shadow:0 0 0 4px var(--wrong), 0 6px 14px rgba(120,135,160,.25) !important; }
 
+/* [HI03 2026-12-02] user: «next button tabhi aaye jab VO khatam ho» - the Next button is not shown at all
+   while it is disabled; it fades in (and pulses) only once the page's VO + CTA are done */
+#navBtn.nav-btn:not(.active){ visibility:hidden; opacity:0; pointer-events:none; }
+#navBtn.nav-btn.active{ visibility:visible; opacity:1; transition:opacity .3s ease; }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=cad828787c0a"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_3.webp?v=cad828787c0a"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_4.webp?v=cad828787c0a">
