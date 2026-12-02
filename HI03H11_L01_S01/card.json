@@ -22,8 +22,8 @@
    "ँ"
   ],
   "balloon_colors": [
-   3,
-   4
+   0,
+   9
   ]
  },
  "phase_transition_audio": {
@@ -37,9 +37,9 @@
   "practice": "अब आपकी बारी!"
  },
  "phase_distribution": {
-  "tutorial": 6,
+  "tutorial": 7,
   "guided": 5,
-  "practice": 8
+  "practice": 5
  },
  "ui_sfx": {
   "play": "sfx_play_button",
@@ -150,8 +150,8 @@
    "vo_letter_chb": "assets/Audio/vo_letter_chb.ogg",
    "vo_matra_anu": "assets/Audio/vo_matra_anu.ogg",
    "vo_matra_chb": "assets/Audio/vo_matra_chb.ogg",
+   "vo_meet_oont": "assets/Audio/vo_meet_oont.ogg",
    "vo_meet_patang": "assets/Audio/vo_meet_patang.ogg",
-   "vo_meet_poonchh": "assets/Audio/vo_meet_poonchh.ogg",
    "vo_mic_nudge": "assets/Audio/vo_mic_nudge.ogg",
    "vo_name_aankh": "assets/Audio/vo_name_aankh.ogg",
    "vo_name_anda": "assets/Audio/vo_name_anda.ogg",
@@ -293,7 +293,7 @@
    "vo_t5_base": "यह अक्षर देखिए, आ।",
    "vo_t5_onset": "आ पर चंद्रबिन्दु लगाने से बना आँ।",
    "vo_t5_result": "आँ और ख मिलकर बना आँख। अब आप भी बोलकर देखिए — आँख।",
-   "vo_meet_poonchh": "पूँछ, इसमें पू पर चंद्रबिन्दु का चिह्न है। बोलकर देखिए।",
+   "vo_meet_oont": "ऊँट, इसमें ऊ पर चंद्रबिन्दु का चिह्न है। बोलकर देखिए।",
    "vo_t6_prompt": "आइए, अँ के चिह्न वाले कुछ अन्य शब्द देखते हैं।",
    "vo_sort_h1": "फिर से कोशिश कीजिए। देखिए, इस शब्द पर कौन-सा चिह्न लगा है।",
    "vo_g0d_oont": "ऊँट शब्द में ऊ पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
@@ -433,8 +433,7 @@
    "obj_paanch": "assets/Images/obj_paanch.webp",
    "obj_patang": "assets/Images/obj_patang.webp",
    "obj_poonchh": "assets/Images/obj_poonchh.webp",
-   "obj_santra": "assets/Images/obj_santra.webp",
-   "scn_raat": "assets/Images/scn_raat.webp"
+   "obj_santra": "assets/Images/obj_santra.webp"
   },
   "audio_ext": "ogg",
   "img_ext": "webp"
@@ -445,7 +444,7 @@
    "phase": "tutorial",
    "eis": "enactive",
    "type": "SIGN_INTRO",
-   "prompt_hi": "(◌ं) और (◌ँ)",
+   "prompt_hi": "",
    "audio": {},
    "data": {
     "signs": [
@@ -468,7 +467,42 @@
        "dot": 2714
       }
      }
-    ]
+    ],
+    "no_heading": true
+   }
+  },
+  {
+   "id": "T2D",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "PAIR_LISTEN",
+   "prompt_hi": "",
+   "audio": {
+    "tap": "vo_t2_tap"
+   },
+   "data": {
+    "cards": [
+     {
+      "word": "बंदर",
+      "matra": "ं",
+      "img": "obj_bandar",
+      "emoji": "🐒",
+      "audio": "vo_name_bandar",
+      "line": "vo_t2_bandar",
+      "glow_ms": 3995
+     },
+     {
+      "word": "चाँद",
+      "matra": "ँ",
+      "img": "obj_chand",
+      "emoji": "🌙",
+      "audio": "vo_name_chand",
+      "line": "vo_t2_chand",
+      "glow_ms": 3812
+     }
+    ],
+    "demo": true,
+    "no_heading": true
    }
   },
   {
@@ -622,14 +656,14 @@
    "data": {
     "examples": [
      {
-      "word": "पूँछ",
+      "word": "ऊँट",
       "matra": "ँ",
-      "img": "obj_poonchh",
-      "emoji": "🐿️",
+      "img": "obj_oont",
+      "emoji": "🐫",
       "no_pic": false,
-      "audio_line": "vo_meet_poonchh",
-      "pic_ms": 700,
-      "matra_ms": 1439,
+      "audio_line": "vo_meet_oont",
+      "pic_ms": 610,
+      "matra_ms": 1285,
       "matra_audio": null
      }
     ],
@@ -1047,276 +1081,103 @@
    "id": "P3",
    "phase": "practice",
    "eis": "symbolic",
-   "type": "SENTENCE_COMPLETE",
+   "type": "STORY_FILL",
    "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
    "audio": {
     "prompt": "vo_sc_prompt",
     "hint1": "vo_sc_h1",
     "hint2": "vo_sc_h2",
-    "hint3": "vo_sc_h3",
-    "correct": "vo_p3_correct"
+    "hint3": "vo_sc_h3"
    },
    "data": {
-    "scene_img": "scn_raat",
-    "scene_emoji": "🌙",
-    "sentence_pre": "",
-    "sentence_post": " हो चुका था।",
-    "answer": "अँधेरा",
     "options": [
      {
       "word": "अँधेरा",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_andhera",
-      "sentence_audio": "vo_p3_try_andhera"
+      "audio": "vo_name_andhera"
      },
      {
       "word": "रात",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_raat",
-      "sentence_audio": "vo_p3_try_raat"
+      "audio": "vo_name_raat"
      },
      {
       "word": "चाँद",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_chand",
-      "sentence_audio": "vo_p3_try_chand"
+      "audio": "vo_name_chand"
      },
      {
       "word": "ठंड",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_thand",
-      "sentence_audio": "vo_p3_try_thand"
+      "audio": "vo_name_thand"
      },
      {
       "word": "कंबल",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_kambal",
-      "sentence_audio": "vo_p3_try_kambal"
+      "audio": "vo_name_kambal"
      },
      {
       "word": "अंगूर",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_angoor",
-      "sentence_audio": "vo_p3_try_angoor"
+      "audio": "vo_name_angoor"
      }
     ],
-    "opts_text_only": true,
-    "sentence_on_correct": null,
-    "sentence_full": "अँधेरा हो चुका था।",
-    "scene_glow": []
-   }
-  },
-  {
-   "id": "P4",
-   "phase": "practice",
-   "eis": "symbolic",
-   "type": "SENTENCE_COMPLETE",
-   "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
-   "audio": {
-    "prompt": "vo_sc_prompt",
-    "hint1": "vo_sc_h1",
-    "hint2": "vo_sc_h2",
-    "hint3": "vo_sc_h3",
-    "correct": "vo_p4_correct"
-   },
-   "data": {
-    "scene_img": "scn_raat",
-    "scene_emoji": "🌙",
-    "sentence_pre": "आसमान में ",
-    "sentence_post": " चमक रहा था।",
-    "answer": "चाँद",
-    "options": [
+    "parts": [
      {
-      "word": "अँधेरा",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_andhera",
-      "sentence_audio": "vo_p4_try_andhera"
+      "pre": "",
+      "post": " हो चुका था।",
+      "answer": "अँधेरा",
+      "full": "अँधेरा हो चुका था।",
+      "correct_audio": "vo_p3_correct",
+      "tries": {
+       "अँधेरा": "vo_p3_try_andhera",
+       "रात": "vo_p3_try_raat",
+       "चाँद": "vo_p3_try_chand",
+       "ठंड": "vo_p3_try_thand",
+       "कंबल": "vo_p3_try_kambal",
+       "अंगूर": "vo_p3_try_angoor"
+      }
      },
      {
-      "word": "रात",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_raat",
-      "sentence_audio": "vo_p4_try_raat"
+      "pre": "आसमान में ",
+      "post": " चमक रहा था।",
+      "answer": "चाँद",
+      "full": "आसमान में चाँद चमक रहा था।",
+      "correct_audio": "vo_p4_correct",
+      "tries": {
+       "अँधेरा": "vo_p4_try_andhera",
+       "रात": "vo_p4_try_raat",
+       "चाँद": "vo_p4_try_chand",
+       "ठंड": "vo_p4_try_thand",
+       "कंबल": "vo_p4_try_kambal",
+       "अंगूर": "vo_p4_try_angoor"
+      }
      },
      {
-      "word": "चाँद",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_chand",
-      "sentence_audio": "vo_p4_try_chand"
+      "pre": "बाहर बहुत ",
+      "post": " थी।",
+      "answer": "ठंड",
+      "full": "बाहर बहुत ठंड थी।",
+      "correct_audio": "vo_p5_correct",
+      "tries": {
+       "अँधेरा": "vo_p5_try_andhera",
+       "रात": "vo_p5_try_raat",
+       "चाँद": "vo_p5_try_chand",
+       "ठंड": "vo_p5_try_thand",
+       "कंबल": "vo_p5_try_kambal",
+       "अंगूर": "vo_p5_try_angoor"
+      }
      },
      {
-      "word": "ठंड",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_thand",
-      "sentence_audio": "vo_p4_try_thand"
-     },
-     {
-      "word": "कंबल",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_kambal",
-      "sentence_audio": "vo_p4_try_kambal"
-     },
-     {
-      "word": "अंगूर",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_angoor",
-      "sentence_audio": "vo_p4_try_angoor"
+      "pre": "रीना ने ",
+      "post": " ओढ़ा और वह सो गई।",
+      "answer": "कंबल",
+      "full": "रीना ने कंबल ओढ़ा और वह सो गई।",
+      "correct_audio": "vo_p6_correct",
+      "tries": {
+       "अँधेरा": "vo_p6_try_andhera",
+       "रात": "vo_p6_try_raat",
+       "चाँद": "vo_p6_try_chand",
+       "ठंड": "vo_p6_try_thand",
+       "कंबल": "vo_p6_try_kambal",
+       "अंगूर": "vo_p6_try_angoor"
+      }
      }
-    ],
-    "opts_text_only": true,
-    "sentence_on_correct": null,
-    "sentence_full": "आसमान में चाँद चमक रहा था।",
-    "scene_glow": []
-   }
-  },
-  {
-   "id": "P5",
-   "phase": "practice",
-   "eis": "symbolic",
-   "type": "SENTENCE_COMPLETE",
-   "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
-   "audio": {
-    "prompt": "vo_sc_prompt",
-    "hint1": "vo_sc_h1",
-    "hint2": "vo_sc_h2",
-    "hint3": "vo_sc_h3",
-    "correct": "vo_p5_correct"
-   },
-   "data": {
-    "scene_img": "scn_raat",
-    "scene_emoji": "🌙",
-    "sentence_pre": "बाहर बहुत ",
-    "sentence_post": " थी।",
-    "answer": "ठंड",
-    "options": [
-     {
-      "word": "अँधेरा",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_andhera",
-      "sentence_audio": "vo_p5_try_andhera"
-     },
-     {
-      "word": "रात",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_raat",
-      "sentence_audio": "vo_p5_try_raat"
-     },
-     {
-      "word": "चाँद",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_chand",
-      "sentence_audio": "vo_p5_try_chand"
-     },
-     {
-      "word": "ठंड",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_thand",
-      "sentence_audio": "vo_p5_try_thand"
-     },
-     {
-      "word": "कंबल",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_kambal",
-      "sentence_audio": "vo_p5_try_kambal"
-     },
-     {
-      "word": "अंगूर",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_angoor",
-      "sentence_audio": "vo_p5_try_angoor"
-     }
-    ],
-    "opts_text_only": true,
-    "sentence_on_correct": null,
-    "sentence_full": "बाहर बहुत ठंड थी।",
-    "scene_glow": []
-   }
-  },
-  {
-   "id": "P6",
-   "phase": "practice",
-   "eis": "symbolic",
-   "type": "SENTENCE_COMPLETE",
-   "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
-   "audio": {
-    "prompt": "vo_sc_prompt",
-    "hint1": "vo_sc_h1",
-    "hint2": "vo_sc_h2",
-    "hint3": "vo_sc_h3",
-    "correct": "vo_p6_correct"
-   },
-   "data": {
-    "scene_img": "scn_raat",
-    "scene_emoji": "🌙",
-    "sentence_pre": "रीना ने ",
-    "sentence_post": " ओढ़ा और वह सो गई।",
-    "answer": "कंबल",
-    "options": [
-     {
-      "word": "अँधेरा",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_andhera",
-      "sentence_audio": "vo_p6_try_andhera"
-     },
-     {
-      "word": "रात",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_raat",
-      "sentence_audio": "vo_p6_try_raat"
-     },
-     {
-      "word": "चाँद",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_chand",
-      "sentence_audio": "vo_p6_try_chand"
-     },
-     {
-      "word": "ठंड",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_thand",
-      "sentence_audio": "vo_p6_try_thand"
-     },
-     {
-      "word": "कंबल",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_kambal",
-      "sentence_audio": "vo_p6_try_kambal"
-     },
-     {
-      "word": "अंगूर",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_angoor",
-      "sentence_audio": "vo_p6_try_angoor"
-     }
-    ],
-    "opts_text_only": true,
-    "sentence_on_correct": null,
-    "sentence_full": "रीना ने कंबल ओढ़ा और वह सो गई।",
-    "scene_glow": []
+    ]
    }
   },
   {

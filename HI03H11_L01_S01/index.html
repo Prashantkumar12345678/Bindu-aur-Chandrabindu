@@ -4573,21 +4573,68 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
   background:linear-gradient(180deg,#BFE7FF 0%,#DFF4FF 26%,#8FD7A8 27%,#7CCB98 31%,#5FC3E8 32%,#3FA9D9 100%);
   user-select:none; }
 .fj-bg{ position:absolute; inset:-8%; translate:0 -2%; }
-.fj-bgimg{ position:absolute; left:-3%; top:-3%; width:106%; height:106%; object-fit:cover;
+.fj-bgimg,.fj-surface{ position:absolute; left:-3%; top:-3%; width:106%; height:106%; object-fit:cover;
   animation:fjPondDrift 14s ease-in-out infinite alternate; }
 @keyframes fjPondDrift{
   from{ left:-4.8%; top:-3.35%; }
   to{ left:-1.2%; top:-2.65%; }
 }
 .fj-world{ position:absolute; inset:0; }
+.fj-pond-life{ position:absolute; inset:0; pointer-events:none; }
+.fj-pond-bloom{ position:absolute; left:var(--bloom-x); top:var(--bloom-y);
+  width:var(--bloom-size,82px); aspect-ratio:1; translate:-50% -50%; opacity:.87;
+  animation:fjBloomDrift 5.8s var(--bloom-phase) ease-in-out infinite; }
+.fj-pond-bloom-pink{ --bloom-x:10%; --bloom-y:25%; --bloom-phase:-2s; }
+.fj-pond-bloom-lilac{ --bloom-x:90%; --bloom-y:41%; --bloom-phase:-8s; --bloom-size:73px; --bloom-hue:-45deg; }
+.fj-pond-bloom-gold{ --bloom-x:13%; --bloom-y:75%; --bloom-phase:-12s; --bloom-size:68px; --bloom-hue:47deg; }
+.fj-pond-bloom i{ display:block; width:100%; height:100%; background:var(--fj-lotus-art) 100% 0 / 400% 100% no-repeat;
+  filter:hue-rotate(var(--bloom-hue,0deg)) drop-shadow(0 3px 2px #0e5a5460);
+  animation:fjAmbientBloom 15s var(--bloom-phase) steps(1,end) infinite; }
+@keyframes fjBloomDrift{
+  0%,100%{ transform:translate(-3px,1px) rotate(-3deg); }
+  50%{ transform:translate(3px,-3px) rotate(3deg); }
+}
+@keyframes fjAmbientBloom{
+  0%,91%{ background-position-x:0%; }
+  16%,87%{ background-position-x:33.333%; }
+  18%,83%{ background-position-x:66.667%; }
+  21%{ background-position-x:100%; }
+}
+.fj-pond-swimmer{ --fish-start:4%; --fish-end:88%; --fish-y:60%; --fish-bend:7%;
+  position:absolute; width:64px; aspect-ratio:1.7; translate:-50% -50%;
+  animation:fjUnderwaterSwim 22s -5s linear infinite; }
+.fj-pond-swimmer:nth-child(2){ --fish-start:97%; --fish-end:22%; --fish-y:19%; --fish-bend:-7%;
+  width:49px; animation-duration:27s; animation-delay:-13s; }
+.fj-pond-swimmer img{ width:100%; height:100%; object-fit:contain;
+  filter:saturate(.72) brightness(.9) blur(.55px);
+  animation:fjSwimStroke .8s ease-in-out infinite alternate; }
+.fj-pond-swimmer:nth-child(2) img{ scale:-1 1; animation-delay:-.4s; }
+@keyframes fjUnderwaterSwim{
+  0%{ left:var(--fish-start); top:var(--fish-y); opacity:0; }
+  12%{ opacity:.47; }
+  33%{ top:calc(var(--fish-y) + var(--fish-bend)); }
+  47%{ opacity:.52; }
+  66%,100%{ left:var(--fish-end); top:var(--fish-y); opacity:0; }
+}
+@keyframes fjSwimStroke{
+  from{ transform:scaleX(.94) rotate(-6deg); }
+  to{ transform:scaleX(1) rotate(5deg); }
+}
+@media (prefers-reduced-motion:reduce){
+  .fj-pond-bloom,.fj-pond-bloom i{ animation:none; }
+  .fj-pond-swimmer{ display:none; }
+}
 .fj-water{ position:absolute; inset:0; overflow:hidden; pointer-events:none;
   mask-image:linear-gradient(transparent,#000 12%,#000 91%,transparent); }
 .fj-water::before,.fj-water::after{ content:""; position:absolute; inset:-14px;
   background-image:var(--fj-glints); background-repeat:repeat; background-size:540px 215px;
-  opacity:.24; animation:fjWaterGlide 13s ease-in-out infinite alternate; }
-.fj-water::after{ background-position:210px 115px; background-size:750px 288px; opacity:.16;
-  animation:fjWaterGlide 19s -8s ease-in-out infinite alternate-reverse; filter:blur(1px); }
-@keyframes fjWaterGlide{ from{ transform:translate(-10px,-3px) scale(1.01); } to{ transform:translate(10px,3px) scale(1.035); } }
+  opacity:.28; animation:fjWaterGlide 8s ease-in-out infinite alternate; }
+.fj-water::after{ background-position:210px 115px; background-size:750px 288px; opacity:.18;
+  animation:fjWaterGlide 13s -6s ease-in-out infinite alternate-reverse; filter:blur(1px); }
+@keyframes fjWaterGlide{
+  from{ transform:translate(-23px,-9px) scale(1.07); }
+  to{ transform:translate(23px,9px) scale(1.11); }
+}
 .fj-pad,.fj-stone,.fj-trail,.fj-lookahead,.fj-checkpoint{
   position:absolute; translate:-50% -50%; width:226px; height:158px; }
 .fj-pad{ appearance:none; padding:0; background:none; border:0; cursor:default; transform:scale(.9); opacity:0;
@@ -4600,9 +4647,9 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 .fj-leaf{ position:absolute; inset:0; pointer-events:none; }
 .fj-leafimg,.fj-island-art{ width:100%; height:100%; object-fit:contain; pointer-events:none;
   filter:drop-shadow(0 7px 4px #174b5166); }
-.fj-pad.fj-in .fj-leaf{ animation:fjFloat 4.6s ease-in-out infinite; }
-.fj-R.fj-in .fj-leaf{ animation-delay:-2.3s; }
-@keyframes fjFloat{ 0%,100%{ translate:0 0; } 50%{ translate:0 -3px; } }
+.fj-pad.fj-in:not(.fj-picked,.fj-ok){ animation:fjFloat 3.4s ease-in-out infinite; }
+.fj-R.fj-in:not(.fj-picked,.fj-ok){ animation-delay:-1.7s; }
+@keyframes fjFloat{ 0%,100%{ translate:-50% -50%; } 50%{ translate:calc(-50% + 4px) calc(-50% - 7px); } }
 .fj-leaf:not(:has(img)){ background:radial-gradient(ellipse at 45% 35%,#c2e889 0%,#65b465 65%,#367b59 100%); border-radius:50%; }
 .fj-word{ position:absolute; left:49%; top:51%; transform:translate(-50%,-50%); color:#163f2e;
   font:800 48px/1.2 var(--font-hi); white-space:nowrap; pointer-events:none;
@@ -4628,8 +4675,8 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 .fj-frog.fj-back{ animation:fjBack .5s cubic-bezier(.3,1.6,.5,1); }
 @keyframes fjBack{ from{ opacity:0; } to{ opacity:1; } }
 .fj-mark{ position:absolute; z-index:1; left:50%; top:62%; translate:-50% -50%;
-  color:#fff8bf; filter:drop-shadow(1px 0 #26561f) drop-shadow(-1px 0 #26561f)
-    drop-shadow(0 2px #26561f); }
+  color:#fff9e5; filter:drop-shadow(1px 0 #593320) drop-shadow(-1px 0 #593320)
+    drop-shadow(0 2px #593320); }
 .fj-frog[data-pose="jump"] .fj-mark{ top:56%; }
 .fj-mark .sg-sign{ display:block; width:43px; height:39px; margin:0; }
 .fj-mark .sg-ring{ display:none; }
@@ -4644,6 +4691,31 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
   border:6px solid rgba(255,255,255,.9); transform:translate(-50%,-50%); animation:fjSplash .9s ease-out forwards; }
 .fj-splash.on::after{ border-width:4px; animation-delay:.15s; }
 @keyframes fjSplash{ from{ width:20px; height:8px; opacity:1; } to{ width:220px; height:70px; opacity:0; } }
+.fj-pond-reward{ position:absolute; inset:0; pointer-events:none; }
+.fj-lotus{ position:absolute; width:84px; height:84px; translate:-50% -50%;
+  animation:fjLotusFade 1.24s ease both; }
+.fj-lotus i{ display:block; width:100%; height:100%; background-repeat:no-repeat;
+  background-size:400% 100%; animation:fjLotusOpen .58s steps(4,jump-none) both; }
+@keyframes fjLotusOpen{ from{ background-position:0% 0; } to{ background-position:100% 0; } }
+@keyframes fjLotusFade{ 0%{ opacity:0; scale:.83; } 16%,68%{ opacity:.9; scale:1; } 100%{ opacity:0; scale:.97; } }
+.fj-fish{ --fj-fish-delay:90ms; position:absolute; width:0; height:0; }
+.fj-fish-left{ scale:-1 1; }
+.fj-fish-small{ --fj-fish-delay:245ms; }
+.fj-fish img{ position:absolute; left:-23px; top:-15px; width:46px; height:30px;
+  object-fit:contain; animation:fjFishLeap .64s var(--fj-fish-delay) linear both; }
+.fj-fish-small img{ width:36px; height:24px; left:-18px; top:-12px; }
+.fj-fish::before,.fj-fish::after{ content:""; position:absolute; top:0; left:0; width:30px; height:10px;
+  translate:-50% -50%; border:2px solid #ecffffbd; border-radius:50%;
+  animation:fjFishRing .34s var(--fj-fish-delay) ease-out both; }
+.fj-fish::after{ left:56px; animation-delay:calc(var(--fj-fish-delay) + .57s); }
+@keyframes fjFishLeap{
+  0%{ opacity:0; transform:translate(0,3px) rotate(-48deg) scale(.6); }
+  13%{ opacity:1; transform:translate(7px,-19px) rotate(-38deg); }
+  44%{ opacity:1; transform:translate(25px,-39px) rotate(-4deg); }
+  74%{ opacity:1; transform:translate(42px,-22px) rotate(32deg); }
+  100%{ opacity:0; transform:translate(56px,4px) rotate(53deg) scale(.7); }
+}
+@keyframes fjFishRing{ 0%{ opacity:.65; scale:.44; } 100%{ opacity:0; scale:1.65; } }
 .fj-sr-only{ position:absolute; width:1px; height:1px; padding:0; overflow:hidden;
   clip-path:inset(50%); white-space:nowrap; pointer-events:none; }
 /* the painted pond, leaf, frog and splash (assets/Frog) */
@@ -4705,6 +4777,13 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
   background-size:calc(var(--f) * 100%) 100%; background-position:0 0; }
 .fj-sheet.run{ animation:fjSheet var(--ms) steps(var(--f), jump-none) var(--it) both; }
 @keyframes fjSheet{ from{ background-position:0% 0; } to{ background-position:100% 0; } }
+.fj-frog[data-pose="sit"] .fj-sheet.run{ animation-name:fjBlinkAndLick; animation-timing-function:steps(1,end); }
+@keyframes fjBlinkAndLick{
+  0%{ background-position:0% 0; }
+  70%{ background-position:33.3333% 0; }
+  77%{ background-position:66.6667% 0; }
+  88%,100%{ background-position:100% 0; }
+}
 .fj-frog.fj-sheeted .fj-fimg{ visibility:hidden; }
 @media (prefers-reduced-motion:reduce){
   .bl-flame,.bl-shell.bl-bob .bl-coach .bl-svg,.fj-frog .fj-fimg{ animation:none !important; }
@@ -4720,6 +4799,50 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 .bl-shell.bl-bob .bl-coach .bl-art .bl-svg{ animation:blSway 4.2s ease-in-out infinite; animation-delay:var(--bl-delay,0s); transform-origin:50% 8%; }
 /* the painted sky behind the balloon screens (missing file = the plain page, as now) */
 #stage.bl-skybg{ background-image:url("assets/Images/bg_sky.webp"); background-size:cover; background-position:center bottom; }
+#stage.g0d-background{
+  background:
+    radial-gradient(ellipse 70% 26% at 10% 111%, #a8d574 99%, transparent 100%),
+    radial-gradient(ellipse 73% 25% at 94% 110%, #b6dc83 99%, transparent 100%),
+    radial-gradient(ellipse 63% 28% at 81% 106%, #c9e6a5 99%, transparent 100%),
+    radial-gradient(ellipse 62% 25% at 7% 105%, #d5ebba 99%, transparent 100%),
+    linear-gradient(to bottom, #e8f5ff, #f7fcff 93%, #b6dc83 93%);
+}
+#stage.g0d-background .bl-sky{ inset:0; }
+#stage.g0d-background .bl-cloud{ width:108px; height:32px; animation:none; }
+#stage.g0d-background .bl-cloud.c1{ left:0; top:22%; transform:scale(.65); }
+#stage.g0d-background .bl-cloud.c2{ display:none; }
+#stage.g0d-background .bl-cloud.c3{ left:auto; right:7%; top:38%; transform:scale(.7); }
+#stage.g0d-background .slide-host{ gap:8px; }
+#stage.g0d-background .slide-host > .bl-shell{ --tc-shell-h:364px; flex-shrink:0; }
+#stage.g0d-background .slide-host > .tr-tray{ margin-top:5px; }
+#stage.g0d-background .bl-rail{ column-gap:74px !important; }
+#stage.g0d-background .bl-body :is(.bl-img,.bl-svg){ animation:none; }
+#stage.g0d-background .bl-shell.complete .bl-coach.is-correct .coach-body{
+  filter:drop-shadow(0 3px 9px rgba(51,155,91,.24));
+}
+#stage.g0d-background .bl-body .coach-label{
+  top:90.5%; translate:0 -50%;
+  filter:drop-shadow(2px 0 #351b11) drop-shadow(-2px 0 #351b11)
+    drop-shadow(0 2px #351b11) drop-shadow(0 -2px #351b11);
+}
+#stage.g0d-background .coach-label .sg-sign{
+  display:block; width:64px; height:42px; margin:0; transform:none;
+}
+#stage.g0d-background .coach-label .sg-ring{ display:none; }
+#stage.g0d-background .coach-label .sg-anu i{
+  top:50%; width:30px; height:30px; transform:translate(-50%,-50%);
+}
+#stage.g0d-background .coach-label .sg-chb i{ top:2px !important; width:17px; height:17px; transform:translateX(-50%); }
+#stage.g0d-background .coach-label .sg-chb b{
+  top:21px; width:56px; height:19px; border-width:0 7px 7px; border-radius:0 0 28px 28px;
+}
+body:not(.is-start,.is-end) #stage.g0d-background::before,
+body:not(.is-start,.is-end) #stage.g0d-background::after{
+  content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
+  background:url("assets/Images/g0d_wildflowers.webp?v=1f28dfe39693") center bottom / contain no-repeat;
+}
+#stage.g0d-background::before{ left:8%; }
+#stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
 /* the live glow over a painted balloon's burner: a soft flicker, a big flare when it lifts */
 .bl-body .bl-glow{ position:absolute; left:50%; top:72.5%; width:22%; height:11%; transform:translate(-50%,-50%);
   border-radius:50%; pointer-events:none; mix-blend-mode:screen; z-index:2;
@@ -4736,7 +4859,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=cad828787c0a") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=1f28dfe39693") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -4756,6 +4879,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 }
 .hi03-cover .sg-sub:empty { display: none; }
 .hi03-cover #sgHero { margin-top: 4px; }
+.hi03-cover #sgHero .bl-sky { display: none; }
 
 /* [HI03 2026-11-30] user: «ballon pai box nhi chahiye, bss sign ho» - no cream panel on any balloon;
    whatever the balloon carries is written straight on the envelope, white with a dark outline */
@@ -4824,7 +4948,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 /* ===================== SIGN_INTRO · T1 «(ं) और (ँ)» - only the two signs, animated on the VO */
 .si-row{ display:flex; justify-content:center; align-items:center; gap:80px; width:100%; margin:auto 0; padding:10px 0 60px; }
 .si-card{ all:unset; position:relative; display:flex; flex-direction:column; align-items:center; gap:6px;
-  width:300px; padding:18px 10px 14px; background:#fff; border:6px solid #F2C94C; border-radius:30px;
+  width:300px; padding:18px 10px 14px; background:#fff; border:6px solid #8EC5FF; border-radius:30px;
   box-shadow:0 10px 24px rgba(11,61,140,.12); opacity:0; transform:scale(.4) translateY(40px); cursor:default; }
 .si-card.si-chb{ border-color:#8EC5FF; }
 .si-card.si-in{ opacity:1; transform:none; animation:siIn .6s cubic-bezier(.34,1.5,.6,1) both; }
@@ -4924,9 +5048,173 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 #navBtn.nav-btn:not(.active){ visibility:hidden; opacity:0; pointer-events:none; }
 #navBtn.nav-btn.active{ visibility:visible; opacity:1; transition:opacity .3s ease; }
 
+/* [HI03] T1 · arrow points at each sign before the VO names it (user 2026-12-02) */
+.si-arrow{ position:absolute; top:34px; left:128px; width:96px; height:48px; opacity:0; pointer-events:none; z-index:3; }
+.si-card.si-chb .si-arrow{ left:150px; top:36px; }
+.si-arrow svg{ width:100%; height:100%; overflow:visible; }
+.si-arrow path{ fill:none; stroke:#1E6FD9; stroke-width:11; stroke-linecap:round; stroke-linejoin:round; }
+.si-card.si-point .si-arrow{ opacity:1; animation:siArrowIn .45s cubic-bezier(.34,1.5,.6,1) both, siArrowNudge .9s ease-in-out .45s infinite; }
+@keyframes siArrowIn{ from{ opacity:0; transform:translateX(60px); } to{ opacity:1; transform:none; } }
+@keyframes siArrowNudge{ 0%,100%{ transform:none; } 50%{ transform:translateX(-12px); } }
+.si-card.si-moonglow .si-moon{ animation:siMoonGlow 1.4s ease-in-out; }
+@keyframes siMoonGlow{ 0%,100%{ filter:none; } 30%,70%{ filter:drop-shadow(0 0 8px #FFB020) drop-shadow(0 0 18px #FFD36B); } }
+
+/* [HI03] T1 v3 (user 2026-12-02, S05 reference): two rows · [ big sign card ] → name ·
+   sign comes first, then the arrow, then the name with the VO */
+.si-row{ flex-direction:column !important; gap:36px !important; padding:0 !important; margin:auto !important; }
+.si-card{ flex-direction:row !important; gap:44px !important; width:auto !important; padding:0 !important;
+  background:none !important; border:0 !important; box-shadow:none !important; align-items:center !important; }
+.si-card.si-now, .si-card.si-chb.si-now{ box-shadow:none !important; }
+.si-box{ display:flex; align-items:center; justify-content:center; width:250px; height:250px; background:#fff;
+  border:6px solid #8EC5FF; border-radius:32px; box-shadow:0 10px 24px rgba(11,61,140,.12); transition:box-shadow .3s; }
+.si-card.si-chb .si-box{ border-color:#8EC5FF; }
+.si-card.si-now .si-box{ box-shadow:0 0 0 10px rgba(255,200,60,.28), 0 10px 24px rgba(11,61,140,.15); }
+.si-card.si-chb.si-now .si-box{ box-shadow:0 0 0 10px rgba(120,180,255,.3), 0 10px 24px rgba(11,61,140,.15); }
+.si-art{ width:220px !important; height:220px !important; }
+.si-card .si-arrow{ position:relative !important; left:auto !important; top:auto !important; width:120px !important; height:70px !important; flex:0 0 auto; }
+.si-card .si-arrow path{ stroke:#8EC1F0; stroke-width:14; }
+.si-card.si-point .si-arrow{ opacity:1; animation:siArrowIn2 .45s cubic-bezier(.34,1.5,.6,1) both; }
+.si-card.si-now.si-point .si-arrow{ animation:siArrowIn2 .45s cubic-bezier(.34,1.5,.6,1) both, siArrowNudge2 .9s ease-in-out .45s infinite; }
+@keyframes siArrowIn2{ from{ opacity:0; transform:translateX(-50px); } to{ opacity:1; transform:none; } }
+@keyframes siArrowNudge2{ 0%,100%{ transform:none; } 50%{ transform:translateX(12px); } }
+.si-name{ width:400px; text-align:left; font-size:96px !important; line-height:1.25 !important; opacity:0; transform:scale(.6); transform-origin:left center; }
+.si-card.si-named .si-name{ opacity:1; transform:none; animation:siIn .5s cubic-bezier(.34,1.5,.6,1) both; }
+
+/* [HI03] T3–T6 bigger words + centred (user 2026-12-02: «font bada kr do», «right ki taraf jada lag raha») */
+.mb-v2 .mb-word{ height:176px !important; font-size:140px !important; }
+.mb-v2 .mb-panel:not(.mb-arrow){ min-width:330px; }
+.mx-v2 .mx-wordbox .glyph.mx-word{ font-size:132px !important; }
+.si-row{ gap:26px !important; transform:translateY(-30px); }
+.si-box{ width:214px; height:214px; }
+.si-art{ width:190px !important; height:190px !important; }
+.si-name{ font-size:84px !important; width:360px; }
+.mb-row.mb-v2{ transform:translateX(-100px); }
+
+/* [HI03] title screen (user 2026-12-02): text a little smaller + a soft 3D lift; balloons bigger and lower.
+   Scale the whole balloon shell (sign + glow move with it, so nothing drifts out of place). */
+.hi03-cover .sg-title{ font-size:72px !important;
+  text-shadow:0 2px 0 #fff, 0 4px 0 #C9DAF2, 0 6px 0 #A9C2E6, 0 10px 14px rgba(11,61,140,.22) !important; }
+.hi03-cover .bl-shell{ scale:1.25; translate:0 46px; transform-origin:50% 50%; }
+.si-row{ transform:translate(50px,-30px) !important; }
+.hi03-tw{ display:inline-block; transform-origin:50% 100%; }
+
+/* [HI03] T3/T5 (user 2026-12-02 «bindu center nahi aata, phir word palat jata hai»): the base layer (स) and
+   the result (संतरा) are stacked in one grid cell - start-align BOTH so the lone स sits exactly where the
+   स of संतरा will be; the box is already as wide as the result, so nothing shifts when it forms */
+.mb-v2 .mb-rword > .mb-rbase, .mb-v2 .mb-rword > .mb-result{ justify-self:start !important; }
+.mb-v2 .mb-rword.mb-settle{ animation:none !important; }
+
+/* [HI03] title colour (user 2026-12-02, colour-theory pass): the sky is a light blue, so its complement is
+   warm yellow-orange - sunny golden-yellow fill (bright + friendly for 8-year-olds, and analogous to the red /
+   orange balloons). Yellow on light blue alone is LOW contrast, so readability comes from a thick deep-navy
+   outline (navy vs sky ≈ 8:1) plus a thin white halo; the navy drop below gives the soft 3D lift. */
+.hi03-cover .sg-title{
+  color:#FFD23F !important;
+  -webkit-text-stroke:9px #123A7A; paint-order:stroke fill;
+  text-shadow:0 5px 0 #0B2A5E, 0 9px 14px rgba(11,42,94,.28) !important;
+  filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff);
+  letter-spacing:1px;
+}
+
+/* [HI03] title colour - user picked option B (2026-12-02): orange fill, thick white outline, darker-orange 3D drop */
+.hi03-cover .sg-title{
+  color:#FF7A1A !important;
+  -webkit-text-stroke:10px #fff; paint-order:stroke fill;
+  text-shadow:0 5px 0 #C24A00, 0 9px 14px rgba(11,42,94,.25) !important;
+  filter:none !important;
+}
+/* [HI03] user 2026-12-02 «jada hi kr diya» - picked level 1 (halka): thinner white outline, light orange drop */
+.hi03-cover .sg-title{ color:#F47321 !important; -webkit-text-stroke:5px #fff; paint-order:stroke fill;
+  text-shadow:0 3px 0 rgba(194,74,0,.55) !important; filter:none !important; }
+/* [HI03] user 2026-12-02 «purlish bulish» - purplish-blue (indigo-violet) title, same light treatment */
+.hi03-cover .sg-title{ color:#5B3FD0 !important; -webkit-text-stroke:5px #fff; paint-order:stroke fill;
+  text-shadow:0 3px 0 rgba(48,28,130,.5) !important; filter:none !important; }
+/* [HI03] user 2026-12-02: brighter purplish + a touch more 3D */
+.hi03-cover .sg-title{ color:#6C4DF5 !important; -webkit-text-stroke:5px #fff; paint-order:stroke fill;
+  text-shadow:0 3px 0 #4A2FC2, 0 6px 0 rgba(58,36,160,.45), 0 9px 12px rgba(40,24,120,.22) !important; filter:none !important; }
+/* [HI03] T3/T5 (user 2026-12-02): the single letter on the left (स / आ) a little bigger */
+.mb-v2 .mb-p1 .mb-word{ font-size:190px !important; height:230px !important; }
+
+/* [HI03] STORY_FILL - P3 «रात का समय», the whole story on one screen, no picture */
+.sf-stage{ display:flex; flex-direction:column; align-items:center; gap:46px; width:100%; margin:auto 0; }
+.sf-lines{ display:flex; flex-direction:column; gap:22px; background:#fff; border:5px solid #CFE0F7; border-radius:30px;
+  padding:30px 56px; box-shadow:0 10px 24px rgba(11,61,140,.10); }
+.sf-line{ display:flex; align-items:center; gap:14px; font-family:var(--font-hi); font-weight:800; font-size:54px;
+  color:#0B3D8C; line-height:1.35; border-radius:18px; padding:2px 16px; transition:opacity .35s, background .35s; }
+.sf-line.sf-todo{ opacity:.35; }
+.sf-line.sf-now{ background:#FFF6DA; box-shadow:0 0 0 4px #F7D774; }
+.sf-blank{ display:inline-flex; align-items:center; justify-content:center; min-width:190px; height:76px; padding:0 12px;
+  border-bottom:6px dashed #9AB3D6; border-radius:8px; }
+.sf-line.sf-now .sf-blank{ border-bottom-color:#F2A100; background:rgba(255,255,255,.7); }
+.sf-blank.hover{ background:#FFE9A8 !important; }
+.sf-blank.sf-filled{ border-bottom:6px solid #FF8A00; }
+.sf-word{ color:#FF7A00; animation:siIn .45s cubic-bezier(.34,1.5,.6,1) both; }
+.sf-word.sf-try{ color:#7A8BA8; animation:none; }
+.sf-tray{ display:flex; gap:24px; flex-wrap:wrap; justify-content:center; }
+.sf-opt{ all:unset; cursor:grab; min-width:150px; height:96px; padding:0 22px; display:inline-flex; align-items:center;
+  justify-content:center; background:#fff; border:5px solid #8EC5FF; border-radius:24px; box-shadow:0 6px 0 #6FA6E6;
+  font-family:var(--font-hi); font-weight:800; font-size:50px; color:#0B3D8C; touch-action:none;
+  transition:opacity .3s, transform .3s; }
+.sf-stage.sf-in .sf-opt{ animation:siIn .5s cubic-bezier(.34,1.5,.6,1) both; }
+.sf-opt.sf-used{ opacity:0; transform:scale(.5); pointer-events:none; }
+.sf-opt.sf-fade{ opacity:.3; pointer-events:none; }
+.sf-opt.sf-locked{ opacity:.35; pointer-events:none; }
+.sf-opt.sf-trying{ border-color:#F2A100; box-shadow:0 6px 0 #D98E00; }
+.sf-opt.sf-nudge{ border-color:#F2A100; box-shadow:0 0 0 8px rgba(255,200,60,.35), 0 6px 0 #D98E00; }
+.sf-opt.sf-shake{ animation:scShakeSf .5s ease; border-color:var(--wrong,#9AA8BE); }
+@keyframes scShakeSf{ 0%,100%{transform:none} 20%{transform:translateX(-12px)} 40%{transform:translateX(12px)} 60%{transform:translateX(-8px)} 80%{transform:translateX(8px)} }
+/* fit the whole story + tray inside the stage (stage px are ~0.7 of screen px) */
+.sf-stage{ gap:24px; }
+.sf-lines{ gap:8px; padding:18px 40px; border-width:4px; border-radius:24px; }
+.sf-line{ font-size:40px; padding:0 14px; }
+.sf-blank{ min-width:150px; height:58px; }
+.sf-tray{ gap:16px; flex-wrap:nowrap; }
+.sf-opt{ min-width:110px; height:70px; padding:0 18px; font-size:38px; border-width:4px; border-radius:20px; box-shadow:0 5px 0 #6FA6E6; }
+/* the entry animation (fill:both) would otherwise hold opacity:1 on a used / faded / locked card */
+.sf-opt.sf-used, .sf-opt.sf-fade, .sf-opt.sf-locked{ animation:none !important; }
+.sf-opt.sf-used{ width:0; min-width:0; padding:0; margin:0 -8px; border-width:0; transition:all .35s ease; }
+
+/* [HI03] G0D (user 2026-12-02): the new rolling-hills background from the balloon folder */
+#stage.bl-skybg[data-slide="G0D"]{ background-image:url("assets/Images/bg_hills.webp"); background-size:cover; background-position:center bottom; }
+/* [HI03] G0D (user 2026-12-02, circled in black): no floating clouds and no wildflower clumps on the new hills bg */
+#stage.g0d-background .bl-cloud, #stage[data-slide="G0D"] .bl-cloud{ display:none !important; }
+body:not(.is-start,.is-end) #stage.g0d-background::after, #stage[data-slide="G0D"]::after{ content:none !important; background:none !important; }
+/* user 2026-12-02: the ground strip (boxed in black) softly blurred BEHIND the option cards - the cards sit
+   on top, sharp. ::before is the first box on the stage, so with the slide above it, it only blurs the bg */
+body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0D"]::before{
+  content:"" !important; position:absolute !important; left:0 !important; right:0 !important; bottom:0 !important; top:auto !important;
+  width:auto !important; height:19% !important; scale:none !important;
+  background:rgba(255,255,255,.08) !important; -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 35%); mask-image:linear-gradient(to bottom, transparent 0, #000 35%);
+  pointer-events:none; z-index:0; }
+#stage[data-slide="G0D"] .slide-host, #stage[data-slide="G0D"] .tr-tray{ position:relative; z-index:2; }
+
+/* [HI03] T2D demo - the first T1-style boxes: white card, 6px yellow / blue border, 300px wide, side by side */
+.pl-stage.pl-demo .pl-card{ width:300px; height:auto; min-height:300px; padding:18px 10px 14px; border:6px solid #8EC5FF;
+  border-radius:30px; box-shadow:0 10px 24px rgba(11,61,140,.12); }
+.pl-stage.pl-demo .pl-card.pl-c1{ border-color:#8EC5FF; }
+.pl-stage.pl-demo{ gap:80px; }
+
+/* [HI03] T2D only (user 2026-12-02): the blue board back to the INITIAL centre-box size (the title card's
+   original 1114×456), centred - the cards are scaled to fit inside it */
+#stage[data-slide="T2D"] .tut-card{ flex:0 0 auto !important; width:1114px; height:456px; max-width:100%; margin:auto !important; align-self:center; }
+#stage[data-slide="T2D"] .pl-stage.pl-demo{ gap:60px; margin:auto !important; }
+#stage[data-slide="T2D"] .pl-stage.pl-demo .pl-card{ width:240px; min-height:0; height:300px; padding:12px 8px 10px; }
+#stage[data-slide="T2D"] .pl-stage.pl-demo .pl-pic{ height:150px; }
+#stage[data-slide="T2D"] .pl-stage.pl-demo .pl-img{ max-height:150px; }
+/* T2D: taller board, grown UPWARDS only (bottom edge stays where it was) */
+#stage[data-slide="T2D"] .tut-card{ height:540px; translate:0 -81px; }  /* board up, आगे button clearly below it */
+/* T2D (user 2026-12-02): board fills the screen with ~100px (screen px at 1920) margin top / left / right,
+   its bottom just above the आगे button - set by the slide padding, not a fixed size */
+#stage[data-slide="T2D"] .slide-stage{ padding:70px 70px 165px !important; }
+#stage[data-slide="T2D"] .tut-card{ flex:1 1 auto !important; width:auto !important; height:auto !important; max-width:none;
+  translate:none !important; margin:0 !important; align-self:stretch; }
+/* T2D: both demo cards use the blue frame (no yellow) */
+#stage[data-slide="T2D"] .pl-stage.pl-demo .pl-card{ border-color:#8EC5FF !important; }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=cad828787c0a"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_3.webp?v=cad828787c0a"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_4.webp?v=cad828787c0a">
+<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=1f28dfe39693"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=1f28dfe39693"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=1f28dfe39693">
 <style id="bundleLetterGlow">
 /* Landing letter-strip glow. concept_strip returns before the engine adds show/hint-glow, so
    every such landing in the fleet misses it; raised as a dev ask. Base rule, not keyframes-only:
@@ -5104,8 +5392,8 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
    "ँ"
   ],
   "balloon_colors": [
-   3,
-   4
+   0,
+   9
   ]
  },
  "phase_transition_audio": {
@@ -5119,9 +5407,9 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
   "practice": "अब आपकी बारी!"
  },
  "phase_distribution": {
-  "tutorial": 6,
+  "tutorial": 7,
   "guided": 5,
-  "practice": 8
+  "practice": 5
  },
  "ui_sfx": {
   "play": "sfx_play_button",
@@ -5232,8 +5520,8 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
    "vo_letter_chb": "assets/Audio/vo_letter_chb.ogg",
    "vo_matra_anu": "assets/Audio/vo_matra_anu.ogg",
    "vo_matra_chb": "assets/Audio/vo_matra_chb.ogg",
+   "vo_meet_oont": "assets/Audio/vo_meet_oont.ogg",
    "vo_meet_patang": "assets/Audio/vo_meet_patang.ogg",
-   "vo_meet_poonchh": "assets/Audio/vo_meet_poonchh.ogg",
    "vo_mic_nudge": "assets/Audio/vo_mic_nudge.ogg",
    "vo_name_aankh": "assets/Audio/vo_name_aankh.ogg",
    "vo_name_anda": "assets/Audio/vo_name_anda.ogg",
@@ -5375,7 +5663,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
    "vo_t5_base": "यह अक्षर देखिए, आ।",
    "vo_t5_onset": "आ पर चंद्रबिन्दु लगाने से बना आँ।",
    "vo_t5_result": "आँ और ख मिलकर बना आँख। अब आप भी बोलकर देखिए — आँख।",
-   "vo_meet_poonchh": "पूँछ, इसमें पू पर चंद्रबिन्दु का चिह्न है। बोलकर देखिए।",
+   "vo_meet_oont": "ऊँट, इसमें ऊ पर चंद्रबिन्दु का चिह्न है। बोलकर देखिए।",
    "vo_t6_prompt": "आइए, अँ के चिह्न वाले कुछ अन्य शब्द देखते हैं।",
    "vo_sort_h1": "फिर से कोशिश कीजिए। देखिए, इस शब्द पर कौन-सा चिह्न लगा है।",
    "vo_g0d_oont": "ऊँट शब्द में ऊ पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
@@ -5515,8 +5803,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
    "obj_paanch": "assets/Images/obj_paanch.webp",
    "obj_patang": "assets/Images/obj_patang.webp",
    "obj_poonchh": "assets/Images/obj_poonchh.webp",
-   "obj_santra": "assets/Images/obj_santra.webp",
-   "scn_raat": "assets/Images/scn_raat.webp"
+   "obj_santra": "assets/Images/obj_santra.webp"
   },
   "audio_ext": "ogg",
   "img_ext": "webp"
@@ -5527,7 +5814,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
    "phase": "tutorial",
    "eis": "enactive",
    "type": "SIGN_INTRO",
-   "prompt_hi": "(◌ं) और (◌ँ)",
+   "prompt_hi": "",
    "audio": {},
    "data": {
     "signs": [
@@ -5550,7 +5837,42 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
        "dot": 2714
       }
      }
-    ]
+    ],
+    "no_heading": true
+   }
+  },
+  {
+   "id": "T2D",
+   "phase": "tutorial",
+   "eis": "iconic",
+   "type": "PAIR_LISTEN",
+   "prompt_hi": "",
+   "audio": {
+    "tap": "vo_t2_tap"
+   },
+   "data": {
+    "cards": [
+     {
+      "word": "बंदर",
+      "matra": "ं",
+      "img": "obj_bandar",
+      "emoji": "🐒",
+      "audio": "vo_name_bandar",
+      "line": "vo_t2_bandar",
+      "glow_ms": 3995
+     },
+     {
+      "word": "चाँद",
+      "matra": "ँ",
+      "img": "obj_chand",
+      "emoji": "🌙",
+      "audio": "vo_name_chand",
+      "line": "vo_t2_chand",
+      "glow_ms": 3812
+     }
+    ],
+    "demo": true,
+    "no_heading": true
    }
   },
   {
@@ -5704,14 +6026,14 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
    "data": {
     "examples": [
      {
-      "word": "पूँछ",
+      "word": "ऊँट",
       "matra": "ँ",
-      "img": "obj_poonchh",
-      "emoji": "🐿️",
+      "img": "obj_oont",
+      "emoji": "🐫",
       "no_pic": false,
-      "audio_line": "vo_meet_poonchh",
-      "pic_ms": 700,
-      "matra_ms": 1439,
+      "audio_line": "vo_meet_oont",
+      "pic_ms": 610,
+      "matra_ms": 1285,
       "matra_audio": null
      }
     ],
@@ -6129,276 +6451,103 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
    "id": "P3",
    "phase": "practice",
    "eis": "symbolic",
-   "type": "SENTENCE_COMPLETE",
+   "type": "STORY_FILL",
    "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
    "audio": {
     "prompt": "vo_sc_prompt",
     "hint1": "vo_sc_h1",
     "hint2": "vo_sc_h2",
-    "hint3": "vo_sc_h3",
-    "correct": "vo_p3_correct"
+    "hint3": "vo_sc_h3"
    },
    "data": {
-    "scene_img": "scn_raat",
-    "scene_emoji": "🌙",
-    "sentence_pre": "",
-    "sentence_post": " हो चुका था।",
-    "answer": "अँधेरा",
     "options": [
      {
       "word": "अँधेरा",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_andhera",
-      "sentence_audio": "vo_p3_try_andhera"
+      "audio": "vo_name_andhera"
      },
      {
       "word": "रात",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_raat",
-      "sentence_audio": "vo_p3_try_raat"
+      "audio": "vo_name_raat"
      },
      {
       "word": "चाँद",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_chand",
-      "sentence_audio": "vo_p3_try_chand"
+      "audio": "vo_name_chand"
      },
      {
       "word": "ठंड",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_thand",
-      "sentence_audio": "vo_p3_try_thand"
+      "audio": "vo_name_thand"
      },
      {
       "word": "कंबल",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_kambal",
-      "sentence_audio": "vo_p3_try_kambal"
+      "audio": "vo_name_kambal"
      },
      {
       "word": "अंगूर",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_angoor",
-      "sentence_audio": "vo_p3_try_angoor"
+      "audio": "vo_name_angoor"
      }
     ],
-    "opts_text_only": true,
-    "sentence_on_correct": null,
-    "sentence_full": "अँधेरा हो चुका था।",
-    "scene_glow": []
-   }
-  },
-  {
-   "id": "P4",
-   "phase": "practice",
-   "eis": "symbolic",
-   "type": "SENTENCE_COMPLETE",
-   "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
-   "audio": {
-    "prompt": "vo_sc_prompt",
-    "hint1": "vo_sc_h1",
-    "hint2": "vo_sc_h2",
-    "hint3": "vo_sc_h3",
-    "correct": "vo_p4_correct"
-   },
-   "data": {
-    "scene_img": "scn_raat",
-    "scene_emoji": "🌙",
-    "sentence_pre": "आसमान में ",
-    "sentence_post": " चमक रहा था।",
-    "answer": "चाँद",
-    "options": [
+    "parts": [
      {
-      "word": "अँधेरा",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_andhera",
-      "sentence_audio": "vo_p4_try_andhera"
+      "pre": "",
+      "post": " हो चुका था।",
+      "answer": "अँधेरा",
+      "full": "अँधेरा हो चुका था।",
+      "correct_audio": "vo_p3_correct",
+      "tries": {
+       "अँधेरा": "vo_p3_try_andhera",
+       "रात": "vo_p3_try_raat",
+       "चाँद": "vo_p3_try_chand",
+       "ठंड": "vo_p3_try_thand",
+       "कंबल": "vo_p3_try_kambal",
+       "अंगूर": "vo_p3_try_angoor"
+      }
      },
      {
-      "word": "रात",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_raat",
-      "sentence_audio": "vo_p4_try_raat"
+      "pre": "आसमान में ",
+      "post": " चमक रहा था।",
+      "answer": "चाँद",
+      "full": "आसमान में चाँद चमक रहा था।",
+      "correct_audio": "vo_p4_correct",
+      "tries": {
+       "अँधेरा": "vo_p4_try_andhera",
+       "रात": "vo_p4_try_raat",
+       "चाँद": "vo_p4_try_chand",
+       "ठंड": "vo_p4_try_thand",
+       "कंबल": "vo_p4_try_kambal",
+       "अंगूर": "vo_p4_try_angoor"
+      }
      },
      {
-      "word": "चाँद",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_chand",
-      "sentence_audio": "vo_p4_try_chand"
+      "pre": "बाहर बहुत ",
+      "post": " थी।",
+      "answer": "ठंड",
+      "full": "बाहर बहुत ठंड थी।",
+      "correct_audio": "vo_p5_correct",
+      "tries": {
+       "अँधेरा": "vo_p5_try_andhera",
+       "रात": "vo_p5_try_raat",
+       "चाँद": "vo_p5_try_chand",
+       "ठंड": "vo_p5_try_thand",
+       "कंबल": "vo_p5_try_kambal",
+       "अंगूर": "vo_p5_try_angoor"
+      }
      },
      {
-      "word": "ठंड",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_thand",
-      "sentence_audio": "vo_p4_try_thand"
-     },
-     {
-      "word": "कंबल",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_kambal",
-      "sentence_audio": "vo_p4_try_kambal"
-     },
-     {
-      "word": "अंगूर",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_angoor",
-      "sentence_audio": "vo_p4_try_angoor"
+      "pre": "रीना ने ",
+      "post": " ओढ़ा और वह सो गई।",
+      "answer": "कंबल",
+      "full": "रीना ने कंबल ओढ़ा और वह सो गई।",
+      "correct_audio": "vo_p6_correct",
+      "tries": {
+       "अँधेरा": "vo_p6_try_andhera",
+       "रात": "vo_p6_try_raat",
+       "चाँद": "vo_p6_try_chand",
+       "ठंड": "vo_p6_try_thand",
+       "कंबल": "vo_p6_try_kambal",
+       "अंगूर": "vo_p6_try_angoor"
+      }
      }
-    ],
-    "opts_text_only": true,
-    "sentence_on_correct": null,
-    "sentence_full": "आसमान में चाँद चमक रहा था।",
-    "scene_glow": []
-   }
-  },
-  {
-   "id": "P5",
-   "phase": "practice",
-   "eis": "symbolic",
-   "type": "SENTENCE_COMPLETE",
-   "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
-   "audio": {
-    "prompt": "vo_sc_prompt",
-    "hint1": "vo_sc_h1",
-    "hint2": "vo_sc_h2",
-    "hint3": "vo_sc_h3",
-    "correct": "vo_p5_correct"
-   },
-   "data": {
-    "scene_img": "scn_raat",
-    "scene_emoji": "🌙",
-    "sentence_pre": "बाहर बहुत ",
-    "sentence_post": " थी।",
-    "answer": "ठंड",
-    "options": [
-     {
-      "word": "अँधेरा",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_andhera",
-      "sentence_audio": "vo_p5_try_andhera"
-     },
-     {
-      "word": "रात",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_raat",
-      "sentence_audio": "vo_p5_try_raat"
-     },
-     {
-      "word": "चाँद",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_chand",
-      "sentence_audio": "vo_p5_try_chand"
-     },
-     {
-      "word": "ठंड",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_thand",
-      "sentence_audio": "vo_p5_try_thand"
-     },
-     {
-      "word": "कंबल",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_kambal",
-      "sentence_audio": "vo_p5_try_kambal"
-     },
-     {
-      "word": "अंगूर",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_angoor",
-      "sentence_audio": "vo_p5_try_angoor"
-     }
-    ],
-    "opts_text_only": true,
-    "sentence_on_correct": null,
-    "sentence_full": "बाहर बहुत ठंड थी।",
-    "scene_glow": []
-   }
-  },
-  {
-   "id": "P6",
-   "phase": "practice",
-   "eis": "symbolic",
-   "type": "SENTENCE_COMPLETE",
-   "prompt_hi": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
-   "audio": {
-    "prompt": "vo_sc_prompt",
-    "hint1": "vo_sc_h1",
-    "hint2": "vo_sc_h2",
-    "hint3": "vo_sc_h3",
-    "correct": "vo_p6_correct"
-   },
-   "data": {
-    "scene_img": "scn_raat",
-    "scene_emoji": "🌙",
-    "sentence_pre": "रीना ने ",
-    "sentence_post": " ओढ़ा और वह सो गई।",
-    "answer": "कंबल",
-    "options": [
-     {
-      "word": "अँधेरा",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_andhera",
-      "sentence_audio": "vo_p6_try_andhera"
-     },
-     {
-      "word": "रात",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_raat",
-      "sentence_audio": "vo_p6_try_raat"
-     },
-     {
-      "word": "चाँद",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_chand",
-      "sentence_audio": "vo_p6_try_chand"
-     },
-     {
-      "word": "ठंड",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_thand",
-      "sentence_audio": "vo_p6_try_thand"
-     },
-     {
-      "word": "कंबल",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_kambal",
-      "sentence_audio": "vo_p6_try_kambal"
-     },
-     {
-      "word": "अंगूर",
-      "img": null,
-      "emoji": null,
-      "audio": "vo_name_angoor",
-      "sentence_audio": "vo_p6_try_angoor"
-     }
-    ],
-    "opts_text_only": true,
-    "sentence_on_correct": null,
-    "sentence_full": "रीना ने कंबल ओढ़ा और वह सो गई।",
-    "scene_glow": []
+    ]
    }
   },
   {
@@ -7086,11 +7235,11 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "3af595d64bc7";
+var __AUDIO_V = "fff1eb705d70";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "cad828787c0a";
+var __IMG_V = "1f28dfe39693";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -12106,7 +12255,9 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
        a module whose card asks for it. Round 2 hid the band GLOBALLY and shipped 14 screens with
        a mascot sitting next to nothing; this cannot do that. */
     const st = document.getElementById("stage");
-    if(st){ st.classList.remove("no-band"); st.classList.remove("mp-center"); st.classList.remove("s05-head"); st.classList.remove("bl-skybg"); }
+    if(st){ st.classList.remove("no-band"); st.classList.remove("mp-center"); st.classList.remove("s05-head"); st.classList.remove("bl-skybg");
+      /* [HI03] per-screen hook for screen-specific art (G0D's own background) */
+      try{ const _c = CARD.slides[state.idx]; st.dataset.slide = _c ? _c.id : ""; }catch(_){ } }
     return ++_voGen;
   }
   /* [S05] a TEACH screen that keeps its heading (the SME asks for one on the intro, the गोद build
@@ -13247,17 +13398,26 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
      parked, and float up and away when the page is done.
      ============================================================================================ */
   const BALLOON_COLORS = [
-    ["#FF6B6B", "#FFB4A2", "#E04848"],   /* red */
-    ["#4D96FF", "#A8D1FF", "#2F72D6"],   /* blue */
-    ["#FFB830", "#FFE29A", "#E0961A"],   /* yellow */
-    ["#6BCB77", "#BDF2C4", "#3FA34D"],   /* green */
-    ["#B983FF", "#E3CCFF", "#8E5BD8"]    /* purple */
+    ["#D92A43", "#FF887D", "#A4223E"],   /* red */
+    ["#2778D6", "#7CC4FF", "#2052AA"],   /* blue */
+    ["#E9A40E", "#FFE17A", "#C37513"],   /* yellow */
+    ["#158864", "#89D9A2", "#126D52"],   /* green */
+    ["#864DBE", "#C7A0F2", "#65388D"],   /* purple */
+    ["#EF771C", "#FFC18A", "#BD4F16"],   /* tangerine */
+    ["#C83685", "#FFA7D8", "#A32466"],   /* raspberry */
+    ["#5149BB", "#A8A5FA", "#38338E"],   /* indigo */
+    ["#7AAB2C", "#D0EC8A", "#567F1F"],   /* lime */
+    ["#1598B0", "#90E2EF", "#126C83"],   /* turquoise */
+    ["#E96861", "#FFC3AD", "#BD4A51"],   /* coral */
+    ["#304C83", "#89A6D8", "#21365F"]    /* navy */
   ];
+  // Neighbors in the rotation have contrasting colors, even on screens with several balloons.
+  const BALLOON_ORDER = [0, 9, 5, 7, 8, 6, 11, 10, 3, 2, 4, 1];
   const BL = { W: 220, H: 300, panel: { cx: 110, cy: 104, w: 178, h: 84 } };
   const BL_TRAVEL_MS = 2300;
   function balloonSVG(i){
     const c = BALLOON_COLORS[i % BALLOON_COLORS.length], id = "blg" + i + "_" + Math.floor(Math.random()*1e6);
-    const env = "M110 6 C176 6 214 52 214 104 C214 152 178 184 142 210 L78 210 C42 184 6 152 6 104 C6 52 44 6 110 6 Z";
+    const env = "M110 6 C176 6 214 52 214 100 C214 146 178 175 142 195 L78 195 C42 175 6 146 6 100 C6 52 44 6 110 6 Z";
     return '<svg class="bl-svg" viewBox="0 0 220 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       '<defs><clipPath id="' + id + 'c"><path d="' + env + '"/></clipPath>' +
       '<linearGradient id="' + id + 'g" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".10"/>' +
@@ -13267,33 +13427,36 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         '<path d="M70 0 C44 60 48 150 84 214 L60 214 C24 150 22 60 50 0 Z" fill="' + c[1] + '"/>' +
         '<path d="M170 0 C196 60 192 150 156 214 L180 214 C216 150 218 60 190 0 Z" fill="' + c[1] + '"/>' +
         '<rect x="0" y="0" width="220" height="214" fill="url(#' + id + 'g)"/>' +
-        '<path d="M0 176 L220 176 L220 214 L0 214 Z" fill="' + c[2] + '" opacity=".55"/>' +
+        '<path d="M0 163 L220 163 L220 198 L0 198 Z" fill="' + c[2] + '" opacity=".55"/>' +
       '</g>' +
       '<path d="' + env + '" fill="none" stroke="#5A3A22" stroke-width="4"/>' +
-      '<path d="M78 210 L142 210 L132 226 L88 226 Z" fill="' + c[2] + '" stroke="#5A3A22" stroke-width="3.5" stroke-linejoin="round"/>' +
-      '<path d="M90 226 L86 258 M130 226 L134 258 M104 226 L102 258 M116 226 L118 258" stroke="#6B4A2E" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M78 195 L142 195 L132 210 L88 210 Z" fill="' + c[2] + '" stroke="#5A3A22" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<path d="M89 209 L51 236 M131 209 L169 236 M101 210 L91 236 M119 210 L129 236" stroke="#6B4A2E" stroke-width="2.6" stroke-linecap="round"/>' +
       /* [HI03] the burner's flame - it flickers while parked and flares when the balloon lifts */
-      '<g class="bl-flame"><path d="M110 228 C100 238 101 248 110 254 C119 248 120 238 110 228 Z" fill="#FFB020"/>' +
-        '<path d="M110 236 C105 242 106 248 110 251 C114 248 115 242 110 236 Z" fill="#FFF1A8"/></g>' +
-      '<rect x="80" y="256" width="60" height="36" rx="7" fill="#C98B4E" stroke="#5A3A22" stroke-width="3.5"/>' +
-      '<path d="M80 268 H140 M80 280 H140 M95 256 V292 M110 256 V292 M125 256 V292" stroke="#8E5A2C" stroke-width="2" opacity=".75"/>' +
-      '<rect x="76" y="252" width="68" height="9" rx="4.5" fill="#A86C35" stroke="#5A3A22" stroke-width="3"/>' +
+      '<g class="bl-flame"><path d="M110 211 C100 220 101 229 110 233 C119 229 120 220 110 211 Z" fill="#FFB020"/>' +
+        '<path d="M110 217 C105 223 106 228 110 230 C114 228 115 223 110 217 Z" fill="#FFF1A8"/></g>' +
+      '<path d="M49 240 H171 L163 282 Q161 293 148 293 H72 Q59 293 57 282 Z" fill="#D6A05F" stroke="#5A3A22" stroke-width="3.5"/>' +
+      '<path d="M53 252 H167 M55 263 H165 M57 275 H163 M59 285 H161 M71 244 L77 292 M91 244 L94 292 M110 244 V292 M129 244 L126 292 M149 244 L143 292" fill="none" stroke="#956130" stroke-width="2" opacity=".8"/>' +
+      '<rect x="44" y="232" width="132" height="11" rx="5.5" fill="#B97C43" stroke="#5A3A22" stroke-width="3"/>' +
       '<rect class="bl-panelrect" x="' + (BL.panel.cx - BL.panel.w/2) + '" y="' + (BL.panel.cy - BL.panel.h/2) + '" width="' + BL.panel.w +
         '" height="' + BL.panel.h + '" rx="18" fill="#FFF8E7" stroke="#5A3A22" stroke-width="3.5"/>' +
       '<ellipse cx="66" cy="40" rx="16" ry="9" fill="#fff" opacity=".45" transform="rotate(-32 66 40)"/>' +
       '</svg>';
   }
-  /* [HI03] PAINTED BALLOONS. assets/Images/balloon_<0-4>.webp (red, blue, yellow, green, purple; a
+  /* [HI03] PAINTED BALLOONS. assets/Images/balloon_<index>.webp (the palette above; a
      220:300 canvas with the envelope's widest part ~35% down, see the prompt sheet) replace the drawn
      balloon when they are on disk; the cream word panel and its drop area stay exactly where they were.
      Each picture is probed once per page; a missing one simply leaves the drawn balloon. */
   const BALLOON_ART = {};
-  function balloonArt(i, cb){
-    const k = i % BALLOON_COLORS.length;
-    let e = BALLOON_ART[k];
+  /* [HI03] user 2026-12-02 «title mai wohi phaala wala balloons»: the title keeps the ORIGINAL balloon art
+     (balloon_cover_<k>.webp); every activity screen uses the new glossy set (balloon_<k>.webp) */
+  function balloonArt(i, cb, cover){
+    const k = i % BALLOON_COLORS.length, key = (cover ? "c" : "") + k;
+    let e = BALLOON_ART[key];
     if(!e){
-      const u = (typeof _iv === "function") ? _iv("assets/Images/balloon_" + k + ".webp") : "assets/Images/balloon_" + k + ".webp";
-      e = BALLOON_ART[k] = { url: u, ok: null, wait: [] };
+      const f = "assets/Images/balloon_" + (cover ? "cover_" : "") + k + ".webp";
+      const u = (typeof _iv === "function") ? _iv(f) : f;
+      e = BALLOON_ART[key] = { url: u, ok: null, wait: [] };
       const im = new Image();
       im.onload = ()=>{ e.ok = true; e.wait.forEach(f => f(u)); e.wait = []; };
       im.onerror = ()=>{ e.ok = false; e.wait = []; };
@@ -13302,9 +13465,8 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
     if(e.ok === true) cb(e.url); else if(e.ok === null) e.wait.push(cb);
     return e;
   }
-  /* [HI03] fetch all five painted balloons as soon as the page runs (under the loading screen), so a
-     balloon screen never opens on the drawn fallback while its picture is still on the way */
-  try{ for(let q = 0; q < BALLOON_COLORS.length; q++) balloonArt(q, ()=>{}); }catch(_){}
+  /* Only the title colors are needed during boot. Activities fetch their colors when mounted. */
+  try{ (CARD.landing_hero?.balloon_colors || [0, 1]).forEach(i => balloonArt(i, ()=>{}, true)); }catch(_){}
   TrainChrome.mount = function(host, cfg){
     cfg = cfg || {};
     const n = cfg.coaches || (cfg.coach_label || []).length || 3;
@@ -13323,9 +13485,10 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
     rail.style.setProperty("--lt-travel", BL_TRAVEL_MS + "ms");
     rail.style.gap = GAP + "px";
     const coachEls = [], faceEls = [], labelEls = [];
+    const rotation = state.idx * 5;
     for(let i = 0; i < n; i++){
       const c = document.createElement("div"); c.className = "train-coach bl-coach";
-      const colorIndex = cfg.balloon_colors?.[i] ?? i;
+      const colorIndex = cfg.balloon_colors?.[i] ?? BALLOON_ORDER[(rotation + i) % BALLOON_ORDER.length];
       const col = BALLOON_COLORS[colorIndex % BALLOON_COLORS.length];
       c.style.setProperty("--coach-c", col[2]); c.style.setProperty("--coach-l", col[1]);
       c.style.setProperty("--bl-delay", (-(i * 0.9)) + "s");
@@ -13346,7 +13509,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         const im = document.createElement("img"); im.className = "bl-img"; im.alt = ""; im.src = u; im.draggable = false;
         body.insertBefore(im, body.firstChild); body.classList.add("bl-art");
         /* the painted burner (measured: centre x 50%, ~72% down) gets a live glow on top of it */
-        const gl = document.createElement("i"); gl.className = "bl-glow"; body.appendChild(gl); });
+        const gl = document.createElement("i"); gl.className = "bl-glow"; body.appendChild(gl); }, isCover);
       if(_ba && _ba.ok === false) body.classList.remove("bl-wait");
       setTimeout(()=>{ if(!body.classList.contains("bl-art")) body.classList.remove("bl-wait"); }, 2500);
       if(cfg.drop_zone) body.classList.add("dropzone", "dd-zone");
@@ -13463,6 +13626,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       coach_body:  (opts.bodies || []).map(h => ({ html: h || "" })),
       drop_zone:   !!opts.dropZone,
       multi:       !!opts.multi,
+      balloon_colors: opts.balloonColors,
       maxH:        opts.maxH || 270,
       on_enter:    ()=>{ parked = true;
                          const q = waiting; waiting = [];
@@ -13817,6 +13981,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       /* [r83] data.demo: the watch-first copy of the sort screen - nothing to touch; a hand
          carries each card to its coach while the lesson explains why */
       const demo = !!d.demo;
+      const basketSigns = slide.id === "G0D";
       const alive = ()=> myGen === _voGen && CARD.slides[state.idx] === slide;
       /* SME, word and picture rounds: "More than one word can be placed inside each coach."
          `multi` is what lets the painted coach's cream panel hold two cards side by side instead
@@ -13828,8 +13993,11 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         labels: d.bins.map(b => isSign(b.label) ? signHTML(b.label) : b.label),
         bodies: d.bins.map(()=> ""),
         dropZone: true,
-        multi: d.kind !== "matra"
+        multi: d.kind !== "matra",
+        maxH: basketSigns ? 290 : undefined,
+        balloonColors: basketSigns ? [1, 5] : undefined
       });
+      if(basketSigns) train.coaches.forEach(({ zone, label })=> zone.appendChild(label));
       /* SME round 3, on the picture-sort screen: "Coach labels उ and ऊ appear one by one."
          Settled by default (engine fact 1) — `tr-lblseq` only drives the staggered fade-in, so a
          frozen capture still photographs BOTH labels rather than an empty coach roof. */
@@ -14446,8 +14614,12 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
              .mb-rword, the positioned box the flier lives in */
           const yWord = baseOf(rbase), yFly = baseOf(fly);
           const fs = parseFloat(fly.style.fontSize) || 100;
-          fly.style.left = rcons.offsetLeft + "px";
-          fly.style.top  = (yWord - yFly) + "px";
+          /* [HI03] rbase is position:relative, so rcons/its baseline are measured from rbase - add
+             rbase's own offset inside .mb-rword so the sign lands ON the letter, not left of it */
+          const bx = rcons.offsetParent === rbase ? rbase.offsetLeft : 0;
+          const by = rbase.offsetTop;
+          fly.style.left = (bx + rcons.offsetLeft) + "px";
+          fly.style.top  = (by + yWord - yFly) + "px";
           if(isSign(d.matra)){
             /* [S05] ं / ः: the flier is the real syllable «गों» / «छः» with its letters made
                transparent and only the sign's own pixels painted (matraHL's mask), so the dot
@@ -18901,6 +19073,22 @@ if(document.fonts && document.fonts.load){
   }
   const hi03Sfx = (name, vol)=>{ try{ sfxFile(name, null, vol == null ? 0.7 : vol); }catch(e){} };
 
+  /* [HI03] title on a gentle arch (user 2026-12-02 «halka sa curve»): each WORD is tilted and dropped a
+     little towards the ends - whole words only, so Devanagari conjuncts are never split */
+  function hi03ArcTitle(){
+    const t = document.getElementById("sgTitle");
+    if(!t || t.querySelector(".hi03-tw")) return;
+    const words = t.textContent.trim().split(/\s+/), n = words.length; if(n < 2) return;
+    t.textContent = "";
+    words.forEach((w, i)=>{
+      const pos = (i - (n - 1) / 2) / ((n - 1) / 2);            /* -1 … 1 */
+      const sp = document.createElement("span"); sp.className = "hi03-tw"; sp.textContent = w;
+      sp.style.transform = "translateY(" + (pos * pos * 14).toFixed(1) + "px) rotate(" + (pos * 4.5).toFixed(1) + "deg)";
+      t.appendChild(sp); if(i < n - 1) t.appendChild(document.createTextNode(" "));
+    });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", hi03ArcTitle); else hi03ArcTitle();
+
   /* ================================================================ SIGN_INTRO · T1 «(ं) और (ँ)» */
   /* Deck page 2, first note: only the two SIGNS (no अं / अँ), and each part arrives on the VO words
      that name it. data.signs[i] = { matra, name, audio, name_audio, cues:{shape|moon|dot|nose|mouth: ms} } */
@@ -18924,7 +19112,9 @@ if(document.fonts && document.fonts.load){
       const cards = signs.map((g, i)=>{
         const el = document.createElement("button"); el.type = "button";
         el.className = "si-card si-c" + i + (g.matra === "ँ" ? " si-chb" : " si-anu");
-        el.innerHTML = '<div class="si-art">' + siSVG(g.matra) + '</div>' +
+        /* user 2026-12-02 (S05 T1 look): [ sign card ] → name, one row per sign */
+        el.innerHTML = '<div class="si-box"><div class="si-art">' + siSVG(g.matra) + '</div></div>' +
+          '<span class="si-arrow" aria-hidden="true"><svg viewBox="0 0 120 70"><path d="M8 35 H92" /><path d="M70 10 L104 35 L70 60" /></svg></span>' +
           '<span class="si-name">' + (g.name || "") + '</span>';
         row.appendChild(el); return el;
       });
@@ -18940,7 +19130,7 @@ if(document.fonts && document.fonts.load){
         nose:  (el)=>{ on(el.querySelector(".si-nose"), "si-on"); sfxPopSoft(); },
         mouth: (el)=>{ on(el.querySelector(".si-mouth"), "si-on"); sfxPopSoft(); }
       };
-      const showAll = (el)=>{ fx.show(el); on(el, "si-moonin"); on(el, "si-dropped");
+      const showAll = (el)=>{ fx.show(el); on(el, "si-moonin"); on(el, "si-dropped"); on(el, "si-point"); on(el, "si-named");
         el.querySelectorAll(".si-badge").forEach(b => b.classList.add("si-on")); };
       let done = false;
       const finish = ()=>{
@@ -18948,21 +19138,31 @@ if(document.fonts && document.fonts.load){
         cards.forEach(showAll); cards.forEach(c => c.classList.add("si-live"));
         $("navBtn").onclick = ()=> completeSlide(true); setNavActive(true);
       };
+      /* user 2026-12-02: one sign at a time - the sign comes in, THEN an arrow points at it, THEN the
+         VO names it; then the next sign the same way on the same screen; at the end both stay up. */
+      const SIGN_MS = 1300, ARROW_MS = 700;
       const teach = (i)=>{
         if(!alive()) return;
         const g = signs[i], el = cards[i];
         if(!g){ finish(); return; }
         const c = g.cues || {}, T = [];
-        fx.show(el);
-        if(g.matra !== "ँ") T.push(setTimeout(()=> alive() && fx.drop(el), 450));
-        else { if(c.moon != null) T.push(setTimeout(()=> alive() && fx.moon(el), c.moon));
-               if(c.dot  != null) T.push(setTimeout(()=> alive() && fx.drop(el), c.dot)); }
-        if(c.shape != null) T.push(setTimeout(()=> alive() && fx.shape(el), c.shape));
-        if(c.nose  != null) T.push(setTimeout(()=> alive() && fx.nose(el),  c.nose));
-        if(c.mouth != null) T.push(setTimeout(()=> alive() && fx.mouth(el), c.mouth));
-        el.classList.add("si-now");
-        say(clip(g.audio), ()=>{ T.forEach(clearTimeout); if(!alive()) return;
-          showAll(el); el.classList.remove("si-now"); setTimeout(()=> teach(i + 1), 900); });
+        const later = (ms, f)=> T.push(setTimeout(()=>{ if(alive()) f(); }, ms));
+        fx.show(el); el.classList.add("si-now");
+        if(g.matra === "ँ"){ later(350, ()=> fx.moon(el)); later(850, ()=> fx.drop(el)); }
+        else later(450, ()=> fx.drop(el));
+        later(SIGN_MS, ()=>{ el.classList.add("si-point"); sfxPopSoft(); });
+        later(SIGN_MS + ARROW_MS, ()=>{
+          el.classList.add("si-named");
+          const V = [];
+          const at = (ms, f)=>{ if(ms != null) V.push(setTimeout(()=>{ if(alive()) f(); }, ms)); };
+          at(c.shape, ()=> fx.shape(el));
+          at(c.moon,  ()=>{ el.classList.remove("si-moonglow"); void el.offsetWidth; el.classList.add("si-moonglow"); sfxSparkle(); });
+          at(c.dot,   ()=> fx.shape(el));
+          at(c.nose,  ()=> fx.nose(el));
+          at(c.mouth, ()=> fx.mouth(el));
+          say(clip(g.audio), ()=>{ V.forEach(clearTimeout); if(!alive()) return;
+            el.classList.remove("si-now"); showAll(el); setTimeout(()=> teach(i + 1), 700); });
+        });
       };
       /* after the lesson: tap a sign - its name is said and the dot bounces */
       cards.forEach((el, i)=>{ el.onclick = ()=>{
@@ -19028,6 +19228,34 @@ if(document.fonts && document.fonts.load){
             heard.add(i); if(heard.size >= cards.length) finish(); });
         };
       });
+      /* [HI03] T2D (user 2026-12-02): watch-only demo of T2 in the first T1-style boxes - each card comes in and
+         its sign glows on its line, then the HAND taps it and the word is said; no child taps, then आगे */
+      if(d.demo){
+        if(wrap) wrap.classList.add("pl-demo");
+        const demoCard = (i)=>{
+          if(!alive()) return;
+          const c = (d.cards || [])[i], el = cards[i];
+          if(!c){ if(typeof stopNudge === "function") stopNudge(); finish(); return; }
+          el.classList.remove("mb-seq-hidden"); el.classList.add("mb-in"); sfxPopSoft();
+          const w = el.querySelector(".pl-word");
+          const tg = setTimeout(()=>{ if(!alive()) return; matraHLSoon(w, c.matra, { glow:true }); sfxSparkle(); hi03Spark(w, 10, 60); },
+                                Math.max(0, c.glow_ms || 1600));
+          say(clip(c.line), ()=>{ clearTimeout(tg); if(!alive()) return;
+            matraHLSoon(w, c.matra, { glow:true });
+            if(typeof pointNudgeAt === "function") pointNudgeAt(el);
+            setTimeout(()=>{ if(!alive()) return;
+              el.classList.remove("pl-pop"); void el.offsetWidth; el.classList.add("pl-now", "pl-pop");
+              hi03Spark(el, 8, 150); if(typeof sfxTap === "function") sfxTap();
+              say(clip(c.audio), ()=>{ el.classList.remove("pl-now");
+                if(typeof stopNudge === "function") stopNudge();
+                setTimeout(()=> demoCard(i + 1), 500); });
+            }, 900);
+          });
+        };
+        state.replayAudio = null;
+        setTimeout(()=> demoCard(0), 500);
+        return;
+      }
       say(A(slide, "prompt"), ()=> setTimeout(()=> teach(0), 300));
       setTimeout(()=>{ if(CARD.slides[state.idx] === slide && !done) finish(); }, 90000);
     }
@@ -19043,6 +19271,40 @@ if(document.fonts && document.fonts.load){
        · wrong 3: the wrong leaf drifts away, the frog jumps onto the one that is left, next pair
      data: { rounds:[{ sign, intro, again, turns:[{ target:{word,audio}, other:{...} }] }] }
      audio: { prompt, ok } */
+  function animatePond(surface, texture){
+    const ctx = surface.getContext("2d", { alpha:false });
+    if(!ctx) return;
+    const w = surface.width, h = surface.height, strip = 6;
+    const draw = ()=>{
+      const sx = texture.naturalWidth / (w + 36), sy = texture.naturalHeight / (h + 24);
+      if(!sx || !sy || !surface.isConnected) return;
+      let lastFrame = -Infinity;
+      const frame = now =>{
+        if(!surface.isConnected) return;
+        if(now - lastFrame >= 32){
+          lastFrame = now;
+          const t = now * .001;
+          // Shift strips at different rates so the reflections ripple in place.
+          for(let y = 0; y < h; y += strip){
+            const dx = 7 * Math.sin(y * .024 - t * 1.65) + 3 * Math.sin(y * .06 + t * 1.12);
+            const dy = 2 * Math.sin(y * .052 - t * 1.6);
+            const height = Math.min(strip, h - y);
+            ctx.drawImage(texture, (18 + dx) * sx, (12 + y + dy) * sy, w * sx, height * sy,
+              0, y, w, height);
+          }
+          if(surface.hidden){
+            surface.hidden = false;
+            texture.style.visibility = "hidden";
+          }
+        }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    };
+    if(texture.complete && texture.naturalWidth) draw();
+    else texture.addEventListener("load", draw, { once:true });
+  }
+
   SlideModules.FROG_JUMP = {
     mount(host, slide){
       const d = slide.data || {};
@@ -19053,13 +19315,21 @@ if(document.fonts && document.fonts.load){
       state.ownsAudio = true; state.demoRunning = true; setNavActive(false);
       const st = document.createElement("div"); st.className = "fj-stage";
       const FJ = (n)=>{ const u = "assets/Frog/" + n + ".webp"; return (typeof _iv === "function") ? _iv(u) : u; };
+      const rewardFish = ["frog_reward_koi_amber", "frog_reward_koi_coral"];
+      const lotusSheet = FJ("frog_reward_lotus_sheet");
       const leaf = '<img class="fj-leafimg" src="' + FJ("frog_trail_leaf") + '" alt="" onerror="this.remove()">';
       const island = '<img class="fj-island-art" src="' + FJ("frog_trail_island") + '" alt="" onerror="this.remove()">';
       const pad = (side)=> '<button type="button" class="fj-pad fj-' + side +
         '" aria-disabled="true" tabindex="-1"><span class="fj-leaf">' + leaf +
         '</span><span class="fj-word"></span></button>';
       st.innerHTML =
-        '<div class="fj-bg"><img class="fj-bgimg" src="' + FJ("frog_trail_water") + '" alt="" onerror="this.remove()"></div>' +
+        '<div class="fj-bg"><img class="fj-bgimg" src="' + FJ("frog_trail_water") + '" alt="" onerror="this.remove()">' +
+          '<canvas class="fj-surface" width="768" height="432" aria-hidden="true" hidden></canvas></div>' +
+        '<div class="fj-pond-life" aria-hidden="true" style="--fj-lotus-art:url(\'' + lotusSheet + '\')">' +
+          rewardFish.map(n => '<span class="fj-pond-swimmer"><img src="' + FJ(n) + '" alt=""></span>').join("") +
+          '<span class="fj-pond-bloom fj-pond-bloom-pink"><i></i></span>' +
+          '<span class="fj-pond-bloom fj-pond-bloom-lilac"><i></i></span>' +
+          '<span class="fj-pond-bloom fj-pond-bloom-gold"><i></i></span></div>' +
         '<div class="fj-water" aria-hidden="true" style="--fj-glints:url(\'' + FJ("frog_course_glints") + '\')"></div>' +
         '<div class="fj-world"><div class="fj-trail" aria-hidden="true" hidden>' + leaf + '</div>' +
         '<div class="fj-lookahead" aria-hidden="true" hidden>' + leaf + '</div><div class="fj-lookahead" aria-hidden="true" hidden>' + leaf + '</div>' +
@@ -19067,22 +19337,27 @@ if(document.fonts && document.fonts.load){
         '<div class="fj-stone" aria-hidden="true">' + island + '<span class="fj-leaf">' + leaf +
           '</span><span class="fj-word"></span></div>' + pad("L") + pad("R") +
         '<div class="fj-frog"><div class="fj-frog-body"><div class="fj-mark"></div>' +
-          '<img class="fj-fimg" src="' + FJ("frog_trail_sit") + '" alt="मेंढक" ' +
+          '<img class="fj-fimg" src="' + FJ("frog_gold_sit") + '" alt="मेंढक" ' +
           'onerror="var s=document.createElement(\'span\');s.className=\'fj-femoji\';s.textContent=\'\uD83D\uDC38\';this.replaceWith(s);"></div></div>' +
         '<div class="fj-splash"><img src="' + FJ("fx_splash") + '" alt="" onerror="this.remove()"></div></div>' +
         '<div class="fj-sr-only" role="progressbar" aria-label="तालाब पार करने की प्रगति" aria-valuemin="0" aria-valuenow="0"></div>' +
         '<div class="fj-sr-only" role="status"></div>';
       /* the three poses are fetched now, so a jump never waits on a picture */
-      ["frog_trail_jump", "frog_trail_fall"].forEach(n => { const im = new Image(); im.src = FJ(n); });
+      ["frog_gold_jump", "frog_gold_fall", "frog_reward_lotus_sheet", ...rewardFish].forEach(n => {
+        const im = new Image();
+        im.src = FJ(n);
+      });
       /* OPTIONAL SPRITE SHEETS (assets/Frog/*_sheet.webp: one row of square frames). When a sheet is on
          disk the frog is drawn from it - idle blinks, the jump and the fall play frame by frame;
          without it the single pictures above are used, moved by CSS. */
-      const SHEETS = { sit: { n: "frog_trail_idle_sheet", f: 4, ms: 1400, loop: true },
-                       jump: { n: "frog_trail_jump_sheet", f: 6, ms: 530, loop: false },
-                       fall: { n: "frog_trail_fall_sheet", f: 5, ms: 630, loop: false } };
+      const SHEETS = { sit: { n: "frog_gold_idle_sheet", f: 4, ms: 2500, loop: true },
+                       jump: { n: "frog_gold_jump_sheet", f: 6, ms: 530, loop: false },
+                       fall: { n: "frog_gold_fall_sheet", f: 5, ms: 630, loop: false } };
       host.appendChild(st);
       const pads = [st.querySelector(".fj-L"), st.querySelector(".fj-R")];
       const world = st.querySelector(".fj-world"), background = st.querySelector(".fj-bg");
+      const pondTexture = background.querySelector(".fj-bgimg");
+      if(!reduceMotion && pondTexture) animatePond(background.querySelector(".fj-surface"), pondTexture);
       const stone = st.querySelector(".fj-stone");
       const perchWord = stone.querySelector(".fj-word");
       const trail = st.querySelector(".fj-trail"), checkpoint = st.querySelector(".fj-checkpoint");
@@ -19127,7 +19402,7 @@ if(document.fonts && document.fonts.load){
           sd.classList.remove("run"); void sd.offsetWidth; sd.classList.add("run");
           frog.classList.add("fj-sheeted"); return; }
         frog.classList.remove("fj-sheeted");
-        if(im) im.setAttribute("src", FJ("frog_trail_" + name)); };
+        if(im) im.setAttribute("src", FJ("frog_gold_" + name)); };
       if(!reduceMotion) Object.values(SHEETS).forEach(s => {
         const im = new Image();
         im.onload = ()=>{ s.ok = true; if(alive() && s === SHEETS.sit && frog.dataset.pose === "sit") fpose("sit"); };
@@ -19209,6 +19484,9 @@ if(document.fonts && document.fonts.load){
           frog.getAnimations().forEach(a => a.cancel());
           frog.classList.remove("fj-land");
           place(home());
+          world.querySelectorAll(".fj-pond-reward").forEach(effect => {
+            effect.style.top = (effect.offsetTop + shift) + "px";
+          });
           pan.cancel();
           showTurn();
         };
@@ -19239,6 +19517,29 @@ if(document.fonts && document.fonts.load){
       };
       const ripple = (pt)=>{ const r = document.createElement("i"); r.className = "fj-ring";
         r.style.left = pt.x + "px"; r.style.top = (pt.y + 8) + "px"; world.appendChild(r); setTimeout(()=> r.remove(), 1200); };
+      const pondReward = landed =>{
+        if(reduceMotion) return;
+        const towardsEdge = landed.x < st.clientWidth / 2 ? -1 : 1;
+        const limit = x => Math.max(54, Math.min(st.clientWidth - 54, x));
+        const effect = document.createElement("div");
+        effect.className = "fj-pond-reward";
+        effect.setAttribute("aria-hidden", "true");
+        effect.innerHTML = '<span class="fj-lotus"><i></i></span>' +
+          '<span class="fj-fish"><img alt=""></span><span class="fj-fish fj-fish-small"><img alt=""></span>';
+        const lotus = effect.querySelector(".fj-lotus");
+        lotus.style.left = limit(landed.x + towardsEdge * 165) + "px";
+        lotus.style.top = (landed.y - 40) + "px";
+        lotus.firstElementChild.style.backgroundImage = 'url("' + lotusSheet + '")';
+        effect.querySelectorAll(".fj-fish").forEach((fish, i) => {
+          const side = .10 + i * .065;
+          fish.style.left = (st.clientWidth * (towardsEdge < 0 ? side : 1 - side)) + "px";
+          fish.style.top = (landed.y + st.clientHeight * (.18 + i * .045)) + "px";
+          fish.classList.toggle("fj-fish-left", towardsEdge < 0);
+          fish.firstElementChild.src = FJ(rewardFish[i]);
+        });
+        world.prepend(effect);
+        setTimeout(()=> effect.remove(), 1250);
+      };
       /* crouch, then spring: the frog squashes for a beat before it leaves the stone */
       const crouch = (go)=>{
         frog.classList.add("fj-crouch");
@@ -19258,8 +19559,8 @@ if(document.fonts && document.fonts.load){
             hi03Sfx("sfx_frog_land", 0.8);
             ripple(landed);
             setFeedback(praise ? "सही पत्ता!" : "यह सही पत्ता है।");
-            hi03Spark(p, 10, 100);
             if(praise){
+              pondReward(landed);
               fbCorrect();
               if(typeof setSwMood === "function") setSwMood("celebrate");
               sayOpt(done === 0 ? A(slide, "ok") : null, ()=> later(()=> next(p, landed), 210));
@@ -19267,24 +19568,41 @@ if(document.fonts && document.fonts.load){
           };
         });
       };
+      /* user 2026-12-02 «frog khud jaye patte pe, wrong wala tab sink kare patta»: on a wrong tap the frog
+         jumps ALL the way onto the chosen leaf, lands, the leaf wobbles and SINKS with the frog on it
+         (splash), then the frog is back on its perch and the leaf floats up again for the next try */
       const fall = (p, then)=>{
         setReady(false);
-        const h = home(), t = padAt(p), mid = { x: h.x + (t.x - h.x) * .54, y: h.y + (t.y - h.y) * .52 };
+        const h = home(), t = padAt(p);
         crouch(()=>{ fpose("jump"); hi03Sfx("sfx_frog_jump", 0.8);
-        const a = hop(h, mid, 420, 42);
-        a.onfinish = ()=>{
+        hop(h, t, 530, 48).onfinish = ()=>{
           if(!alive() || finished) return;
-          hi03Sfx("sfx_frog_splash", 0.9); fbWrong();
-          fpose("fall"); frog.classList.add("fj-sunk"); ripple(mid);
+          fpose("sit"); hi03Sfx("sfx_frog_land", 0.7); ripple(t);
           p.classList.add("fj-no");
-          setFeedback("फिर से कोशिश कीजिए।");
-          splash.style.left = mid.x + "px"; splash.style.top = mid.y + "px";
-          splash.classList.remove("on"); void splash.offsetWidth; splash.classList.add("on");
-          if(typeof setSwMood === "function") setSwMood("tryagain");
+          const wob = reduceMotion ? 0 : 260;
           later(()=>{
-            frog.getAnimations().forEach(x => x.cancel()); frog.classList.remove("fj-sunk");
-            fpose("sit"); place(h); frog.classList.remove("fj-back"); void frog.offsetWidth; frog.classList.add("fj-back");
-            then(); }, reduceMotion ? 150 : 790);
+            hi03Sfx("sfx_frog_splash", 0.9); fbWrong();
+            const sinkMs = reduceMotion ? 1 : 820;
+            const leafSink = p.animate([
+              { transform:"scale(1)", opacity:1, filter:"none" },
+              { transform:"translateY(8px) scale(.96)", opacity:.9, offset:.3 },
+              { transform:"translateY(46px) scale(.6)", opacity:0, filter:"saturate(.5)" }],
+              { duration:sinkMs, easing:"ease-in", fill:"forwards" });
+            fpose("fall"); frog.classList.add("fj-sunk"); ripple(t);
+            setFeedback("फिर से कोशिश कीजिए।");
+            splash.style.left = t.x + "px"; splash.style.top = t.y + "px";
+            splash.classList.remove("on"); void splash.offsetWidth; splash.classList.add("on");
+            if(typeof setSwMood === "function") setSwMood("tryagain");
+            later(()=>{
+              frog.getAnimations().forEach(x => x.cancel()); frog.classList.remove("fj-sunk");
+              fpose("sit"); place(h); frog.classList.remove("fj-back"); void frog.offsetWidth; frog.classList.add("fj-back");
+              /* the leaf floats back up where it was */
+              leafSink.cancel();
+              p.animate([{ transform:"translateY(28px) scale(.7)", opacity:0 },
+                         { transform:"scale(1)", opacity:1 }],
+                        { duration: reduceMotion ? 1 : 420, easing:"cubic-bezier(.34,1.4,.6,1)" });
+              then(); }, sinkMs + (reduceMotion ? 50 : 260));
+          }, wob);
         };
         });
       };
@@ -19331,6 +19649,123 @@ if(document.fonts && document.fonts.load){
         $("navBtn").onclick = ()=> completeSlide(true); setNavActive(true);
       };
       later(startRound, 180);
+    }
+  };
+
+  /* ================================================================ STORY_FILL · P3 «रात का समय»
+     user 2026-12-02: «p3 p4 p5 p6 ek hi complete story hai, usme image nahi chahiye, wo sab ek screen
+     ka content hai». ONE screen, the whole story on it, no picture. The four sentences are stacked;
+     the one being worked on is lit, the ones still to come are faded, the finished ones keep their
+     word in orange. One shared word tray below: drag a word into the lit blank (a tap only reads the
+     word, as on the old sentence screens). Wrong → the card shakes and springs back, then the same
+     three-rung ladder per sentence: hint1 · try every word in the blank (hint2) · lock + hand (hint3).
+     data: { options:[{word,audio}], parts:[{pre, post, answer, correct_audio, tries:{word: clip}}] } */
+  SlideModules.STORY_FILL = {
+    mount(host, slide){
+      const d = slide.data || {}, parts = d.parts || [];
+      newVoEpoch(); markHead(slide);
+      const myGen = _voGen;
+      const alive = ()=> CARD.slides[state.idx] === slide && myGen === _voGen;
+      const wrap = document.createElement("div"); wrap.className = "sf-stage";
+      const lines = document.createElement("div"); lines.className = "sf-lines";
+      const rows = parts.map((p, i)=>{
+        const r = document.createElement("div"); r.className = "sf-line sf-todo";
+        r.innerHTML = '<span class="sf-txt">' + (p.pre || "") + '</span><span class="sf-blank"></span>' +
+                      '<span class="sf-txt">' + (p.post || "") + '</span>';
+        lines.appendChild(r); return r;
+      });
+      const tray = document.createElement("div"); tray.className = "sf-tray";
+      const opts = shuffledFresh(d.options || [], slide.id + ":options").map(o=>{
+        const b = document.createElement("button"); b.type = "button"; b.className = "sf-opt";
+        b.dataset.word = o.word; b.dataset.audio = o.audio || "";
+        b.innerHTML = '<span class="sf-optlbl">' + o.word + '</span>';
+        tray.appendChild(b); return b;
+      });
+      wrap.appendChild(lines); wrap.appendChild(tray); host.appendChild(wrap);
+
+      state.ownsAudio = true; setNavActive(false);
+      let cur = -1, tries = 0, busy = true;
+      const part = ()=> parts[cur];
+      const blankOf = (i)=> rows[i].querySelector(".sf-blank");
+      const liveOpts = ()=> opts.filter(b => !b.classList.contains("sf-used"));
+      state.replayAudio = ()=> say(A(slide, "prompt"), ()=>{});
+
+      const activate = (i)=>{
+        cur = i; tries = 0; state.scaffoldLevel = 0;
+        rows.forEach((r, k)=> r.classList.toggle("sf-now", k === i));
+        rows[i].classList.remove("sf-todo");
+        rows.forEach(r => r.querySelector(".sf-blank").classList.remove("dd-zone"));
+        blankOf(i).classList.add("dd-zone");
+        liveOpts().forEach(b => { b.disabled = false; b.classList.remove("sf-locked", "sf-nudge"); });
+        busy = false;
+      };
+      const finishAll = ()=>{
+        state.demoRunning = false;
+        if(typeof confettiCannon === "function") confettiCannon();
+        if(typeof setSwMood === "function") setSwMood("celebrate");
+        liveOpts().forEach(b => b.classList.add("sf-fade"));
+        $("navBtn").onclick = ()=> completeSlide(true); setNavActive(true);
+      };
+      const land = (b)=>{
+        busy = true;
+        if(typeof stopNudge === "function") stopNudge();
+        const bl = blankOf(cur);
+        bl.classList.remove("dd-zone"); bl.classList.add("sf-filled");
+        bl.innerHTML = '<span class="sf-word">' + part().answer + '</span>';
+        b.classList.add("sf-used"); b.disabled = true;
+        rows[cur].classList.remove("sf-now"); rows[cur].classList.add("sf-done");
+        fbCorrect(); sfxSparkle(); hi03Spark(bl, 10, 70);
+        const i = cur;
+        say(clip(part().correct_audio), ()=>{
+          if(!alive()) return;
+          if(i + 1 < parts.length) setTimeout(()=> alive() && activate(i + 1), 350);
+          else finishAll();
+        });
+      };
+      const demo = (after)=>{
+        const bl = blankOf(cur), p = part();
+        hintSeq(liveOpts().map(b => (next)=>{
+          bl.innerHTML = '<span class="sf-word sf-try">' + b.dataset.word + '</span>';
+          b.classList.add("sf-trying");
+          say(clip((p.tries || {})[b.dataset.word]) || clip(b.dataset.audio), ()=>{
+            b.classList.remove("sf-trying"); setTimeout(next, 250); });
+        }), ()=>{ bl.innerHTML = ""; after(); });
+      };
+      const miss = (b)=>{
+        tries++; state.attempts = tries; fbWrong();
+        if(typeof setSwMood === "function") setSwMood("tryagain");
+        b.classList.remove("sf-shake"); void b.offsetWidth; b.classList.add("sf-shake");
+        setTimeout(()=> b.classList.remove("sf-shake"), 560);
+        const t = tries; busy = true;
+        afterWrong(()=>{
+          if(!alive()) return;
+          if(t === 1){ say(A(slide, "hint1"), ()=>{ busy = false; }); }
+          else if(t === 2){ state.scaffoldLevel = 2; state.hintUsed = true;
+            demo(()=> say(A(slide, "hint2"), ()=>{ busy = false; })); }
+          else {
+            state.scaffoldLevel = 3; state.hintUsed = true;
+            const right = liveOpts().find(x => x.dataset.word === part().answer);
+            liveOpts().forEach(x => { if(x !== right){ x.disabled = true; x.classList.add("sf-locked"); } });
+            if(right){ right.classList.add("sf-nudge");
+              withHand3(()=>{ if(typeof handOnAnswer === "function") handOnAnswer(right, slide); }); }
+            say(A(slide, "hint3"), ()=>{ busy = false; });
+          }
+        });
+      };
+      opts.forEach(b=>{
+        const tap = ()=>{ if(busy || isPlaying || b.disabled) return;
+          if(typeof sfxTap === "function") sfxTap(); sayOpt(clip(b.dataset.audio), ()=>{}); };
+        b.onclick = tap;
+        if(typeof makeDraggable === "function")
+          makeDraggable(b, (zone, tile)=>{
+            if(busy || tile.disabled || cur < 0 || zone !== blankOf(cur)) return;
+            if(typeof sfxTap === "function") sfxTap();
+            if(tile.dataset.word === part().answer) land(tile); else miss(tile);
+          }, { onTap: tap });
+      });
+      requestAnimationFrame(()=>{ wrap.classList.add("sf-in"); sfxPopSoft(); });
+      say(A(slide, "prompt"), ()=>{ if(alive()) activate(0); });
+      setTimeout(()=>{ if(CARD.slides[state.idx] === slide && cur < 0) activate(0); }, 12000);
     }
   };
 
@@ -19925,7 +20360,7 @@ if(document.fonts && document.fonts.load){
     if(!window.__ltGo){
       if(!window.__ltArt){
         const coverArt = isBalloonCover
-          ? ["assets/Images/bg_sky.webp", ...balloonColors.map(i => "assets/Images/balloon_" + i + ".webp")].map(_iv)
+          ? ["assets/Images/bg_sky.webp", ...balloonColors.map(i => "assets/Images/balloon_cover_" + i + ".webp")].map(_iv)
           : [TRAIN_ART.src, TRAIN_SPR.src];
         window.__ltArtImgs = coverArt.map(u => {
           /* [r126] the cover's train comes before anything else on the line */
@@ -21278,6 +21713,7 @@ function mountSlide(idx){
   state.trainDepart = null; state._autoFired = -1; clearTimeout(state._autoFallback);
   document.body.classList.toggle("auto-next", autoAdvances(idx));
   const slide = CARD.slides[idx];
+  $("stage").classList.toggle("g0d-background", slide.id === "G0D");
   clearHost();
 
   // header prompt
