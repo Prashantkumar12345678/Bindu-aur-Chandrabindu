@@ -117,8 +117,6 @@
    "vo_ak_daan": "assets/Audio/vo_ak_daan.ogg",
    "vo_ak_kaan": "assets/Audio/vo_ak_kaan.ogg",
    "vo_ak_kan": "assets/Audio/vo_ak_kan.ogg",
-   "vo_ak_poon": "assets/Audio/vo_ak_poon.ogg",
-   "vo_ak_san": "assets/Audio/vo_ak_san.ogg",
    "vo_cel_prompt": "assets/Audio/vo_cel_prompt.ogg",
    "vo_frog_prompt": "assets/Audio/vo_frog_prompt.ogg",
    "vo_frog_r1": "assets/Audio/vo_frog_r1.ogg",
@@ -184,7 +182,6 @@
    "vo_p1_h3_bandar": "assets/Audio/vo_p1_h3_bandar.ogg",
    "vo_p1_h3_daant": "assets/Audio/vo_p1_h3_daant.ogg",
    "vo_p1_h3_kangan": "assets/Audio/vo_p1_h3_kangan.ogg",
-   "vo_p1_h3_poonchh": "assets/Audio/vo_p1_h3_poonchh.ogg",
    "vo_p1_prompt": "assets/Audio/vo_p1_prompt.ogg",
    "vo_p2_h1": "assets/Audio/vo_p2_h1.ogg",
    "vo_p2_h3_chand": "assets/Audio/vo_p2_h3_chand.ogg",
@@ -255,7 +252,6 @@
    "vo_wb_bandar": "assets/Audio/vo_wb_bandar.ogg",
    "vo_wb_daant": "assets/Audio/vo_wb_daant.ogg",
    "vo_wb_kangan": "assets/Audio/vo_wb_kangan.ogg",
-   "vo_wb_poonchh": "assets/Audio/vo_wb_poonchh.ogg",
    "sfx_celebrate": "assets/Audio/sfx_celebrate.ogg",
    "sfx_correct": "assets/Audio/sfx_correct.ogg",
    "sfx_wrong": "assets/Audio/sfx_wrong.ogg",
@@ -272,6 +268,12 @@
    "sfx_frog_land": "assets/Audio/sfx_frog_land.ogg",
    "sfx_frog_splash": "assets/Audio/sfx_frog_splash.ogg",
    "sfx_frog_croak": "assets/Audio/sfx_frog_croak.ogg",
+   "sfx_frog_ribbit": "assets/Audio/sfx_frog_ribbit.ogg",
+   "sfx_frog_ribbit2": "assets/Audio/sfx_frog_ribbit2.ogg",
+   "sfx_frog_ribbit3": "assets/Audio/sfx_frog_ribbit3.ogg",
+   "sfx_fish_jump": "assets/Audio/sfx_fish_jump.ogg",
+   "sfx_patang_arrival": "assets/Audio/sfx_patang_arrival.ogg",
+   "sfx_oont_arrival": "assets/Audio/sfx_oont_arrival.ogg",
    "sfx_whoosh": "assets/Audio/sfx_whoosh.ogg"
   },
   "audio_text": {
@@ -339,20 +341,16 @@
    "vo_wb_kangan": "शाबाश! कंगन शब्द बन गया।",
    "vo_p1_h3_bandar": "बं को बंदर वाले गुब्बारे में डालिए। बंदर।",
    "vo_wb_bandar": "शाबाश! बंदर शब्द बन गया।",
-   "vo_name_poonchh": "पूँछ",
-   "vo_p1_h3_poonchh": "पूँ को पूँछ वाले गुब्बारे में डालिए। पूँछ।",
-   "vo_wb_poonchh": "शाबाश! पूँछ शब्द बन गया।",
    "vo_ak_daan": "दाँ",
    "vo_ak_kan": "कं",
    "vo_ak_ban": "बं",
-   "vo_ak_poon": "पूँ",
    "vo_ak_kaan": "काँ",
-   "vo_ak_san": "सं",
    "vo_p1_prompt": "चित्र देखकर सही अक्षर से शब्द पूरा कीजिए।",
    "vo_p1_h1": "फिर से देखिए, चित्र का नाम सोचिए और देखिए सही शब्द बनाने के लिए कौन-सा अक्षर लगेगा।",
-   "vo_p1_h2": "दाँत, कंगन, बंदर, पूँछ।",
+   "vo_p1_h2": "दाँत, कंगन, बंदर।",
    "vo_p1_h3_any": "जो अक्षर चमक रहा है, उसे सही गुब्बारे में डालिए।",
    "vo_p2_ok_poonchh": "शाबाश! पूँछ शब्द में चंद्रबिन्दु लगा है।",
+   "vo_name_poonchh": "पूँछ",
    "vo_p2_h3_poonchh": "पूँछ शब्द में पू पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
    "vo_p2_ok_chand": "शाबाश! चाँद शब्द में चंद्रबिन्दु लगा है।",
    "vo_p2_h3_chand": "चाँद शब्द में चा पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
@@ -597,7 +595,13 @@
       "audio_line": "vo_meet_patang",
       "pic_ms": 2700,
       "matra_ms": 1464,
-      "matra_audio": null
+      "matra_audio": null,
+      "motion": {
+       "sheet": "patang_sprite_sheet",
+       "sfx": "sfx_patang_arrival",
+       "mode": "fly",
+       "ms": 2400
+      }
      }
     ],
     "mic_nudge_audio": "vo_mic_nudge",
@@ -664,7 +668,13 @@
       "audio_line": "vo_meet_oont",
       "pic_ms": 610,
       "matra_ms": 1285,
-      "matra_audio": null
+      "matra_audio": null,
+      "motion": {
+       "sheet": "oont_sprite_sheet",
+       "sfx": "sfx_oont_arrival",
+       "mode": "walk",
+       "ms": 2800
+      }
      }
     ],
     "mic_nudge_audio": "vo_mic_nudge",
@@ -965,17 +975,6 @@
       "name_audio": "vo_name_bandar",
       "hint3_audio": "vo_p1_h3_bandar",
       "correct_audio": "vo_wb_bandar"
-     },
-     {
-      "word": "पूँछ",
-      "head": "पूँ",
-      "tail": "छ",
-      "matra": "ँ",
-      "img": "obj_poonchh",
-      "emoji": "🐿️",
-      "name_audio": "vo_name_poonchh",
-      "hint3_audio": "vo_p1_h3_poonchh",
-      "correct_audio": "vo_wb_poonchh"
      }
     ],
     "options": [
@@ -992,16 +991,8 @@
       "audio": "vo_ak_ban"
      },
      {
-      "akshar": "पूँ",
-      "audio": "vo_ak_poon"
-     },
-     {
       "akshar": "काँ",
       "audio": "vo_ak_kaan"
-     },
-     {
-      "akshar": "सं",
-      "audio": "vo_ak_san"
      }
     ]
    }
@@ -1257,6 +1248,7 @@
        }
       ],
       "intro": "vo_frog_r1",
+      "intro_text": "इस मेंढक पर बिन्दु का चिह्न है। जिस पत्ते पर बिन्दु वाला शब्द है, मेंढक को उस पत्ते पर पहुँचाइए।",
       "again": "vo_frog_r1_again"
      },
      {
@@ -1324,6 +1316,7 @@
        }
       ],
       "intro": "vo_frog_r2",
+      "intro_text": "अब मेंढक पर चंद्रबिन्दु का चिह्न है। जिस पत्ते पर चंद्रबिन्दु वाला शब्द है, मेंढक को उस पत्ते पर पहुँचाइए।",
       "again": "vo_frog_r2_again"
      }
     ]

@@ -4580,7 +4580,16 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
   to{ left:-1.2%; top:-2.65%; }
 }
 .fj-world{ position:absolute; inset:0; }
-.fj-pond-life{ position:absolute; inset:0; pointer-events:none; }
+.fj-bg,.fj-water{ transition:filter .3s ease; }
+.fj-opening :is(.fj-bg,.fj-water){ filter:blur(5px); }
+.fj-world,.fj-pond-life{ transition:opacity .34s ease; }
+.fj-opening :is(.fj-world,.fj-pond-life){ visibility:hidden; opacity:0; }
+.fj-pond-life{ position:absolute; inset:0; pointer-events:none;
+  mask-image:linear-gradient(to right, transparent 20%, #000 23%),
+    linear-gradient(to bottom, transparent 35%, #000 39%); }
+.fj-pond-banks,.fj-pond-bank{ position:absolute; width:100%; height:100%; }
+.fj-pond-banks{ inset:0; }
+.fj-pond-bank:nth-child(even) .fj-pond-bloom{ margin-left:4%; margin-top:2%; }
 .fj-pond-bloom{ position:absolute; left:var(--bloom-x); top:var(--bloom-y);
   width:var(--bloom-size,82px); aspect-ratio:1; translate:-50% -50%; opacity:.87;
   animation:fjBloomDrift 5.8s var(--bloom-phase) ease-in-out infinite; }
@@ -4601,19 +4610,23 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
   21%{ background-position-x:100%; }
 }
 .fj-pond-swimmer{ --fish-start:4%; --fish-end:88%; --fish-y:60%; --fish-bend:7%;
-  position:absolute; width:64px; aspect-ratio:1.7; translate:-50% -50%;
+  position:absolute; width:80px; aspect-ratio:1.6; translate:-50% -50%;
   animation:fjUnderwaterSwim 22s -5s linear infinite; }
 .fj-pond-swimmer:nth-child(2){ --fish-start:97%; --fish-end:22%; --fish-y:19%; --fish-bend:-7%;
-  width:49px; animation-duration:27s; animation-delay:-13s; }
+  width:64px; animation-duration:27s; animation-delay:-13s; }
+.fj-pond-swimmer:nth-child(3){ --fish-start:5%; --fish-end:71%; --fish-y:32%; --fish-bend:-9%;
+  width:70px; animation-duration:25s; animation-delay:-2s; }
+.fj-pond-swimmer:nth-child(4){ --fish-start:96%; --fish-end:12%; --fish-y:83%; --fish-bend:8%;
+  width:73px; animation-duration:29s; animation-delay:-8s; }
 .fj-pond-swimmer img{ width:100%; height:100%; object-fit:contain;
-  filter:saturate(.72) brightness(.9) blur(.55px);
+  filter:hue-rotate(var(--fish-hue,0deg)) saturate(.8) brightness(.92) blur(.55px);
   animation:fjSwimStroke .8s ease-in-out infinite alternate; }
-.fj-pond-swimmer:nth-child(2) img{ scale:-1 1; animation-delay:-.4s; }
+.fj-pond-swimmer:nth-child(even) img{ scale:-1 1; animation-delay:-.4s; }
 @keyframes fjUnderwaterSwim{
   0%{ left:var(--fish-start); top:var(--fish-y); opacity:0; }
-  12%{ opacity:.47; }
+  12%{ opacity:.59; }
   33%{ top:calc(var(--fish-y) + var(--fish-bend)); }
-  47%{ opacity:.52; }
+  47%{ opacity:.64; }
   66%,100%{ left:var(--fish-end); top:var(--fish-y); opacity:0; }
 }
 @keyframes fjSwimStroke{
@@ -4686,34 +4699,71 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
   border-width:0 6px 6px; border-radius:0 0 20px 20px; }
 .fj-mark.fj-pop{ animation:fjMarkIn .36s cubic-bezier(.25,1.3,.5,1) both; }
 @keyframes fjMarkIn{ from{ scale:.72; opacity:0; } to{ scale:1; opacity:1; } }
+.fj-sign-guide{ --fj-cord-length:48px; position:absolute; top:0; left:12%; z-index:8; width:176px;
+  padding-top:var(--fj-cord-length); translate:-50% 0; color:#fff; pointer-events:none;
+  transform-origin:50% 0; animation:fjGuideSway 5.6s ease-in-out infinite; }
+.fj-sign-guide::before{ content:""; position:absolute; top:-4px; left:50%; width:6px;
+  height:calc(var(--fj-cord-length) + 12px); translate:-50% 0; border-radius:4px;
+  background:repeating-linear-gradient(128deg,#d0a168 0 3px,#97653e 4px 6px);
+  box-shadow:0 0 0 1px #694728; }
+.fj-sign-pendant{ position:relative; aspect-ratio:1.08; transform-origin:50% 0;
+  filter:drop-shadow(0 4px 5px #21505780); }
+.fj-sign-pendant > img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.fj-sign-pendant:not(:has(> img)){ border-radius:46% 46% 58% 58%; background:#81501f; }
+.fj-guide-chandra .fj-sign-pendant > img{ filter:hue-rotate(155deg); }
+.fj-guide-chandra .fj-sign-pendant:not(:has(> img)){ background:#20666b; }
+.fj-sign-glyph{ position:absolute; top:53%; left:50%; translate:-50% -50%;
+  filter:drop-shadow(0 2px 2px #271333); }
+.fj-sign-glyph .sg-sign{ display:block; width:60px; height:80px; margin:0; }
+.fj-sign-glyph .sg-ring{ inset:39px auto auto 50%; width:41px; height:41px;
+  transform:translateX(-50%); border:4px dotted #fff3db; }
+.fj-sign-glyph .sg-anu i{ top:4px; width:29px; height:29px; }
+.fj-sign-glyph .sg-chb i{ top:3px !important; width:18px; height:18px; transform:translateX(-50%); }
+.fj-sign-glyph .sg-chb b{ top:20px; width:46px; height:16px;
+  border-width:0 7px 7px; border-radius:0 0 23px 23px; }
+.fj-guide-cue .fj-sign-pendant{ animation:fjGuidePulse 1.04s ease-in-out infinite;
+  filter:drop-shadow(0 2px 4px #3a236c90) drop-shadow(0 0 12px #fff4b6); }
+.fj-instruction-leaf{ --fj-leaf-light:#b95615; --fj-leaf-dark:#6a290c; --fj-leaf-rim:#ffba61;
+  position:absolute; z-index:7; top:74px; left:calc(12% + 54px); width:min(66%, 890px);
+  min-height:124px; box-sizing:border-box; padding:18px 15% 18px 6%; pointer-events:none;
+  border-radius:11% 68% 58% 13% / 26% 53% 53% 26%; border:3px solid var(--fj-leaf-rim);
+  background:linear-gradient(173deg,transparent 11%,#ffffff1c 13%,transparent 16%),
+    linear-gradient(7deg,transparent 17%,#ffffff14 19%,transparent 22%),
+    linear-gradient(155deg,var(--fj-leaf-light),var(--fj-leaf-dark));
+  box-shadow:inset 0 0 13px #ffd38c55,0 5px 16px #194a4f70; }
+.fj-instruction-leaf:not([hidden]){ display:flex; align-items:center; }
+.fj-instruction-leaf.fj-instruction-closing{ transform-origin:left center; }
+.fj-instruction-leaf.fj-instruction-chandra{ --fj-leaf-light:#167d83; --fj-leaf-dark:#09464f; --fj-leaf-rim:#72d9d0; }
+.fj-instruction-leaf p{ margin:0; color:#fff9e7; font:700 30px/1.35 var(--font-hi);
+  text-shadow:0 2px 3px #302116; }
+@keyframes fjGuideSway{ 0%,100%{ rotate:-2deg; } 50%{ rotate:2deg; } }
+@keyframes fjGuidePulse{ 0%,100%{ scale:1; } 50%{ scale:1.075; } }
+@media (prefers-reduced-motion:reduce){
+  .fj-sign-guide,.fj-guide-cue .fj-sign-pendant{ animation:none; }
+  .fj-bg,.fj-water,.fj-world,.fj-pond-life{ transition:none; }
+}
 .fj-splash{ position:absolute; width:10px; height:10px; z-index:6; pointer-events:none; }
 .fj-splash.on::before,.fj-splash.on::after{ content:""; position:absolute; left:50%; top:50%; border-radius:50%;
   border:6px solid rgba(255,255,255,.9); transform:translate(-50%,-50%); animation:fjSplash .9s ease-out forwards; }
 .fj-splash.on::after{ border-width:4px; animation-delay:.15s; }
 @keyframes fjSplash{ from{ width:20px; height:8px; opacity:1; } to{ width:220px; height:70px; opacity:0; } }
-.fj-pond-reward{ position:absolute; inset:0; pointer-events:none; }
-.fj-lotus{ position:absolute; width:84px; height:84px; translate:-50% -50%;
-  animation:fjLotusFade 1.24s ease both; }
-.fj-lotus i{ display:block; width:100%; height:100%; background-repeat:no-repeat;
-  background-size:400% 100%; animation:fjLotusOpen .58s steps(4,jump-none) both; }
-@keyframes fjLotusOpen{ from{ background-position:0% 0; } to{ background-position:100% 0; } }
-@keyframes fjLotusFade{ 0%{ opacity:0; scale:.83; } 16%,68%{ opacity:.9; scale:1; } 100%{ opacity:0; scale:.97; } }
-.fj-fish{ --fj-fish-delay:90ms; position:absolute; width:0; height:0; }
+.fj-pond-reward{ position:absolute; inset:0; z-index:4; pointer-events:none; }
+.fj-fish{ --fj-fish-delay:90ms; --fj-fish-width:67px; position:absolute; width:0; height:0; }
 .fj-fish-left{ scale:-1 1; }
-.fj-fish-small{ --fj-fish-delay:245ms; }
-.fj-fish img{ position:absolute; left:-23px; top:-15px; width:46px; height:30px;
-  object-fit:contain; animation:fjFishLeap .64s var(--fj-fish-delay) linear both; }
-.fj-fish-small img{ width:36px; height:24px; left:-18px; top:-12px; }
+.fj-fish:nth-child(2){ --fj-fish-delay:225ms; --fj-fish-width:60px; }
+.fj-fish:nth-child(3){ --fj-fish-delay:360ms; --fj-fish-width:53px; }
+.fj-fish img{ position:absolute; left:0; top:0; translate:-50% -50%; width:var(--fj-fish-width);
+  filter:hue-rotate(var(--fish-hue,0deg)); animation:fjFishLeap .64s var(--fj-fish-delay) linear both; }
 .fj-fish::before,.fj-fish::after{ content:""; position:absolute; top:0; left:0; width:30px; height:10px;
   translate:-50% -50%; border:2px solid #ecffffbd; border-radius:50%;
   animation:fjFishRing .34s var(--fj-fish-delay) ease-out both; }
-.fj-fish::after{ left:56px; animation-delay:calc(var(--fj-fish-delay) + .57s); }
+.fj-fish::after{ left:46px; animation-delay:calc(var(--fj-fish-delay) + .57s); }
 @keyframes fjFishLeap{
   0%{ opacity:0; transform:translate(0,3px) rotate(-48deg) scale(.6); }
-  13%{ opacity:1; transform:translate(7px,-19px) rotate(-38deg); }
-  44%{ opacity:1; transform:translate(25px,-39px) rotate(-4deg); }
-  74%{ opacity:1; transform:translate(42px,-22px) rotate(32deg); }
-  100%{ opacity:0; transform:translate(56px,4px) rotate(53deg) scale(.7); }
+  13%{ opacity:1; transform:translate(6px,-26px) rotate(-38deg); }
+  44%{ opacity:1; transform:translate(20px,-53px) rotate(-4deg); }
+  74%{ opacity:1; transform:translate(34px,-28px) rotate(32deg); }
+  100%{ opacity:0; transform:translate(46px,4px) rotate(53deg) scale(.7); }
 }
 @keyframes fjFishRing{ 0%{ opacity:.65; scale:.44; } 100%{ opacity:0; scale:1.65; } }
 .fj-sr-only{ position:absolute; width:1px; height:1px; padding:0; overflow:hidden;
@@ -4839,7 +4889,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=1f28dfe39693") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=ef168c3b4773") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4859,7 +4909,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=1f28dfe39693") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=ef168c3b4773") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5084,6 +5134,20 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .mb-v2 .mb-word{ height:176px !important; font-size:140px !important; }
 .mb-v2 .mb-panel:not(.mb-arrow){ min-width:330px; }
 .mx-v2 .mx-wordbox .glyph.mx-word{ font-size:132px !important; }
+.mx-wordrow.mx-before-word{ visibility:hidden; }
+.mx-v2 .meet-pic-box.mx-motion-pic .pic-img{ width:300px; height:300px; }
+.mx-v2 .meet-pic-box.mx-motion-pic .pic-emoji{ width:300px; height:300px; line-height:300px; text-align:center; }
+.mx-pic.mx-animated{ position:relative; }
+.mx-animated :is(.pic-img,.pic-emoji){ visibility:hidden; }
+.mx-motion{ position:absolute; inset:0; pointer-events:none; background-size:400% 200%; background-repeat:no-repeat; }
+.mx-motion-fly{ animation:mxArrivalFrames var(--mx-entry-time) steps(4,jump-none) both; }
+.mx-motion-walk{ animation:mxArrivalFrames 440ms steps(4,jump-none) infinite; }
+.mx-motion.mx-motion-settle{ animation:none; background-position:0% 100%; }
+.mx-motion.mx-motion-idle{ animation:mxIdleFrames 1.02s steps(4,jump-none) infinite; }
+.mx-motion-walk.mx-motion-idle{ animation:mxIdleFrames .81s steps(4,jump-none) infinite, mxCamelBounce .81s ease-in-out infinite; }
+@keyframes mxArrivalFrames{ from{background-position:0% 0%;} to{background-position:100% 0%;} }
+@keyframes mxIdleFrames{ from{background-position:0% 100%;} to{background-position:100% 100%;} }
+@keyframes mxCamelBounce{ 0%,50%,100%{translate:0 0;} 25%,75%{translate:0 -3px;} }
 .si-row{ gap:26px !important; transform:translateY(-30px); }
 .si-box{ width:214px; height:214px; }
 .si-art{ width:190px !important; height:190px !important; }
@@ -5211,10 +5275,77 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
   translate:none !important; margin:0 !important; align-self:stretch; }
 /* T2D: both demo cards use the blue frame (no yellow) */
 #stage[data-slide="T2D"] .pl-stage.pl-demo .pl-card{ border-color:#8EC5FF !important; }
+/* [HI03] user 2026-12-03: a dragged option must ride OVER the balloons, never behind them.
+   The tray is a stacking context at z 0 while the balloon rail sits at z 2, so lift the
+   whole tray while one of its cards is being dragged. */
+.tr-tray:has(.dragging), .sf-tray:has(.dragging){ position:relative; z-index:60 !important; }
+/* [HI03] user 2026-12-03: on EVERY sort screen the ◌ं / ◌ँ sign sits on the basket (G0D look), never on the balloon */
+#stage.bl-basketsign .bl-body .coach-label{
+  top:90.5%; translate:0 -50%;
+  filter:drop-shadow(2px 0 #351b11) drop-shadow(-2px 0 #351b11) drop-shadow(0 2px #351b11) drop-shadow(0 -2px #351b11);
+}
+#stage.bl-basketsign .coach-label .sg-sign{ display:block; width:64px; height:42px; margin:0; transform:none; }
+#stage.bl-basketsign .coach-label .sg-ring{ display:none; }
+#stage.bl-basketsign .coach-label .sg-anu i{ top:50%; width:30px; height:30px; transform:translate(-50%,-50%); }
+#stage.bl-basketsign .coach-label .sg-chb i{ top:2px !important; width:17px; height:17px; transform:translateX(-50%); }
+#stage.bl-basketsign .coach-label .sg-chb b{ top:21px; width:56px; height:19px; border-width:0 7px 7px; border-radius:0 0 28px 28px; }
+/* [HI03] user 2026-12-03: the new glossy cover balloons have their envelope centre at ~49% across /
+   35% down, so the title signs sit a touch left + up to land in the middle of each balloon */
+.hi03-cover .bl-coach .coach-face{ translate:-10px 11px; overflow:visible !important; } .hi03-cover .lt-matra, .hi03-cover .lt-matra .sg-sign{ overflow:visible !important; }
+/* [HI03] the frog's little ribbit: a throat-puff bounce */
+.fj-frog.fj-chirp .fj-frog-body{ animation:fjChirp .5s ease-out; }
+@keyframes fjChirp{ 0%,100%{ scale:1 1; } 20%{ scale:1.08 .92; } 45%{ scale:.96 1.06; } 70%{ scale:1.03 .98; } }
+/* the cover sign's drop-shadow filter was cutting the top of the चंद्रबिन्दु dot - give the sign box head-room */
+.hi03-cover .bl-coach .coach-face{ padding-top:40px !important; margin-top:-40px !important; }
+.hi03-cover .lt-matra{ padding-top:20px; margin-top:-20px; }
+/* [HI03] user 2026-12-03 «title color thoda bluish»: purple -> a bright royal blue (still a touch of violet) */
+.hi03-cover .sg-title{ color:#163A9E !important;
+  text-shadow:0 3px 0 #0C2468, 0 6px 0 rgba(8,24,80,.45), 0 9px 12px rgba(4,16,60,.22) !important; }
+/* [HI03] user 2026-12-03 «title text style acha nhi ... curve as hi, kuch or style»: same arch, now a
+   candy/sticker look - a glossy blue gradient fill (light top, deep bottom), a thick white outline,
+   a thin navy rim round that, and a soft drop under it */
+.hi03-cover .sg-title{ -webkit-text-stroke:0 !important; text-shadow:none !important; letter-spacing:.01em;
+  filter:
+    drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+    drop-shadow(2px 0 0 #0C2468) drop-shadow(-2px 0 0 #0C2468) drop-shadow(0 2px 0 #0C2468) drop-shadow(0 -2px 0 #0C2468)
+    drop-shadow(0 5px 0 #0C2468) drop-shadow(0 10px 10px rgba(8,24,80,.28)) !important; }
+.hi03-cover .sg-title .hi03-tw{ color:transparent !important; -webkit-text-fill-color:transparent;
+  background:linear-gradient(180deg, #6FA8FF 0%, #2F6BEA 42%, #163A9E 78%, #0F2C80 100%);
+  -webkit-background-clip:text; background-clip:text; padding:0 .04em .14em; }
+/* [HI03] user 2026-12-03 picked option «1 Saaf flat»: deep blue, thick white outline, soft shadow,
+   no gradient / no 3D (overrides the candy style above; the arch stays) */
+.hi03-cover .sg-title{ text-shadow:none !important; -webkit-text-stroke:0 !important;
+  filter:drop-shadow(0 4px 6px rgba(8,24,80,.25)) !important; }
+.hi03-cover .sg-title .hi03-tw{ background:none !important; -webkit-background-clip:border-box; background-clip:border-box;
+  padding:0 !important; color:#163A9E !important; -webkit-text-fill-color:#163A9E !important;
+  -webkit-text-stroke:7px #fff !important; paint-order:stroke fill; }
+/* [HI03] user 2026-12-03 (T3/T5) «single word pura word ka saman aaye»: the lone akshar sits on the
+   SAME line as the full word on the right (centres matched), not half-way down beside the picture.
+   Panels hang from the top; the akshar box (230px) is lifted to centre on the word box (176px). */
+.mb-row.mb-v2{ align-items:flex-start !important; }
+.mb-row.mb-v2 .mb-p1{ margin-top:-27px; }
+.mb-row.mb-v2 .mb-arrow{ margin-top:11px; }
+/* [HI03] user 2026-12-03 «fish jump ... thoda size bada»: bigger fish, a higher and longer leap, bigger rings */
+.fj-fish{ --fj-fish-width:112px; }
+.fj-fish:nth-child(2){ --fj-fish-width:98px; }
+.fj-fish:nth-child(3){ --fj-fish-width:86px; }
+.fj-fish img{ animation-name:fjFishLeapBig; animation-duration:.8s; }
+.fj-fish::before,.fj-fish::after{ width:52px; height:16px; border-width:3px; }
+.fj-fish::after{ left:76px; animation-delay:calc(var(--fj-fish-delay) + .72s); }
+@keyframes fjFishLeapBig{
+  0%{ opacity:0; transform:translate(0,4px) rotate(-48deg) scale(.6); }
+  13%{ opacity:1; transform:translate(10px,-42px) rotate(-38deg); }
+  44%{ opacity:1; transform:translate(34px,-86px) rotate(-4deg); }
+  74%{ opacity:1; transform:translate(58px,-46px) rotate(32deg); }
+  100%{ opacity:0; transform:translate(76px,6px) rotate(53deg) scale(.7); }
+}
+/* [HI03] user 2026-12-03 «frog se bindu or chandrabindu hata do»: no sign on the frog's belly
+   (kept in the layout, invisible, so the round-start sparkle still bursts from the frog) */
+.fj-frog .fj-mark{ visibility:hidden !important; }
 
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=1f28dfe39693"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=1f28dfe39693"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=1f28dfe39693">
+<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=ef168c3b4773"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=ef168c3b4773"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=ef168c3b4773">
 <style id="bundleLetterGlow">
 /* Landing letter-strip glow. concept_strip returns before the engine adds show/hint-glow, so
    every such landing in the fleet misses it; raised as a dev ask. Base rule, not keyframes-only:
@@ -5487,8 +5618,6 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
    "vo_ak_daan": "assets/Audio/vo_ak_daan.ogg",
    "vo_ak_kaan": "assets/Audio/vo_ak_kaan.ogg",
    "vo_ak_kan": "assets/Audio/vo_ak_kan.ogg",
-   "vo_ak_poon": "assets/Audio/vo_ak_poon.ogg",
-   "vo_ak_san": "assets/Audio/vo_ak_san.ogg",
    "vo_cel_prompt": "assets/Audio/vo_cel_prompt.ogg",
    "vo_frog_prompt": "assets/Audio/vo_frog_prompt.ogg",
    "vo_frog_r1": "assets/Audio/vo_frog_r1.ogg",
@@ -5554,7 +5683,6 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
    "vo_p1_h3_bandar": "assets/Audio/vo_p1_h3_bandar.ogg",
    "vo_p1_h3_daant": "assets/Audio/vo_p1_h3_daant.ogg",
    "vo_p1_h3_kangan": "assets/Audio/vo_p1_h3_kangan.ogg",
-   "vo_p1_h3_poonchh": "assets/Audio/vo_p1_h3_poonchh.ogg",
    "vo_p1_prompt": "assets/Audio/vo_p1_prompt.ogg",
    "vo_p2_h1": "assets/Audio/vo_p2_h1.ogg",
    "vo_p2_h3_chand": "assets/Audio/vo_p2_h3_chand.ogg",
@@ -5625,7 +5753,6 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
    "vo_wb_bandar": "assets/Audio/vo_wb_bandar.ogg",
    "vo_wb_daant": "assets/Audio/vo_wb_daant.ogg",
    "vo_wb_kangan": "assets/Audio/vo_wb_kangan.ogg",
-   "vo_wb_poonchh": "assets/Audio/vo_wb_poonchh.ogg",
    "sfx_celebrate": "assets/Audio/sfx_celebrate.ogg",
    "sfx_correct": "assets/Audio/sfx_correct.ogg",
    "sfx_wrong": "assets/Audio/sfx_wrong.ogg",
@@ -5642,6 +5769,12 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
    "sfx_frog_land": "assets/Audio/sfx_frog_land.ogg",
    "sfx_frog_splash": "assets/Audio/sfx_frog_splash.ogg",
    "sfx_frog_croak": "assets/Audio/sfx_frog_croak.ogg",
+   "sfx_frog_ribbit": "assets/Audio/sfx_frog_ribbit.ogg",
+   "sfx_frog_ribbit2": "assets/Audio/sfx_frog_ribbit2.ogg",
+   "sfx_frog_ribbit3": "assets/Audio/sfx_frog_ribbit3.ogg",
+   "sfx_fish_jump": "assets/Audio/sfx_fish_jump.ogg",
+   "sfx_patang_arrival": "assets/Audio/sfx_patang_arrival.ogg",
+   "sfx_oont_arrival": "assets/Audio/sfx_oont_arrival.ogg",
    "sfx_whoosh": "assets/Audio/sfx_whoosh.ogg"
   },
   "audio_text": {
@@ -5709,20 +5842,16 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
    "vo_wb_kangan": "शाबाश! कंगन शब्द बन गया।",
    "vo_p1_h3_bandar": "बं को बंदर वाले गुब्बारे में डालिए। बंदर।",
    "vo_wb_bandar": "शाबाश! बंदर शब्द बन गया।",
-   "vo_name_poonchh": "पूँछ",
-   "vo_p1_h3_poonchh": "पूँ को पूँछ वाले गुब्बारे में डालिए। पूँछ।",
-   "vo_wb_poonchh": "शाबाश! पूँछ शब्द बन गया।",
    "vo_ak_daan": "दाँ",
    "vo_ak_kan": "कं",
    "vo_ak_ban": "बं",
-   "vo_ak_poon": "पूँ",
    "vo_ak_kaan": "काँ",
-   "vo_ak_san": "सं",
    "vo_p1_prompt": "चित्र देखकर सही अक्षर से शब्द पूरा कीजिए।",
    "vo_p1_h1": "फिर से देखिए, चित्र का नाम सोचिए और देखिए सही शब्द बनाने के लिए कौन-सा अक्षर लगेगा।",
-   "vo_p1_h2": "दाँत, कंगन, बंदर, पूँछ।",
+   "vo_p1_h2": "दाँत, कंगन, बंदर।",
    "vo_p1_h3_any": "जो अक्षर चमक रहा है, उसे सही गुब्बारे में डालिए।",
    "vo_p2_ok_poonchh": "शाबाश! पूँछ शब्द में चंद्रबिन्दु लगा है।",
+   "vo_name_poonchh": "पूँछ",
    "vo_p2_h3_poonchh": "पूँछ शब्द में पू पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
    "vo_p2_ok_chand": "शाबाश! चाँद शब्द में चंद्रबिन्दु लगा है।",
    "vo_p2_h3_chand": "चाँद शब्द में चा पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
@@ -5967,7 +6096,13 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "audio_line": "vo_meet_patang",
       "pic_ms": 2700,
       "matra_ms": 1464,
-      "matra_audio": null
+      "matra_audio": null,
+      "motion": {
+       "sheet": "patang_sprite_sheet",
+       "sfx": "sfx_patang_arrival",
+       "mode": "fly",
+       "ms": 2400
+      }
      }
     ],
     "mic_nudge_audio": "vo_mic_nudge",
@@ -6034,7 +6169,13 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "audio_line": "vo_meet_oont",
       "pic_ms": 610,
       "matra_ms": 1285,
-      "matra_audio": null
+      "matra_audio": null,
+      "motion": {
+       "sheet": "oont_sprite_sheet",
+       "sfx": "sfx_oont_arrival",
+       "mode": "walk",
+       "ms": 2800
+      }
      }
     ],
     "mic_nudge_audio": "vo_mic_nudge",
@@ -6335,17 +6476,6 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "name_audio": "vo_name_bandar",
       "hint3_audio": "vo_p1_h3_bandar",
       "correct_audio": "vo_wb_bandar"
-     },
-     {
-      "word": "पूँछ",
-      "head": "पूँ",
-      "tail": "छ",
-      "matra": "ँ",
-      "img": "obj_poonchh",
-      "emoji": "🐿️",
-      "name_audio": "vo_name_poonchh",
-      "hint3_audio": "vo_p1_h3_poonchh",
-      "correct_audio": "vo_wb_poonchh"
      }
     ],
     "options": [
@@ -6362,16 +6492,8 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "audio": "vo_ak_ban"
      },
      {
-      "akshar": "पूँ",
-      "audio": "vo_ak_poon"
-     },
-     {
       "akshar": "काँ",
       "audio": "vo_ak_kaan"
-     },
-     {
-      "akshar": "सं",
-      "audio": "vo_ak_san"
      }
     ]
    }
@@ -6627,6 +6749,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
        }
       ],
       "intro": "vo_frog_r1",
+      "intro_text": "इस मेंढक पर बिन्दु का चिह्न है। जिस पत्ते पर बिन्दु वाला शब्द है, मेंढक को उस पत्ते पर पहुँचाइए।",
       "again": "vo_frog_r1_again"
      },
      {
@@ -6694,6 +6817,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
        }
       ],
       "intro": "vo_frog_r2",
+      "intro_text": "अब मेंढक पर चंद्रबिन्दु का चिह्न है। जिस पत्ते पर चंद्रबिन्दु वाला शब्द है, मेंढक को उस पत्ते पर पहुँचाइए।",
       "again": "vo_frog_r2_again"
      }
     ]
@@ -7235,11 +7359,11 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "fff1eb705d70";
+var __AUDIO_V = "1eaadfa57a93";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "1f28dfe39693";
+var __IMG_V = "ef168c3b4773";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -12255,7 +12379,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
        a module whose card asks for it. Round 2 hid the band GLOBALLY and shipped 14 screens with
        a mascot sitting next to nothing; this cannot do that. */
     const st = document.getElementById("stage");
-    if(st){ st.classList.remove("no-band"); st.classList.remove("mp-center"); st.classList.remove("s05-head"); st.classList.remove("bl-skybg");
+    if(st){ st.classList.remove("no-band"); st.classList.remove("mp-center"); st.classList.remove("s05-head"); st.classList.remove("bl-skybg"); st.classList.remove("bl-basketsign");
       /* [HI03] per-screen hook for screen-specific art (G0D's own background) */
       try{ const _c = CARD.slides[state.idx]; st.dataset.slide = _c ? _c.id : ""; }catch(_){ } }
     return ++_voGen;
@@ -13412,7 +13536,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
     ["#304C83", "#89A6D8", "#21365F"]    /* navy */
   ];
   // Neighbors in the rotation have contrasting colors, even on screens with several balloons.
-  const BALLOON_ORDER = [0, 9, 5, 7, 8, 6, 11, 10, 3, 2, 4, 1];
+  const BALLOON_ORDER = [0, 9, 5, 7, 8, 6, 11, 3, 2, 4, 1];   /* [HI03] user 2026-12-03: no striped pink (10) */
   const BL = { W: 220, H: 300, panel: { cx: 110, cy: 104, w: 178, h: 84 } };
   const BL_TRAVEL_MS = 2300;
   function balloonSVG(i){
@@ -13981,7 +14105,9 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       /* [r83] data.demo: the watch-first copy of the sort screen - nothing to touch; a hand
          carries each card to its coach while the lesson explains why */
       const demo = !!d.demo;
-      const basketSigns = slide.id === "G0D";
+      /* [HI03] user 2026-12-03: «kahi bhi ballon ka bindu or chandar bindu na ho ... sign bucket pai
+         hoo» - every sort screen carries its sign on the basket, as G0D does (title stays as is) */
+      const basketSigns = true, g0d = slide.id === "G0D";
       const alive = ()=> myGen === _voGen && CARD.slides[state.idx] === slide;
       /* SME, word and picture rounds: "More than one word can be placed inside each coach."
          `multi` is what lets the painted coach's cream panel hold two cards side by side instead
@@ -13994,10 +14120,11 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         bodies: d.bins.map(()=> ""),
         dropZone: true,
         multi: d.kind !== "matra",
-        maxH: basketSigns ? 290 : undefined,
-        balloonColors: basketSigns ? [1, 5] : undefined
+        maxH: g0d ? 290 : undefined,   /* [HI03] the taller balloon only on G0D - elsewhere it ran under the heading and was cut */
+        balloonColors: g0d ? [1, 5] : undefined
       });
-      if(basketSigns) train.coaches.forEach(({ zone, label })=> zone.appendChild(label));
+      if(basketSigns){ train.coaches.forEach(({ zone, label })=> zone.appendChild(label));
+        const _st = document.getElementById("stage"); if(_st) _st.classList.add("bl-basketsign"); }
       /* SME round 3, on the picture-sort screen: "Coach labels उ and ऊ appear one by one."
          Settled by default (engine fact 1) — `tr-lblseq` only drives the staggered fade-in, so a
          frozen capture still photographs BOTH labels rather than an empty coach roof. */
@@ -14757,6 +14884,11 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
      its tap animation fades in. The animation is its CSS (.reading-mic ...), see train_styles.css. */
   const READING_MIC_PNG = "data:image/png;base64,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";
   const MIC_CHIP_SVG = '<svg viewBox="0 0 58 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="माइक"><g class="mic"><rect x="8" y="4" width="41.1559" height="44" rx="20.578" fill="url(#readingPillGrad)"/><rect x="6" y="2" width="45.1559" height="48" rx="22.578" stroke="white" stroke-width="4"/><g transform="translate(28.58 26) scale(1.3) translate(-28.58 -26)"><g mask="url(#readingMicMask)"><rect x="17.9111" y="15.3335" width="21.434" height="21.434" fill="#0B3D8C"/></g></g></g><g class="mic-wave"><rect x="8" y="4" width="41.1559" height="44" rx="20.578" fill="url(#readingPillGrad)"/><rect x="6" y="2" width="45.1559" height="48" rx="22.578" stroke="white" stroke-width="4"/><g fill="#0B3D8C" transform="translate(-2.42 0)"><rect x="22.9" y="22" width="2.2" height="8" rx="1.1"/><rect x="26.4" y="19" width="2.2" height="14" rx="1.1"/><rect x="29.9" y="17" width="2.2" height="18" rx="1.1"/><rect x="33.4" y="19" width="2.2" height="14" rx="1.1"/><rect x="36.9" y="22" width="2.2" height="8" rx="1.1"/></g></g><defs><linearGradient id="readingPillGrad" x1="0" y1="4" x2="0" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#FFD24E"/><stop offset=".55" stop-color="#FCB717"/><stop offset="1" stop-color="#F2A80F"/></linearGradient><mask id="readingMicMask" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="20" y="18" width="17" height="16"><image href="' + READING_MIC_PNG + '" x="20.5781" y="18" width="16" height="16" preserveAspectRatio="none"/></mask></defs></svg>';
+  const KITE_ENTRY_ROUTES = [
+    ["translate(-190%, -126%) rotate(-20deg)", "translate(-86%, 11%) rotate(12deg)", "translate(-18%, -9%) rotate(-4deg)"],
+    ["translate(20%, -165%) rotate(16deg)", "translate(58%, -65%) rotate(-15deg)", "translate(-12%, -13%) rotate(6deg)"],
+    ["translate(176%, -134%) rotate(18deg)", "translate(82%, -22%) rotate(-15deg)", "translate(26%, 10%) rotate(5deg)"]
+  ];
   SlideModules.MEET_PAIR = {
     mount(host, slide){
       const d = slide.data || {};
@@ -14791,10 +14923,11 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
            goes and the word takes the middle of the stage */
         col.classList.toggle("mx-nopic-col", !!ex.no_pic);
         wrap.innerHTML =
-          '<div class="meet-pic-box mex-pic mx-pic mp-wait' + (ex.no_pic ? " mx-nopic" : "") + '">' +
+          '<div class="meet-pic-box mex-pic mx-pic mp-wait' +
+            (ex.no_pic ? " mx-nopic" : "") + (ex.motion ? " mx-motion-pic" : "") + '">' +
             (ex.no_pic ? "" : imgOrEmoji(ex.img, ex.emoji, "pic-img", "pic-emoji")) + "</div>" +
           /* [r134] Yasir: the word on the LEFT, just below the picture, and the mic on the RIGHT */
-          '<div class="mx-wordrow">' +
+          '<div class="mx-wordrow' + (ex.motion ? ' mx-before-word' : '') + '">' +
             '<div class="meet-letter-box mx-wordbox">' +
               '<span class="glyph ink-glyph mp-word mx-word">' + ex.word + "</span>" +
             "</div>" +
@@ -14925,37 +15058,82 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         const alive = ()=> CARD.slides[state.idx] === slide && myGen === _voGen;
         const timers = [];
 
-        /* 1 · the word arrives */
-        card.classList.remove("mp-in"); void card.offsetWidth; card.classList.add("mp-in");
-        sfxPopSoft();                         // note: "soft pop sound when word/image appears"
-
-        /* 2 · a short beat, then the line starts and carries the rest */
-        timers.push(setTimeout(()=>{
+        let afterLine = null;   /* [HI03] motion: the idle loop starts only once the line is spoken */
+        const showWord = ()=>{
           if(!alive()) return;
-          timers.push(setTimeout(()=>{        // 3 · «बोलकर देखिए।» -> the picture
+          card.classList.remove("mp-in", "mx-before-word");
+          void card.offsetWidth; card.classList.add("mp-in");
+          sfxPopSoft();
+          timers.push(setTimeout(()=>{
             if(!alive()) return;
-            pic.classList.remove("mp-wait");
-            sfxPopSoft();
-          }, Math.max(0, ex.pic_ms || 520)));
-          timers.push(setTimeout(()=>{        // 4 · «इसमें … मात्रा लगी है।» -> the mark
-            if(!alive()) return;
-            pic.classList.remove("mp-wait");   // never strand it if the cue overran the clip
-            /* [r122] Yasir: «don't add glow effect in the words, only matra will be highlighted» -
-               no pulse (it brightened the whole word) and no glow: the matra turns orange, nothing else */
-            matraHLSoon(word, ex.matra);
-            sfxSparkle();                     // note: "soft highlight chime when matra glows"
-          }, Math.max(0, ex.matra_ms || 900)));
-          say(clip(ex.audio_line), ()=>{
-            timers.forEach(clearTimeout);
-            if(!alive()) return;
-            /* whatever the cues did, the example ends fully shown */
-            pic.classList.remove("mp-wait");
-            matraHLSoon(word, ex.matra);
-            word.classList.remove("mh-pulse");
-            /* [r121] then 3 s for the child to say it, mic live */
-            sayOpt(clip(ex.matra_audio), ()=> micTurn(mic, ex, ()=>{ if(alive()) setTimeout(after, 420); }));
-          });
-        }, 260));
+            if(!ex.motion) timers.push(setTimeout(()=>{        // 3 · «बोलकर देखिए।» -> the picture
+              if(!alive()) return;
+              pic.classList.remove("mp-wait");
+              sfxPopSoft();
+            }, Math.max(0, ex.pic_ms || 520)));
+            timers.push(setTimeout(()=>{        // 4 · «इसमें … मात्रा लगी है।» -> the mark
+              if(!alive()) return;
+              pic.classList.remove("mp-wait");   // never strand it if the cue overran the clip
+              /* [r122] Yasir: «don't add glow effect in the words, only matra will be highlighted» -
+                 no pulse (it brightened the whole word) and no glow: the matra turns orange, nothing else */
+              matraHLSoon(word, ex.matra);
+              sfxSparkle();                     // note: "soft highlight chime when matra glows"
+            }, Math.max(0, ex.matra_ms || 900)));
+            say(clip(ex.audio_line), ()=>{
+              timers.forEach(clearTimeout);
+              if(!alive()) return;
+              if(afterLine){ const f = afterLine; afterLine = null; f(); }
+              /* whatever the cues did, the example ends fully shown */
+              pic.classList.remove("mp-wait");
+              matraHLSoon(word, ex.matra);
+              word.classList.remove("mh-pulse");
+              /* [r121] then 3 s for the child to say it, mic live */
+              sayOpt(clip(ex.matra_audio), ()=> micTurn(mic, ex, ()=>{ if(alive()) setTimeout(after, 420); }));
+            });
+          }, ex.motion ? 440 : 260));
+        };
+
+        if(!ex.motion){ showWord(); return; }
+        const motion = ex.motion;
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const art = new Image();
+        const path = "assets/Images/" + motion.sheet + ".webp";
+        let begun = false;
+        const reveal = ready=>{
+          if(begun || !alive()) return;
+          begun = true;
+          pic.classList.remove("mp-wait");
+          if(!ready || reduceMotion){ setTimeout(showWord, 400); return; }
+          const sprite = document.createElement("span");
+          sprite.className = "mx-motion mx-motion-" + motion.mode;
+          sprite.style.backgroundImage = 'url("' + art.src + '")';
+          sprite.style.setProperty("--mx-entry-time", motion.ms + "ms");
+          sprite.setAttribute("aria-hidden", "true");
+          pic.classList.add("mx-animated");
+          pic.appendChild(sprite);
+          const flying = motion.mode === "fly";
+          const route = flying && KITE_ENTRY_ROUTES[Math.floor(Math.random() * KITE_ENTRY_ROUTES.length)];
+          const poses = flying
+            ? [{transform:route[0]}, {transform:route[1], offset:.40},
+               {transform:route[2], offset:.76}, {transform:"none"}]
+            : [{transform:"translateX(260%)"}, {transform:"translateX(30%)", offset:.76}, {transform:"none"}];
+          sfxFile(motion.sfx, null, .75);
+          sprite.animate(poses, { duration:motion.ms,
+            easing:flying ? "ease-out" : "cubic-bezier(.30,.30,.65,1)" }).onfinish = ()=>{
+              if(!alive()) return;
+              /* [HI03] user 2026-12-03 «udta hua aaye, static position mai ruke, phir ideal pe move kare»:
+                 arrive -> STOP still on one frame while the word comes and the line is spoken ->
+                 then the idle loop in place */
+              sprite.classList.add("mx-motion-settle");
+              afterLine = ()=>{ if(!alive()) return;
+                sprite.classList.remove("mx-motion-settle"); sprite.classList.add("mx-motion-idle"); };
+              setTimeout(showWord, 350);
+            };
+        };
+        art.onload = ()=> reveal(true);
+        art.onerror = ()=> reveal(false);
+        art.src = typeof _iv === "function" ? _iv(path) : path;
+        setTimeout(()=> reveal(false), 2000);
       };
 
       const step = ()=>{
@@ -14975,7 +15153,8 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
          first example long before the shot is taken. */
 
       // «आइए, छोटी उ की मात्रा वाले कुछ शब्द देखें।» then the examples, one by one
-      say(A(slide, "prompt"), ()=> setTimeout(step, 320));
+      if(exs[0]?.motion) step();
+      else say(A(slide, "prompt"), ()=> setTimeout(step, 320));
       /* FAIL-SAFE: आगे never stays dead if a clip blocks or is missing. [r134] Long, because the page
          now waits for the child's two mic taps (and reminds them every 7 s). */
       setTimeout(()=>{ if(CARD.slides[state.idx] === slide) finish(); }, 180000);
@@ -19271,25 +19450,36 @@ if(document.fonts && document.fonts.load){
        · wrong 3: the wrong leaf drifts away, the frog jumps onto the one that is left, next pair
      data: { rounds:[{ sign, intro, again, turns:[{ target:{word,audio}, other:{...} }] }] }
      audio: { prompt, ok } */
-  function animatePond(surface, texture){
+  function animatePond(surface, texture, cameraDistance){
     const ctx = surface.getContext("2d", { alpha:false });
     if(!ctx) return;
     const w = surface.width, h = surface.height, strip = 6;
     const draw = ()=>{
-      const sx = texture.naturalWidth / (w + 36), sy = texture.naturalHeight / (h + 24);
-      if(!sx || !sy || !surface.isConnected) return;
+      if(!texture.naturalWidth || !surface.isConnected) return;
+      const tileHeight = h + 24;
+      const current = document.createElement("canvas");
+      current.width = w + 36; current.height = 3 * tileHeight;
+      const painter = current.getContext("2d");
+      if(!painter) return;
+      // The mirrored middle tile lets the water scroll continuously without a seam.
+      painter.drawImage(texture, 0, 0, current.width, tileHeight);
+      painter.drawImage(texture, 0, 2 * tileHeight, current.width, tileHeight);
+      painter.setTransform(1, 0, 0, -1, 0, 2 * tileHeight);
+      painter.drawImage(texture, 0, 0, current.width, tileHeight);
       let lastFrame = -Infinity;
       const frame = now =>{
         if(!surface.isConnected) return;
         if(now - lastFrame >= 32){
           lastFrame = now;
           const t = now * .001;
+          const period = 2 * tileHeight;
+          const scroll = (period - (cameraDistance() * h * .72) % period) % period;
           // Shift strips at different rates so the reflections ripple in place.
           for(let y = 0; y < h; y += strip){
             const dx = 7 * Math.sin(y * .024 - t * 1.65) + 3 * Math.sin(y * .06 + t * 1.12);
             const dy = 2 * Math.sin(y * .052 - t * 1.6);
             const height = Math.min(strip, h - y);
-            ctx.drawImage(texture, (18 + dx) * sx, (12 + y + dy) * sy, w * sx, height * sy,
+            ctx.drawImage(current, 18 + dx, scroll + 12 + y + dy, w, height,
               0, y, w, height);
           }
           if(surface.hidden){
@@ -19313,10 +19503,20 @@ if(document.fonts && document.fonts.load){
       const alive = ()=> CARD.slides[state.idx] === slide && myGen === _voGen;
       const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
       state.ownsAudio = true; state.demoRunning = true; setNavActive(false);
-      const st = document.createElement("div"); st.className = "fj-stage";
+      const st = document.createElement("div"); st.className = "fj-stage fj-opening";
+      const rounds = d.rounds || [];
+      const total = rounds.reduce((n, r)=> n + (r.turns || []).length, 0);
       const FJ = (n)=>{ const u = "assets/Frog/" + n + ".webp"; return (typeof _iv === "function") ? _iv(u) : u; };
-      const rewardFish = ["frog_reward_koi_amber", "frog_reward_koi_coral"];
-      const lotusSheet = FJ("frog_reward_lotus_sheet");
+      const koi = [
+        ["frog_reward_koi_amber", 0], ["frog_reward_koi_coral", 0],
+        ["frog_reward_koi_amber", 115], ["frog_reward_koi_coral", -65]
+      ];
+      const koiSprite = ([name, hue])=> '<img src="' + FJ(name) + '" alt="" style="--fish-hue:' + hue + 'deg">';
+      const lotusSheet = FJ("frog_pond_blooms_sheet");
+      const banks = Array.from({length: Math.ceil(total * .55) + 1}, (_, i)=>
+        '<div class="fj-pond-bank" style="top:' + (-i * 100) + '%">' +
+        ['pink', 'lilac', 'gold'].map(color=> '<span class="fj-pond-bloom fj-pond-bloom-' + color + '"><i></i></span>').join("") +
+        '</div>').join("");
       const leaf = '<img class="fj-leafimg" src="' + FJ("frog_trail_leaf") + '" alt="" onerror="this.remove()">';
       const island = '<img class="fj-island-art" src="' + FJ("frog_trail_island") + '" alt="" onerror="this.remove()">';
       const pad = (side)=> '<button type="button" class="fj-pad fj-' + side +
@@ -19326,10 +19526,8 @@ if(document.fonts && document.fonts.load){
         '<div class="fj-bg"><img class="fj-bgimg" src="' + FJ("frog_trail_water") + '" alt="" onerror="this.remove()">' +
           '<canvas class="fj-surface" width="768" height="432" aria-hidden="true" hidden></canvas></div>' +
         '<div class="fj-pond-life" aria-hidden="true" style="--fj-lotus-art:url(\'' + lotusSheet + '\')">' +
-          rewardFish.map(n => '<span class="fj-pond-swimmer"><img src="' + FJ(n) + '" alt=""></span>').join("") +
-          '<span class="fj-pond-bloom fj-pond-bloom-pink"><i></i></span>' +
-          '<span class="fj-pond-bloom fj-pond-bloom-lilac"><i></i></span>' +
-          '<span class="fj-pond-bloom fj-pond-bloom-gold"><i></i></span></div>' +
+          koi.map(fish => '<span class="fj-pond-swimmer">' + koiSprite(fish) + '</span>').join("") +
+          '<div class="fj-pond-banks">' + banks + '</div></div>' +
         '<div class="fj-water" aria-hidden="true" style="--fj-glints:url(\'' + FJ("frog_course_glints") + '\')"></div>' +
         '<div class="fj-world"><div class="fj-trail" aria-hidden="true" hidden>' + leaf + '</div>' +
         '<div class="fj-lookahead" aria-hidden="true" hidden>' + leaf + '</div><div class="fj-lookahead" aria-hidden="true" hidden>' + leaf + '</div>' +
@@ -19340,10 +19538,14 @@ if(document.fonts && document.fonts.load){
           '<img class="fj-fimg" src="' + FJ("frog_gold_sit") + '" alt="मेंढक" ' +
           'onerror="var s=document.createElement(\'span\');s.className=\'fj-femoji\';s.textContent=\'\uD83D\uDC38\';this.replaceWith(s);"></div></div>' +
         '<div class="fj-splash"><img src="' + FJ("fx_splash") + '" alt="" onerror="this.remove()"></div></div>' +
+        '<div class="fj-sign-guide" role="img" hidden>' +
+          '<div class="fj-sign-pendant"><img src="' + FJ("frog_sign_hanging_leaf") + '" alt="" onerror="this.remove()">' +
+          '<span class="fj-sign-glyph" aria-hidden="true"></span></div></div>' +
+        '<div class="fj-instruction-leaf" hidden><p></p></div>' +
         '<div class="fj-sr-only" role="progressbar" aria-label="तालाब पार करने की प्रगति" aria-valuemin="0" aria-valuenow="0"></div>' +
         '<div class="fj-sr-only" role="status"></div>';
-      /* the three poses are fetched now, so a jump never waits on a picture */
-      ["frog_gold_jump", "frog_gold_fall", "frog_reward_lotus_sheet", ...rewardFish].forEach(n => {
+      /* Fetch jump and fall poses before the first answer. */
+      ["frog_gold_jump", "frog_gold_fall"].forEach(n => {
         const im = new Image();
         im.src = FJ(n);
       });
@@ -19356,20 +19558,23 @@ if(document.fonts && document.fonts.load){
       host.appendChild(st);
       const pads = [st.querySelector(".fj-L"), st.querySelector(".fj-R")];
       const world = st.querySelector(".fj-world"), background = st.querySelector(".fj-bg");
+      const bankLayer = st.querySelector(".fj-pond-banks");
+      let cameraTravel = 0, cameraPan = null, panTravel = 0;
+      const cameraDistance = ()=> cameraTravel + panTravel * (cameraPan?.effect.getComputedTiming().progress ?? 0);
       const pondTexture = background.querySelector(".fj-bgimg");
-      if(!reduceMotion && pondTexture) animatePond(background.querySelector(".fj-surface"), pondTexture);
+      if(!reduceMotion && pondTexture) animatePond(background.querySelector(".fj-surface"), pondTexture, cameraDistance);
       const stone = st.querySelector(".fj-stone");
       const perchWord = stone.querySelector(".fj-word");
       const trail = st.querySelector(".fj-trail"), checkpoint = st.querySelector(".fj-checkpoint");
       const lookahead = Array.from(st.querySelectorAll(".fj-lookahead"));
-      const routes = [[33, 66, 40], [42, 73, 37], [30, 59, 43], [24, 55, 38], [43, 74, 42], [31, 66, 44]];
+      const routes = [[33, 66, 40], [42, 73, 37], [30, 59, 43], [31, 55, 38], [43, 74, 42], [31, 66, 44]];
       const perchY = 72;
       const frog = st.querySelector(".fj-frog"), frogBody = frog.querySelector(".fj-frog-body");
       const mark = frogBody.querySelector(".fj-mark");
+      const guide = st.querySelector(".fj-sign-guide"), guideGlyph = guide.querySelector(".fj-sign-glyph");
+      const instruction = st.querySelector(".fj-instruction-leaf");
       const splash = st.querySelector(".fj-splash"), prog = st.querySelector('[role="progressbar"]');
       const feedback = st.querySelector('[role="status"]');
-      const rounds = d.rounds || [];
-      const total = rounds.reduce((n, r)=> n + (r.turns || []).length, 0);
       prog.setAttribute("aria-valuemax", total);
       let done = 0, firstTry = 0, finished = false;
       const setFeedback = text => { feedback.textContent = text; };
@@ -19413,12 +19618,50 @@ if(document.fonts && document.fonts.load){
 
       let ri = 0, ti = 0, tries = 0, busy = true, turn = null, sides = null;
       const R = ()=> rounds[ri];
+      let idleTimer, guideSpeech = 0;
+      const armReminder = (delay=10000)=>{
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(()=>{
+          if(!alive() || finished || busy) return;
+          if(isPlaying || window.__lessonPaused){ armReminder(1200); return; }
+          sayWithGuide(clip(R().again));
+        }, delay);
+      };
+      const sayWithGuide = (src, after)=>{
+        const speech = ++guideSpeech;
+        clearTimeout(idleTimer);
+        guide.classList.toggle("fj-guide-cue", Boolean(src));
+        sayOpt(src, ()=>{
+          if(!alive() || finished || speech !== guideSpeech) return;
+          guide.classList.remove("fj-guide-cue");
+          if(after) after();
+          if(!busy) armReminder();
+        });
+      };
       const setReady = (ready)=>{
         busy = !ready;
+        clearTimeout(idleTimer);
+        if(ready) armReminder();
         st.classList.toggle("fj-ready", ready);
         pads.forEach(p => p.setAttribute("aria-disabled", String(!ready)));
       };
       const later = (callback, ms)=> setTimeout(()=>{ if(alive() && !finished) callback(); }, ms);
+      /* [HI03] user 2026-12-03 «tur tur ... ek bar nhi, thoda thoda time duration pe aata rahe»: while the
+         pond waits for the child, the frog gives a soft, cute ribbit every few seconds (never over a
+         voice-over), and now and then a fish plops in the pond. Stops on its own when the screen changes. */
+      const pondLife = ()=>{
+        if(!alive() || finished) return;
+        const talking = (typeof isPlaying !== "undefined" && isPlaying);
+        if(!busy && !talking){
+          if(Math.random() < 0.8){
+            const v = ["sfx_frog_ribbit", "sfx_frog_ribbit2", "sfx_frog_ribbit3"][Math.floor(Math.random() * 3)];
+            hi03Sfx(v, 0.95);
+            frog.classList.remove("fj-chirp"); void frog.offsetWidth; frog.classList.add("fj-chirp");
+          } else hi03Sfx("sfx_fish_jump", 0.7);
+        }
+        setTimeout(pondLife, 4200 + Math.random() * 3600);
+      };
+      setTimeout(pondLife, 5000);
       const showTurn = ()=>{
         if(!alive() || finished) return;
         if(ri >= rounds.length){ end(); return; }
@@ -19434,9 +19677,12 @@ if(document.fonts && document.fonts.load){
           setPoint(preview, upcoming[i], upcoming[2] - (perchY - route[2]));
         });
         sides = Math.random() < .5 ? [turn.target, turn.other] : [turn.other, turn.target];
+        /* [HI03] user 2026-12-03 «option leaves halki upar niche, randomly»: the two word leaves sit
+           staggered - one a little higher, the other a little lower, a fresh amount every turn */
+        const stagger = (3 + Math.random() * 3.5) * (Math.random() < .5 ? 1 : -1);
         pads.forEach((p, i)=>{
           const w = sides[i];
-          setPoint(p, route[i], route[2]);
+          setPoint(p, route[i], route[2] + (i === 0 ? stagger : -stagger));
           p.classList.remove("fj-gone", "fj-in", "fj-ok", "fj-no", "fj-say", "fj-dip", "fj-picked");
           p.querySelector(".fj-word").textContent = w.word;
           p.setAttribute("aria-label", w.word + " का पत्ता");
@@ -19450,30 +19696,69 @@ if(document.fonts && document.fonts.load){
         frog.getAnimations().forEach(a => a.cancel()); fpose("sit"); place(home());
         frog.classList.remove("fj-sunk", "fj-land");
         sfxPopSoft();
-        state.replayAudio = ()=>{ if(!busy) say(clip(R().again), ()=>{}); };
+        state.replayAudio = ()=>{ if(!busy) sayWithGuide(clip(R().again)); };
       };
       const startRound = ()=>{
         if(!alive() || finished) return;
         if(ri >= rounds.length){ end(); return; }
-        mark.innerHTML = signHTML(R().sign);
-        mark.classList.remove("fj-pop"); void mark.offsetWidth; mark.classList.add("fj-pop");
-        hi03Sfx("sfx_frog_croak", 0.7); hi03Spark(mark, 7, 36);
-        pads.forEach(p => p.classList.remove("fj-in"));
+        const round = R();
+        mark.innerHTML = signHTML(round.sign);
+        const chandrabindu = round.sign === "ँ";
+        guideGlyph.innerHTML = mark.innerHTML;
+        guide.setAttribute("aria-label", chandrabindu ? "चंद्रबिन्दु का चिह्न" : "बिन्दु का चिह्न");
+        guide.classList.toggle("fj-guide-chandra", chandrabindu);
+        instruction.classList.toggle("fj-instruction-chandra", chandrabindu);
+        instruction.firstElementChild.textContent = round.intro_text || "";
+        st.classList.add("fj-opening");
         setReady(false);
-        showTurn();
-        say(clip(R().intro), ()=>{});
+        guide.hidden = false;
+        pads.forEach(p => p.classList.remove("fj-in"));
+        const animateIntro = (element, keyframes, ms, after)=>{
+          element.animate(keyframes, {duration:reduceMotion ? 1 : ms, easing:"ease-in-out"}).onfinish = ()=>{
+            if(alive() && !finished) after();
+          };
+        };
+        const closed = {clipPath:"inset(0 100% 0 0)", opacity:0};
+        const opened = {clipPath:"inset(0 0 0 0)", opacity:1};
+        const resumeGame = ()=>{
+          instruction.hidden = true;
+          instruction.classList.remove("fj-instruction-closing");
+          st.classList.remove("fj-opening");
+          showTurn();
+          mark.classList.remove("fj-pop"); void mark.offsetWidth; mark.classList.add("fj-pop");
+          hi03Sfx("sfx_frog_ribbit", 0.95);
+          if(!reduceMotion) hi03Spark(mark, 7, 36);
+        };
+        animateIntro(guide, [{transform:"translateY(-105%)"}, {transform:"none"}], 520, ()=>{
+          instruction.hidden = !round.intro_text;
+          const speak = ()=> sayWithGuide(clip(round.intro), ()=>{
+            if(instruction.hidden){ resumeGame(); return; }
+            later(()=>{
+              instruction.classList.add("fj-instruction-closing");
+              animateIntro(instruction, [opened,
+                {clipPath:"inset(0 48% 0 0)", transform:"scaleY(.94)", opacity:1, offset:.62},
+                {...closed, transform:"scaleY(.78)"}], 840, resumeGame);
+            }, 430);
+          });
+          if(instruction.hidden) speak();
+          else animateIntro(instruction, [closed, opened], 460, speak);
+        });
       };
       const follow = (landed, platform, word)=>{
         const previous = home();
         const shift = st.clientHeight * perchY / 100 - landed.y;
-        const duration = reduceMotion ? 1 : 510;
-        const view = move => "0 " + (-2 + 4 * move / total) + "%";
-        background.style.translate = view(done);
-        background.animate([{ translate:view(done - 1) }, { translate:view(done) }], { duration, easing:"ease-out" });
+        const timing = { duration:reduceMotion ? 1 : 620, easing:"cubic-bezier(.3,.05,.28,1)" };
+        panTravel = shift / st.clientHeight;
+        const bankPosition = travel=> "translateY(" + travel * 100 + "%)";
+        bankLayer.animate([{ transform:bankPosition(cameraTravel) }, { transform:bankPosition(cameraTravel + panTravel) }], timing);
+        bankLayer.style.transform = bankPosition(cameraTravel + panTravel);
         const pan = world.animate([{ transform:"none" }, { transform:"translateY(" + shift + "px)" }],
-          { duration, fill:"forwards", easing:"cubic-bezier(.3,.05,.28,1)" });
+          { ...timing, fill:"forwards" });
+        cameraPan = pan;
         pan.onfinish = ()=>{
           if(!alive() || finished) return;
+          cameraTravel += panTravel;
+          cameraPan = null;
           trail.hidden = !stone.classList.contains("fj-perched");
           setPoint(trail, previous.x / st.clientWidth * 100, (previous.y + shift) / st.clientHeight * 100);
           setPoint(stone, landed.x / st.clientWidth * 100, perchY);
@@ -19520,25 +19805,21 @@ if(document.fonts && document.fonts.load){
       const pondReward = landed =>{
         if(reduceMotion) return;
         const towardsEdge = landed.x < st.clientWidth / 2 ? -1 : 1;
-        const limit = x => Math.max(54, Math.min(st.clientWidth - 54, x));
         const effect = document.createElement("div");
         effect.className = "fj-pond-reward";
         effect.setAttribute("aria-hidden", "true");
-        effect.innerHTML = '<span class="fj-lotus"><i></i></span>' +
-          '<span class="fj-fish"><img alt=""></span><span class="fj-fish fj-fish-small"><img alt=""></span>';
-        const lotus = effect.querySelector(".fj-lotus");
-        lotus.style.left = limit(landed.x + towardsEdge * 165) + "px";
-        lotus.style.top = (landed.y - 40) + "px";
-        lotus.firstElementChild.style.backgroundImage = 'url("' + lotusSheet + '")';
+        const leapFish = koi.filter((_, i)=> i !== (done + 3) % koi.length);
+        effect.innerHTML = leapFish.map(fish => '<span class="fj-fish">' + koiSprite(fish) + '</span>').join("");
         effect.querySelectorAll(".fj-fish").forEach((fish, i) => {
-          const side = .10 + i * .065;
-          fish.style.left = (st.clientWidth * (towardsEdge < 0 ? side : 1 - side)) + "px";
-          fish.style.top = (landed.y + st.clientHeight * (.18 + i * .045)) + "px";
-          fish.classList.toggle("fj-fish-left", towardsEdge < 0);
-          fish.firstElementChild.src = FJ(rewardFish[i]);
+          const side = i === 1 ? -towardsEdge : towardsEdge;
+          const x = landed.x + side * (119 + i * 14);
+          fish.style.left = Math.max(40, Math.min(st.clientWidth - 40, x)) + "px";
+          fish.style.top = (landed.y + 29 + i * 17) + "px";
+          fish.classList.toggle("fj-fish-left", side > 0);
         });
         world.prepend(effect);
-        setTimeout(()=> effect.remove(), 1250);
+        hi03Sfx("sfx_fish_jump", 0.7);   /* [HI03] user 2026-12-03: fish jump sfx */
+        setTimeout(()=> effect.remove(), 1500);
       };
       /* crouch, then spring: the frog squashes for a beat before it leaves the stone */
       const crouch = (go)=>{
@@ -19561,6 +19842,7 @@ if(document.fonts && document.fonts.load){
             setFeedback(praise ? "सही पत्ता!" : "यह सही पत्ता है।");
             if(praise){
               pondReward(landed);
+              later(()=> hi03Sfx("sfx_frog_ribbit", 0.95), 380);   /* [HI03] happy «tur tur» */
               fbCorrect();
               if(typeof setSwMood === "function") setSwMood("celebrate");
               sayOpt(done === 0 ? A(slide, "ok") : null, ()=> later(()=> next(p, landed), 210));
@@ -19596,6 +19878,7 @@ if(document.fonts && document.fonts.load){
             later(()=>{
               frog.getAnimations().forEach(x => x.cancel()); frog.classList.remove("fj-sunk");
               fpose("sit"); place(h); frog.classList.remove("fj-back"); void frog.offsetWidth; frog.classList.add("fj-back");
+              hi03Sfx("sfx_frog_croak", 0.55);   /* [HI03] back on its perch: one small croak */
               /* the leaf floats back up where it was */
               leafSink.cancel();
               p.animate([{ transform:"translateY(28px) scale(.7)", opacity:0 },
@@ -19608,7 +19891,9 @@ if(document.fonts && document.fonts.load){
       };
       pads.forEach(p => p.onclick = ()=>{
         if(!alive() || busy || !turn || p.classList.contains("fj-gone") || !p.classList.contains("fj-in")) return;
+        guideSpeech++;
         if(isPlaying && typeof stopAudio === "function") stopAudio();
+        guide.classList.remove("fj-guide-cue");
         pads.forEach(card => card.classList.remove("fj-picked", "fj-no"));
         p.classList.add("fj-picked");
         setFeedback("");
@@ -19621,15 +19906,15 @@ if(document.fonts && document.fonts.load){
         SwiftPAL.emit("answer_wrong", { slide_id: slide.id, phase: slide.phase, attempts: tries });
         const right = pads.find(x => x.dataset.ok === "1");
         fall(p, ()=>{
-          if(tries === 1){ setReady(true); say(clip(R().again), ()=>{}); }
+          if(tries === 1){ setReady(true); sayWithGuide(clip(R().again)); }
           else if(tries === 2){
             const a = sides[0], b = sides[1];
             pads[0].classList.add("fj-say");
-            say(clip(a.audio), ()=>{ pads[0].classList.remove("fj-say"); pads[1].classList.add("fj-say");
-              say(clip(b.audio), ()=>{ pads[1].classList.remove("fj-say"); setReady(true); }); });
+            sayWithGuide(clip(a.audio), ()=>{ pads[0].classList.remove("fj-say"); pads[1].classList.add("fj-say");
+              sayWithGuide(clip(b.audio), ()=>{ pads[1].classList.remove("fj-say"); setReady(true); }); });
           } else {
             p.classList.add("fj-gone");
-            later(()=> jumpOn(right, false), reduceMotion ? 100 : 580);
+            sayWithGuide(clip(turn.target.audio), ()=> later(()=> jumpOn(right, false), reduceMotion ? 100 : 380));
           }
         });
       });
@@ -19641,6 +19926,7 @@ if(document.fonts && document.fonts.load){
         pads.forEach(p => { p.classList.remove("fj-in"); p.tabIndex = -1; });
         setFeedback("तालाब पार हो गया!");
         if(!reduceMotion) hi03Spark(frog, 16, 135);
+        hi03Sfx("sfx_frog_ribbit", 0.8); later(()=> hi03Sfx("sfx_fish_jump", 0.6), 500);   /* [HI03] pond cheers */
         try{ confettiCannon(); }catch(e){}
         if(typeof setSwMood === "function") setSwMood("celebrate");
         SwiftPAL.emit("frog_jump_done", { slide_id: slide.id, value: true, first_try: firstTry, items: total });
@@ -20729,6 +21015,11 @@ if(document.fonts && document.fonts.load){
     const hookPlay = ()=>{ const b = document.getElementById("sgBtn"); if(!b) return false;
       b.addEventListener("click", ()=>{ if(!b.disabled) tryStart(); }, true); return true; };
     if(!hookPlay()) document.addEventListener("DOMContentLoaded", hookPlay);
+    /* [HI03] user 2026-12-03 «bg music daloo»: a lesson opened straight on a screen (?slide=N, the
+       review link) never sees the play button, so the music also starts on the first tap anywhere
+       past the cover */
+    const firstTap = ()=>{ if(!started && !document.body.classList.contains("is-start")) tryStart(); };
+    document.addEventListener("pointerdown", firstTap, true);
     return {
       /* an <audio> sound effect: the music stays down for as long as it plays */
       track(a){ if(!a) return; live.add(a);
