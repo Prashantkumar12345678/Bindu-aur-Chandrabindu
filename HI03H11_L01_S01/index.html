@@ -5342,6 +5342,28 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
 /* [HI03] user 2026-12-03 «frog se bindu or chandrabindu hata do»: no sign on the frog's belly
    (kept in the layout, invisible, so the round-start sparkle still bursts from the frog) */
 .fj-frog .fj-mark{ visibility:hidden !important; }
+/* [HI03] title signs: one warm glow as each one lands. The sign's own dark outline is a
+   drop-shadow filter on its face - laid over a gold glow it turned the glow brown/black - so while
+   glowing the face's shadows themselves turn white-gold (same 3 drop-shadows, so it eases between) */
+#sgHero .bl-coach .coach-face, .hi03-cover .bl-coach .coach-face{ transition:filter .35s ease; }
+#sgHero .bl-coach .coach-face:has(.lt-glow), .hi03-cover .bl-coach .coach-face:has(.lt-glow){
+  filter:drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 0 12px #FFE27A) drop-shadow(0 0 26px #FFC93C) !important; }
+.hi03-cover .lt-matra.lt-glow .sg-sign{ animation:ltSignGlow 1.1s ease-out 1; }
+@keyframes ltSignGlow{ 0%{ scale:1; } 30%{ scale:1.18; } 65%{ scale:1.05; } 100%{ scale:1; } }
+/* [HI03] user 2026-12-03 «pata ka color jo phala tha wohi rakho, orange hi»: the चंद्रबिन्दु round keeps the
+   SAME orange sign leaf and instruction leaf as the बिन्दु round (no teal swap) */
+.fj-guide-chandra .fj-sign-pendant > img{ filter:none !important; }
+.fj-guide-chandra .fj-sign-pendant:not(:has(> img)){ background:#81501f !important; }
+.fj-instruction-leaf.fj-instruction-chandra{ --fj-leaf-light:#b95615; --fj-leaf-dark:#6a290c; --fj-leaf-rim:#ffba61; }
+/* [HI03] user 2026-12-03 «pata phala sa raha na, wahi unka upar aaye likha hua»: no pop-in. The faded
+   leaf ahead and the word leaf are the same size; the word leaf fades in exactly where the faded one
+   was (no scale), its word fading in with it, and the faded leaf fades away under it */
+.fj-lookahead{ transform:none !important; opacity:0 !important; transition:opacity .5s ease; }
+.fj-lookahead.fj-la-in{ opacity:.42 !important; }
+.fj-pad{ transform:none; transition:opacity .45s ease; }
+.fj-pad.fj-in{ transform:none; }
+.fj-pad:not(.fj-in) .fj-word{ opacity:0; }
+.fj-pad.fj-picked:not(.fj-ok){ transform:scale(.96); }
 
 /* == TRAIN STYLES :: END == */
 </style>
@@ -5953,7 +5975,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "audio": "vo_pair_anu",
       "name_audio": "vo_matra_anu",
       "cues": {
-       "shape": 1142
+       "shape": 1850
       }
      },
      {
@@ -5962,8 +5984,8 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "audio": "vo_pair_chb",
       "name_audio": "vo_matra_chb",
       "cues": {
-       "moon": 1809,
-       "dot": 2714
+       "moon": 2370,
+       "dot": 3070
       }
      }
     ],
@@ -5988,7 +6010,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "emoji": "🐒",
       "audio": "vo_name_bandar",
       "line": "vo_t2_bandar",
-      "glow_ms": 3995
+      "glow_ms": 5550
      },
      {
       "word": "चाँद",
@@ -5997,7 +6019,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "emoji": "🌙",
       "audio": "vo_name_chand",
       "line": "vo_t2_chand",
-      "glow_ms": 3812
+      "glow_ms": 5310
      }
     ],
     "demo": true,
@@ -6022,7 +6044,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "emoji": "🐒",
       "audio": "vo_name_bandar",
       "line": "vo_t2_bandar",
-      "glow_ms": 3995
+      "glow_ms": 5550
      },
      {
       "word": "चाँद",
@@ -6031,7 +6053,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "emoji": "🌙",
       "audio": "vo_name_chand",
       "line": "vo_t2_chand",
-      "glow_ms": 3812
+      "glow_ms": 5310
      }
     ],
     "no_heading": true
@@ -6059,12 +6081,12 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
     "result_emoji": "🍊",
     "no_result_pic": false,
     "travel": "down",
-    "syl_ms": 2146,
-    "join_ms": 2864,
+    "syl_ms": 2590,
+    "join_ms": 5950,
     "sound_ms": null,
-    "drop_ms": 2146,
-    "pic_ms": 2864,
-    "tail_ms": 429,
+    "drop_ms": 2590,
+    "pic_ms": 5950,
+    "tail_ms": 1500,
     "base_img": null,
     "base_emoji": null,
     "no_base_pic": true,
@@ -6094,8 +6116,8 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "emoji": "🪁",
       "no_pic": false,
       "audio_line": "vo_meet_patang",
-      "pic_ms": 2700,
-      "matra_ms": 1464,
+      "pic_ms": 1190,
+      "matra_ms": 1690,
       "matra_audio": null,
       "motion": {
        "sheet": "patang_sprite_sheet",
@@ -6132,12 +6154,12 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
     "result_emoji": "👁️",
     "no_result_pic": false,
     "travel": "down",
-    "syl_ms": 2448,
-    "join_ms": 1512,
+    "syl_ms": 3030,
+    "join_ms": 3500,
     "sound_ms": null,
-    "drop_ms": 2448,
-    "pic_ms": 1512,
-    "tail_ms": 465,
+    "drop_ms": 3030,
+    "pic_ms": 3500,
+    "tail_ms": 1350,
     "base_img": null,
     "base_emoji": null,
     "no_base_pic": true,
@@ -6167,8 +6189,8 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
       "emoji": "🐫",
       "no_pic": false,
       "audio_line": "vo_meet_oont",
-      "pic_ms": 610,
-      "matra_ms": 1285,
+      "pic_ms": 1390,
+      "matra_ms": 2410,
       "matra_audio": null,
       "motion": {
        "sheet": "oont_sprite_sheet",
@@ -6941,9 +6963,9 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
    }
   },
   "track": {
-   "bits": "0110000000111000000011100000001110000011111000000001100000000000000000111111110000001100000001111100011100000001110000000",
+   "bits": "00000000000110000011100000111000000011100000011111000011111111100000000000000000111111100000000110000111111110000111000001111000000000000000000",
    "step_ms": 25,
-   "ms": 3031
+   "ms": 3600
   }
  }
 }</script>
@@ -7359,7 +7381,7 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "1eaadfa57a93";
+var __AUDIO_V = "76dc05e7d287";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
@@ -19662,6 +19684,9 @@ if(document.fonts && document.fonts.load){
         setTimeout(pondLife, 4200 + Math.random() * 3600);
       };
       setTimeout(pondLife, 5000);
+      const _stg = {};
+      const staggerFor = n => (_stg[n] != null ? _stg[n]
+        : (_stg[n] = (3 + Math.random() * 3.5) * (Math.random() < .5 ? 1 : -1)));
       const showTurn = ()=>{
         if(!alive() || finished) return;
         if(ri >= rounds.length){ end(); return; }
@@ -19672,14 +19697,30 @@ if(document.fonts && document.fonts.load){
         const upcoming = routes[(done + 1) % routes.length];
         const roundEnd = ti === R().turns.length - 1;
         checkpoint.hidden = !roundEnd;
-        lookahead.forEach((preview, i)=>{
-          preview.hidden = roundEnd;
-          setPoint(preview, upcoming[i], upcoming[2] - (perchY - route[2]));
-        });
+        checkpoint.style.visibility = "";
         sides = Math.random() < .5 ? [turn.target, turn.other] : [turn.other, turn.target];
         /* [HI03] user 2026-12-03 «option leaves halki upar niche, randomly»: the two word leaves sit
-           staggered - one a little higher, the other a little lower, a fresh amount every turn */
-        const stagger = (3 + Math.random() * 3.5) * (Math.random() < .5 ? 1 : -1);
+           staggered - one a little higher, the other a little lower. The amount for each turn is
+           drawn ONCE (staggerFor), so the faded leaves shown ahead already sit exactly where the next
+           word leaves will appear - after the hop and the pan nothing jumps («pata phala sa hi uski
+           next position mai rakha»). */
+        const stagger = staggerFor(done);
+        const sNext = staggerFor(done + 1);
+        const tIdx = sides[0] === turn.target ? 0 : 1;
+        const landY = route[2] + (tIdx === 0 ? stagger : -stagger);     // where the frog will perch
+        /* the faded leaves the child has been looking at ARE the next leaves: the word leaves fade in
+           right on top of them (same size, same spot) while they fade out - only then do the faded
+           leaves move up to show the turn after this one */
+        /* the faded leaves stay put UNDER the word leaves until those are fully in (no empty beat),
+           then fade away there and reappear further up for the turn after */
+        later(()=> lookahead.forEach(preview => preview.classList.remove("fj-la-in")), reduceMotion ? 0 : 700);
+        later(()=>{
+          lookahead.forEach((preview, i)=>{
+            preview.hidden = roundEnd;
+            setPoint(preview, upcoming[i], upcoming[2] + (i === 0 ? sNext : -sNext) - (perchY - landY));
+          });
+          requestAnimationFrame(()=> lookahead.forEach(preview => preview.classList.add("fj-la-in")));
+        }, reduceMotion ? 0 : 1250);
         pads.forEach((p, i)=>{
           const w = sides[i];
           setPoint(p, route[i], route[2] + (i === 0 ? stagger : -stagger));
@@ -19744,9 +19785,12 @@ if(document.fonts && document.fonts.load){
           else animateIntro(instruction, [closed, opened], 460, speak);
         });
       };
-      const follow = (landed, platform, word)=>{
+      /* opts.y: where (in %) the camera brings the landing point (default the frog's perch row);
+         opts.then: what runs once the camera has settled (default the next turn) */
+      const follow = (landed, platform, word, opts = {})=>{
         const previous = home();
-        const shift = st.clientHeight * perchY / 100 - landed.y;
+        const toY = opts.y != null ? opts.y : perchY;
+        const shift = st.clientHeight * toY / 100 - landed.y;
         const timing = { duration:reduceMotion ? 1 : 620, easing:"cubic-bezier(.3,.05,.28,1)" };
         panTravel = shift / st.clientHeight;
         const bankPosition = travel=> "translateY(" + travel * 100 + "%)";
@@ -19761,19 +19805,21 @@ if(document.fonts && document.fonts.load){
           cameraPan = null;
           trail.hidden = !stone.classList.contains("fj-perched");
           setPoint(trail, previous.x / st.clientWidth * 100, (previous.y + shift) / st.clientHeight * 100);
-          setPoint(stone, landed.x / st.clientWidth * 100, perchY);
+          setPoint(stone, landed.x / st.clientWidth * 100, toY);
           perchWord.textContent = word;
           stone.classList.toggle("fj-perched", Boolean(word));
-          platform.style.visibility = "hidden";
-          platform.classList.remove("fj-in");
+          if(platform){ platform.style.visibility = "hidden"; platform.classList.remove("fj-in"); }
           frog.getAnimations().forEach(a => a.cancel());
           frog.classList.remove("fj-land");
           place(home());
           world.querySelectorAll(".fj-pond-reward").forEach(effect => {
             effect.style.top = (effect.offsetTop + shift) + "px";
           });
+          /* [HI03] the faded leaves ahead ride the pan too: they stay exactly where the camera brought
+             them, so the next word leaves fade in ON them (they used to snap back up for a beat) */
+          lookahead.forEach(preview => { if(!preview.hidden) preview.style.top = (preview.offsetTop + shift) + "px"; });
           pan.cancel();
-          showTurn();
+          (opts.then || showTurn)();
         };
       };
       const next = (platform, landed)=>{
@@ -19785,20 +19831,70 @@ if(document.fonts && document.fonts.load){
           follow(landed, platform, platform.querySelector(".fj-word").textContent);
           return;
         }
+        /* [HI03] user 2026-12-03: the round's last right leaf -> the frog does NOT spring to the rock at
+           once. It sits on the leaf a moment, crouches, takes one big unhurried hop onto the rock, and
+           the rock is a little party: lots of fish leap all round it for ~2 s and Swifty says «शाबाश!» */
         const safe = padAt(checkpoint);
-        frog.getAnimations().forEach(a => a.cancel());
-        frog.classList.remove("fj-land");
-        fpose("jump");
-        hi03Sfx("sfx_frog_jump", .75);
-        hop(landed, safe, 470, 45).onfinish = ()=>{
+        later(()=>{
+          frog.getAnimations().forEach(a => a.cancel());
+          frog.classList.remove("fj-land");
+          crouch(()=>{
+            fpose("jump");
+            hi03Sfx("sfx_frog_jump", .8);
+            hop(landed, safe, reduceMotion ? 1 : 720, 78).onfinish = ()=>{
+              if(!alive() || finished) return;
+              fpose("sit");
+              hi03Sfx("sfx_frog_land", .85);
+              ripple(safe);
+              /* [HI03] user 2026-12-03 «rock center mai aa jaye, tab confetti aur fish, pure paani mai»:
+                 the camera first glides the rock to the middle of the screen, then confetti + fish
+                 leaping all over the pond for ~2 s + «शाबाश!», then on to the next round */
+              platform.style.visibility = "hidden"; platform.classList.remove("fj-in");
+              follow(safe, checkpoint, "", { y: 50, then: ()=>{
+                const rock = home();
+                hi03Spark(frog, 14, 110);
+                try{ confettiCannon(); }catch(e){}
+                rockParty(rock);
+                later(()=> hi03Sfx("sfx_frog_ribbit", 0.95), 300);
+                if(typeof setSwMood === "function") setSwMood("celebrate");
+                let said = false, partied = false;
+                const go = ()=>{ if(!said || !partied) return;
+                  if(done >= total) later(end, 250);
+                  else follow(rock, null, "", { y: perchY }); };
+                later(()=> sayOpt(A(slide, "ok"), ()=>{ said = true; go(); }), 250);
+                later(()=>{ partied = true; go(); }, reduceMotion ? 300 : 2300);
+              } });
+            };
+          });
+        }, reduceMotion ? 0 : 850);
+      };
+      /* many fish leaping out of the water all round the rock, in waves, for about 2 s */
+      const rockParty = pt =>{
+        if(reduceMotion) return;
+        const waves = 6;
+        for(let w = 0; w < waves; w++) setTimeout(()=>{
           if(!alive() || finished) return;
-          fpose("sit");
-          hi03Sfx("sfx_frog_land", .8);
-          ripple(safe);
-          hi03Spark(checkpoint, 10, 88);
-          if(done >= total) later(end, 320);
-          else follow(safe, platform, "");
-        };
+          const effect = document.createElement("div");
+          effect.className = "fj-pond-reward fj-rock-party";
+          effect.setAttribute("aria-hidden", "true");
+          const n = 5;
+          effect.innerHTML = Array.from({length:n}, (_, i)=> '<span class="fj-fish">' +
+            koiSprite(koi[(w * n + i) % koi.length]) + '</span>').join("");
+          effect.querySelectorAll(".fj-fish").forEach((fish, i)=>{
+            /* spread over the whole pond: one or two close to the rock, the rest anywhere in the water */
+            const W = st.clientWidth, H = st.clientHeight;
+            const ang = (w * 1.7 + i * 2.1) % (Math.PI * 2);
+            const near = i < 2;
+            const x = near ? pt.x + Math.cos(ang) * (170 + Math.random() * 40) : W * (.08 + Math.random() * .84);
+            const y = near ? pt.y + 20 + Math.sin(ang) * 80 : H * (.15 + Math.random() * .75);
+            fish.style.left = Math.max(50, Math.min(st.clientWidth - 50, x)) + "px";
+            fish.style.top = Math.max(60, Math.min(st.clientHeight - 40, y)) + "px";
+            fish.classList.toggle("fj-fish-left", Math.cos(ang) < 0);
+          });
+          world.prepend(effect);
+          hi03Sfx("sfx_fish_jump", w === 0 ? 0.8 : 0.5);
+          setTimeout(()=> effect.remove(), 1500);
+        }, w * 380);
       };
       const ripple = (pt)=>{ const r = document.createElement("i"); r.className = "fj-ring";
         r.style.left = pt.x + "px"; r.style.top = (pt.y + 8) + "px"; world.appendChild(r); setTimeout(()=> r.remove(), 1200); };
@@ -20714,6 +20810,10 @@ if(document.fonts && document.fonts.load){
         [...el.querySelectorAll(".lt-matra")].forEach((sp, i)=> setTimeout(()=>{
           sp.classList.remove("lt-pending"); sp.classList.add("lt-pop");
           sfxSparkle();                       // SME: "a light sparkle/pop SFX when each matra appears"
+          /* [HI03] user 2026-12-03 «sfx with glow, ek bar, bindu aur chandrabindu sign title screen pe»:
+             each sign pops in with a pop + sparkle and glows once */
+          try{ sfxFile("sfx_pop", null, .85); }catch(e){}
+          setTimeout(()=>{ sp.classList.add("lt-glow"); setTimeout(()=> sp.classList.remove("lt-glow"), 1100); }, 300);
           /* r7: the greeting waits for THIS — the last matra has popped and its sparkle has
              sounded, so the arrival is genuinely over and nothing is left to talk over. The pop
              animation is 420ms; the clip starts once it has landed rather than on top of it. */

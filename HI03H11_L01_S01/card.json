@@ -452,7 +452,7 @@
       "audio": "vo_pair_anu",
       "name_audio": "vo_matra_anu",
       "cues": {
-       "shape": 1142
+       "shape": 1850
       }
      },
      {
@@ -461,8 +461,8 @@
       "audio": "vo_pair_chb",
       "name_audio": "vo_matra_chb",
       "cues": {
-       "moon": 1809,
-       "dot": 2714
+       "moon": 2370,
+       "dot": 3070
       }
      }
     ],
@@ -487,7 +487,7 @@
       "emoji": "🐒",
       "audio": "vo_name_bandar",
       "line": "vo_t2_bandar",
-      "glow_ms": 3995
+      "glow_ms": 5550
      },
      {
       "word": "चाँद",
@@ -496,7 +496,7 @@
       "emoji": "🌙",
       "audio": "vo_name_chand",
       "line": "vo_t2_chand",
-      "glow_ms": 3812
+      "glow_ms": 5310
      }
     ],
     "demo": true,
@@ -521,7 +521,7 @@
       "emoji": "🐒",
       "audio": "vo_name_bandar",
       "line": "vo_t2_bandar",
-      "glow_ms": 3995
+      "glow_ms": 5550
      },
      {
       "word": "चाँद",
@@ -530,7 +530,7 @@
       "emoji": "🌙",
       "audio": "vo_name_chand",
       "line": "vo_t2_chand",
-      "glow_ms": 3812
+      "glow_ms": 5310
      }
     ],
     "no_heading": true
@@ -558,12 +558,12 @@
     "result_emoji": "🍊",
     "no_result_pic": false,
     "travel": "down",
-    "syl_ms": 2146,
-    "join_ms": 2864,
+    "syl_ms": 2590,
+    "join_ms": 5950,
     "sound_ms": null,
-    "drop_ms": 2146,
-    "pic_ms": 2864,
-    "tail_ms": 429,
+    "drop_ms": 2590,
+    "pic_ms": 5950,
+    "tail_ms": 1500,
     "base_img": null,
     "base_emoji": null,
     "no_base_pic": true,
@@ -593,8 +593,8 @@
       "emoji": "🪁",
       "no_pic": false,
       "audio_line": "vo_meet_patang",
-      "pic_ms": 2700,
-      "matra_ms": 1464,
+      "pic_ms": 1190,
+      "matra_ms": 1690,
       "matra_audio": null,
       "motion": {
        "sheet": "patang_sprite_sheet",
@@ -631,12 +631,12 @@
     "result_emoji": "👁️",
     "no_result_pic": false,
     "travel": "down",
-    "syl_ms": 2448,
-    "join_ms": 1512,
+    "syl_ms": 3030,
+    "join_ms": 3500,
     "sound_ms": null,
-    "drop_ms": 2448,
-    "pic_ms": 1512,
-    "tail_ms": 465,
+    "drop_ms": 3030,
+    "pic_ms": 3500,
+    "tail_ms": 1350,
     "base_img": null,
     "base_emoji": null,
     "no_base_pic": true,
@@ -666,8 +666,8 @@
       "emoji": "🐫",
       "no_pic": false,
       "audio_line": "vo_meet_oont",
-      "pic_ms": 610,
-      "matra_ms": 1285,
+      "pic_ms": 1390,
+      "matra_ms": 2410,
       "matra_audio": null,
       "motion": {
        "sheet": "oont_sprite_sheet",
@@ -1440,9 +1440,9 @@
    }
   },
   "track": {
-   "bits": "0110000000111000000011100000001110000011111000000001100000000000000000111111110000001100000001111100011100000001110000000",
+   "bits": "00000000000110000011100000111000000011100000011111000011111111100000000000000000111111100000000110000111111110000111000001111000000000000000000",
    "step_ms": 25,
-   "ms": 3031
+   "ms": 3600
   }
  }
 }
