@@ -47,7 +47,7 @@
  },
  "gate": {
   "at": {
-   "round3": "MG1"
+   "round3": "P1"
   },
   "title_cue_ms": {
    "tutorial": 0,
@@ -171,8 +171,6 @@
    "vo_name_paanch": "assets/Audio/vo_name_paanch.ogg",
    "vo_name_pankh": "assets/Audio/vo_name_pankh.ogg",
    "vo_name_patang": "assets/Audio/vo_name_patang.ogg",
-   "vo_name_poonchh": "assets/Audio/vo_name_poonchh.ogg",
-   "vo_name_raat": "assets/Audio/vo_name_raat.ogg",
    "vo_name_saanp": "assets/Audio/vo_name_saanp.ogg",
    "vo_name_santra": "assets/Audio/vo_name_santra.ogg",
    "vo_name_thand": "assets/Audio/vo_name_thand.ogg",
@@ -186,11 +184,10 @@
    "vo_p2_h1": "assets/Audio/vo_p2_h1.ogg",
    "vo_p2_h3_chand": "assets/Audio/vo_p2_h3_chand.ogg",
    "vo_p2_h3_mandir": "assets/Audio/vo_p2_h3_mandir.ogg",
-   "vo_p2_h3_poonchh": "assets/Audio/vo_p2_h3_poonchh.ogg",
    "vo_p2_h3_santra": "assets/Audio/vo_p2_h3_santra.ogg",
    "vo_p2_ok_chand": "assets/Audio/vo_p2_ok_chand.ogg",
    "vo_p2_ok_mandir": "assets/Audio/vo_p2_ok_mandir.ogg",
-   "vo_p2_ok_poonchh": "assets/Audio/vo_p2_ok_poonchh.ogg",
+   "vo_p2_ok_oont": "assets/Audio/vo_p2_ok_oont.ogg",
    "vo_p2_ok_santra": "assets/Audio/vo_p2_ok_santra.ogg",
    "vo_p2_prompt": "assets/Audio/vo_p2_prompt.ogg",
    "vo_p3_correct": "assets/Audio/vo_p3_correct.ogg",
@@ -198,28 +195,24 @@
    "vo_p3_try_angoor": "assets/Audio/vo_p3_try_angoor.ogg",
    "vo_p3_try_chand": "assets/Audio/vo_p3_try_chand.ogg",
    "vo_p3_try_kambal": "assets/Audio/vo_p3_try_kambal.ogg",
-   "vo_p3_try_raat": "assets/Audio/vo_p3_try_raat.ogg",
    "vo_p3_try_thand": "assets/Audio/vo_p3_try_thand.ogg",
    "vo_p4_correct": "assets/Audio/vo_p4_correct.ogg",
    "vo_p4_try_andhera": "assets/Audio/vo_p4_try_andhera.ogg",
    "vo_p4_try_angoor": "assets/Audio/vo_p4_try_angoor.ogg",
    "vo_p4_try_chand": "assets/Audio/vo_p4_try_chand.ogg",
    "vo_p4_try_kambal": "assets/Audio/vo_p4_try_kambal.ogg",
-   "vo_p4_try_raat": "assets/Audio/vo_p4_try_raat.ogg",
    "vo_p4_try_thand": "assets/Audio/vo_p4_try_thand.ogg",
    "vo_p5_correct": "assets/Audio/vo_p5_correct.ogg",
    "vo_p5_try_andhera": "assets/Audio/vo_p5_try_andhera.ogg",
    "vo_p5_try_angoor": "assets/Audio/vo_p5_try_angoor.ogg",
    "vo_p5_try_chand": "assets/Audio/vo_p5_try_chand.ogg",
    "vo_p5_try_kambal": "assets/Audio/vo_p5_try_kambal.ogg",
-   "vo_p5_try_raat": "assets/Audio/vo_p5_try_raat.ogg",
    "vo_p5_try_thand": "assets/Audio/vo_p5_try_thand.ogg",
    "vo_p6_correct": "assets/Audio/vo_p6_correct.ogg",
    "vo_p6_try_andhera": "assets/Audio/vo_p6_try_andhera.ogg",
    "vo_p6_try_angoor": "assets/Audio/vo_p6_try_angoor.ogg",
    "vo_p6_try_chand": "assets/Audio/vo_p6_try_chand.ogg",
    "vo_p6_try_kambal": "assets/Audio/vo_p6_try_kambal.ogg",
-   "vo_p6_try_raat": "assets/Audio/vo_p6_try_raat.ogg",
    "vo_p6_try_thand": "assets/Audio/vo_p6_try_thand.ogg",
    "vo_pair_anu": "assets/Audio/vo_pair_anu.ogg",
    "vo_pair_chb": "assets/Audio/vo_pair_chb.ogg",
@@ -237,12 +230,10 @@
    "vo_t2_tap": "assets/Audio/vo_t2_tap.ogg",
    "vo_t3_base": "assets/Audio/vo_t3_base.ogg",
    "vo_t3_onset": "assets/Audio/vo_t3_onset.ogg",
-   "vo_t3_prompt": "assets/Audio/vo_t3_prompt.ogg",
    "vo_t3_result": "assets/Audio/vo_t3_result.ogg",
    "vo_t4_prompt": "assets/Audio/vo_t4_prompt.ogg",
    "vo_t5_base": "assets/Audio/vo_t5_base.ogg",
    "vo_t5_onset": "assets/Audio/vo_t5_onset.ogg",
-   "vo_t5_prompt": "assets/Audio/vo_t5_prompt.ogg",
    "vo_t5_result": "assets/Audio/vo_t5_result.ogg",
    "vo_t6_prompt": "assets/Audio/vo_t6_prompt.ogg",
    "vo_tap_h1": "assets/Audio/vo_tap_h1.ogg",
@@ -272,6 +263,7 @@
    "sfx_frog_ribbit2": "assets/Audio/sfx_frog_ribbit2.ogg",
    "sfx_frog_ribbit3": "assets/Audio/sfx_frog_ribbit3.ogg",
    "sfx_fish_jump": "assets/Audio/sfx_fish_jump.ogg",
+   "sfx_frog_drown": "assets/Audio/sfx_frog_drown.ogg",
    "sfx_patang_arrival": "assets/Audio/sfx_patang_arrival.ogg",
    "sfx_oont_arrival": "assets/Audio/sfx_oont_arrival.ogg",
    "sfx_whoosh": "assets/Audio/sfx_whoosh.ogg"
@@ -284,14 +276,12 @@
    "vo_t2_chand": "यह शब्द देखिए — चाँद। चाँद शब्द में च के ऊपर चंद्रबिन्दु लगा है।",
    "vo_name_chand": "चाँद",
    "vo_t2_tap": "दोनों शब्दों को छूकर सुनिए।",
-   "vo_t3_prompt": "संतरा शब्द में स पर बिन्दु लगा है। इसे अं पढ़ते हैं।",
    "vo_t3_base": "यह अक्षर देखिए, स।",
    "vo_t3_onset": "स पर बिन्दु लगने से बना सं।",
    "vo_t3_result": "सं, त, रा — इस तरह शब्द बना संतरा।",
    "vo_mic_nudge": "इस बटन पर टैप कीजिए और बोलिए।",
    "vo_meet_patang": "पतंग, इसमें त पर बिन्दु लगा है। बोलकर देखिए।",
    "vo_t4_prompt": "आइए, अं के चिह्न वाले कुछ अन्य शब्द देखते हैं।",
-   "vo_t5_prompt": "आँख शब्द में आ पर चंद्रबिन्दु लगा है।",
    "vo_t5_base": "यह अक्षर देखिए, आ।",
    "vo_t5_onset": "आ पर चंद्रबिन्दु लगाने से बना आँ।",
    "vo_t5_result": "आँ और ख मिलकर बना आँख। अब आप भी बोलकर देखिए — आँख।",
@@ -345,13 +335,11 @@
    "vo_ak_kan": "कं",
    "vo_ak_ban": "बं",
    "vo_ak_kaan": "काँ",
-   "vo_p1_prompt": "चित्र देखकर सही अक्षर से शब्द पूरा कीजिए।",
+   "vo_p1_prompt": "सही अक्षर चुनकर शब्द पूरा कीजिए।",
    "vo_p1_h1": "फिर से देखिए, चित्र का नाम सोचिए और देखिए सही शब्द बनाने के लिए कौन-सा अक्षर लगेगा।",
    "vo_p1_h2": "दाँत, कंगन, बंदर।",
    "vo_p1_h3_any": "जो अक्षर चमक रहा है, उसे सही गुब्बारे में डालिए।",
-   "vo_p2_ok_poonchh": "शाबाश! पूँछ शब्द में चंद्रबिन्दु लगा है।",
-   "vo_name_poonchh": "पूँछ",
-   "vo_p2_h3_poonchh": "पूँछ शब्द में पू पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
+   "vo_p2_ok_oont": "शाबाश! ऊँट शब्द में चंद्रबिन्दु लगा है।",
    "vo_p2_ok_chand": "शाबाश! चाँद शब्द में चंद्रबिन्दु लगा है।",
    "vo_p2_h3_chand": "चाँद शब्द में चा पर चंद्रबिन्दु लगा है, इसे चंद्रबिन्दु वाले गुब्बारे में डालेंगे।",
    "vo_p2_ok_santra": "शाबाश! संतरा शब्द में बिन्दु लगा है।",
@@ -360,11 +348,9 @@
    "vo_p2_ok_mandir": "शाबाश! मंदिर शब्द में बिन्दु लगा है।",
    "vo_p2_h3_mandir": "मंदिर शब्द में म पर बिन्दु लगा है, इसे बिन्दु वाले गुब्बारे में डालेंगे।",
    "vo_p2_h1": "शब्द को बोलकर देखिए और सोचिए, इस शब्द में कौन-सा चिह्न लगता है।",
-   "vo_p2_prompt": "चित्र का नाम सुनिए और उसे सही चिह्न वाले गुब्बारे में डालिए।",
+   "vo_p2_prompt": "चित्र का नाम सुनकर उसे सही चिह्न वाले गुब्बारे में डालिए।",
    "vo_name_andhera": "अँधेरा",
    "vo_p3_try_andhera": "अँधेरा हो चुका था।",
-   "vo_name_raat": "रात",
-   "vo_p3_try_raat": "रात हो चुका था।",
    "vo_p3_try_chand": "चाँद हो चुका था।",
    "vo_name_thand": "ठंड",
    "vo_p3_try_thand": "ठंड हो चुका था।",
@@ -377,21 +363,18 @@
    "vo_sc_h3": "यह सही शब्द है, इस पर टैप कीजिए।",
    "vo_p3_correct": "अँधेरा हो चुका था।",
    "vo_p4_try_andhera": "आसमान में अँधेरा चमक रहा था।",
-   "vo_p4_try_raat": "आसमान में रात चमक रहा था।",
    "vo_p4_try_chand": "आसमान में चाँद चमक रहा था।",
    "vo_p4_try_thand": "आसमान में ठंड चमक रहा था।",
    "vo_p4_try_kambal": "आसमान में कंबल चमक रहा था।",
    "vo_p4_try_angoor": "आसमान में अंगूर चमक रहा था।",
    "vo_p4_correct": "आसमान में चाँद चमक रहा था।",
    "vo_p5_try_andhera": "बाहर बहुत अँधेरा थी।",
-   "vo_p5_try_raat": "बाहर बहुत रात थी।",
    "vo_p5_try_chand": "बाहर बहुत चाँद थी।",
    "vo_p5_try_thand": "बाहर बहुत ठंड थी।",
    "vo_p5_try_kambal": "बाहर बहुत कंबल थी।",
    "vo_p5_try_angoor": "बाहर बहुत अंगूर थी।",
    "vo_p5_correct": "बाहर बहुत ठंड थी।",
    "vo_p6_try_andhera": "रीना ने अँधेरा ओढ़ा और वह सो गई।",
-   "vo_p6_try_raat": "रीना ने रात ओढ़ा और वह सो गई।",
    "vo_p6_try_chand": "रीना ने चाँद ओढ़ा और वह सो गई।",
    "vo_p6_try_thand": "रीना ने ठंड ओढ़ा और वह सो गई।",
    "vo_p6_try_kambal": "रीना ने कंबल ओढ़ा और वह सो गई।",
@@ -402,9 +385,9 @@
    "vo_name_kuaan": "कुआँ",
    "vo_name_pankh": "पंख",
    "vo_frog_prompt": "शब्द पढ़िए और मेंढक को सही पत्ते पर पहुँचाइए।",
-   "vo_frog_r1": "इस मेंढक पर बिन्दु का चिह्न है। जिस पत्ते पर बिन्दु वाला शब्द है, मेंढक को उस पत्ते पर पहुँचाइए।",
+   "vo_frog_r1": "मेंढक को बिन्दु वाले शब्द के पत्ते पर पहुँचाइए।",
    "vo_frog_r1_again": "बिन्दु वाले शब्द के पत्ते पर टैप कीजिए।",
-   "vo_frog_r2": "अब मेंढक पर चंद्रबिन्दु का चिह्न है। जिस पत्ते पर चंद्रबिन्दु वाला शब्द है, मेंढक को उस पत्ते पर पहुँचाइए।",
+   "vo_frog_r2": "मेंढक को चंद्रबिन्दु वाले शब्द के पत्ते पर पहुँचाइए।",
    "vo_frog_r2_again": "चंद्रबिन्दु वाले शब्द के पत्ते पर टैप कीजिए।",
    "vo_cel_prompt": "बहुत बढ़िया, दोस्त! तुमने कमाल कर दिया!",
    "vo_matra_anu": "बिन्दु",
@@ -430,8 +413,8 @@
    "obj_oont": "assets/Images/obj_oont.webp",
    "obj_paanch": "assets/Images/obj_paanch.webp",
    "obj_patang": "assets/Images/obj_patang.webp",
-   "obj_poonchh": "assets/Images/obj_poonchh.webp",
-   "obj_santra": "assets/Images/obj_santra.webp"
+   "obj_santra": "assets/Images/obj_santra.webp",
+   "scn_raat": "assets/Images/scn_raat.webp"
   },
   "audio_ext": "ogg",
   "img_ext": "webp"
@@ -543,7 +526,6 @@
    "type": "MATRA_BUILD",
    "prompt_hi": "",
    "audio": {
-    "prompt": "vo_t3_prompt",
     "base": "vo_t3_base",
     "onset": "vo_t3_onset",
     "result": "vo_t3_result"
@@ -564,6 +546,21 @@
     "drop_ms": 2590,
     "pic_ms": 5950,
     "tail_ms": 1500,
+    "say_parts": [
+     [
+      "सं",
+      310
+     ],
+     [
+      "त",
+      1500
+     ],
+     [
+      "रा",
+      2460
+     ]
+    ],
+    "say_whole_ms": 5950,
     "base_img": null,
     "base_emoji": null,
     "no_base_pic": true,
@@ -616,7 +613,6 @@
    "type": "MATRA_BUILD",
    "prompt_hi": "",
    "audio": {
-    "prompt": "vo_t5_prompt",
     "base": "vo_t5_base",
     "onset": "vo_t5_onset",
     "result": "vo_t5_result"
@@ -637,6 +633,17 @@
     "drop_ms": 3030,
     "pic_ms": 3500,
     "tail_ms": 1350,
+    "say_parts": [
+     [
+      "आँ",
+      290
+     ],
+     [
+      "ख",
+      1350
+     ]
+    ],
+    "say_whole_ms": 3500,
     "base_img": null,
     "base_emoji": null,
     "no_base_pic": true,
@@ -787,7 +794,7 @@
    "phase": "guided",
    "eis": "symbolic",
    "type": "TRAIN_TAP",
-   "prompt_hi": "जिस गुब्बारे में (◌ं) बिन्दु का चिह्न है, उस पर टैप कीजिए।",
+   "prompt_hi": "बिन्दु (◌ं) के चिह्न वाले गुब्बारे पर टैप कीजिए।",
    "audio": {
     "prompt": "vo_tap_prompt_anu",
     "hint1": "vo_tap_h1",
@@ -798,6 +805,20 @@
    "data": {
     "target": "मंदिर",
     "matra": "ं",
+    "hint2_cues": [
+     {
+      "word": "मंदिर",
+      "ms": 270
+     },
+     {
+      "word": "मूँछ",
+      "ms": 1520
+     },
+     {
+      "word": "काँच",
+      "ms": 2820
+     }
+    ],
     "coaches": [
      {
       "word": "मंदिर",
@@ -825,7 +846,7 @@
    "phase": "guided",
    "eis": "symbolic",
    "type": "TRAIN_TAP",
-   "prompt_hi": "जिस गुब्बारे में (◌ँ) चंद्रबिन्दु का चिह्न है, उस पर टैप कीजिए।",
+   "prompt_hi": "चंद्रबिन्दु के चिह्न वाले गुब्बारे पर टैप कीजिए।",
    "audio": {
     "prompt": "vo_tap_prompt_chb",
     "hint1": "vo_tap_h1",
@@ -836,6 +857,20 @@
    "data": {
     "target": "साँप",
     "matra": "ँ",
+    "hint2_cues": [
+     {
+      "word": "साँप",
+      "ms": 280
+     },
+     {
+      "word": "डंडा",
+      "ms": 1370
+     },
+     {
+      "word": "घंटी",
+      "ms": 2570
+     }
+    ],
     "coaches": [
      {
       "word": "साँप",
@@ -934,7 +969,7 @@
    "phase": "practice",
    "eis": "enactive",
    "type": "WORD_BUILD",
-   "prompt_hi": "चित्र देखकर सही अक्षर से शब्द पूरा कीजिए।",
+   "prompt_hi": "सही अक्षर चुनकर शब्द पूरा कीजिए।",
    "audio": {
     "prompt": "vo_p1_prompt",
     "hint1": "vo_p1_h1",
@@ -1002,7 +1037,7 @@
    "phase": "practice",
    "eis": "enactive",
    "type": "TRAIN_SORT",
-   "prompt_hi": "चित्र का नाम सुनिए और उसे सही चिह्न वाले गुब्बारे में डालिए।",
+   "prompt_hi": "चित्र का नाम सुनकर उसे सही चिह्न वाले गुब्बारे में डालिए।",
    "audio": {
     "prompt": "vo_p2_prompt",
     "hint1": "vo_p2_h1"
@@ -1026,13 +1061,13 @@
     "cards": [
      {
       "bin": "ँ",
-      "word": "पूँछ",
-      "img": "obj_poonchh",
-      "emoji": "🐿️",
-      "audio": "vo_name_poonchh",
-      "correct_audio": "vo_p2_ok_poonchh",
-      "hint2_audio": "vo_name_poonchh",
-      "hint3_audio": "vo_p2_h3_poonchh"
+      "word": "ऊँट",
+      "img": "obj_oont",
+      "emoji": "🐫",
+      "audio": "vo_name_oont",
+      "correct_audio": "vo_p2_ok_oont",
+      "hint2_audio": "vo_name_oont",
+      "hint3_audio": "vo_g0d_oont"
      },
      {
       "bin": "ँ",
@@ -1087,10 +1122,6 @@
       "audio": "vo_name_andhera"
      },
      {
-      "word": "रात",
-      "audio": "vo_name_raat"
-     },
-     {
       "word": "चाँद",
       "audio": "vo_name_chand"
      },
@@ -1114,9 +1145,14 @@
       "answer": "अँधेरा",
       "full": "अँधेरा हो चुका था।",
       "correct_audio": "vo_p3_correct",
+      "word_cues_ms": [
+       270,
+       880,
+       1020,
+       1350
+      ],
       "tries": {
        "अँधेरा": "vo_p3_try_andhera",
-       "रात": "vo_p3_try_raat",
        "चाँद": "vo_p3_try_chand",
        "ठंड": "vo_p3_try_thand",
        "कंबल": "vo_p3_try_kambal",
@@ -1129,9 +1165,16 @@
       "answer": "चाँद",
       "full": "आसमान में चाँद चमक रहा था।",
       "correct_audio": "vo_p4_correct",
+      "word_cues_ms": [
+       270,
+       850,
+       1350,
+       1800,
+       2010,
+       2450
+      ],
       "tries": {
        "अँधेरा": "vo_p4_try_andhera",
-       "रात": "vo_p4_try_raat",
        "चाँद": "vo_p4_try_chand",
        "ठंड": "vo_p4_try_thand",
        "कंबल": "vo_p4_try_kambal",
@@ -1144,9 +1187,14 @@
       "answer": "ठंड",
       "full": "बाहर बहुत ठंड थी।",
       "correct_audio": "vo_p5_correct",
+      "word_cues_ms": [
+       260,
+       761,
+       1390,
+       1740
+      ],
       "tries": {
        "अँधेरा": "vo_p5_try_andhera",
-       "रात": "vo_p5_try_raat",
        "चाँद": "vo_p5_try_chand",
        "ठंड": "vo_p5_try_thand",
        "कंबल": "vo_p5_try_kambal",
@@ -1159,16 +1207,27 @@
       "answer": "कंबल",
       "full": "रीना ने कंबल ओढ़ा और वह सो गई।",
       "correct_audio": "vo_p6_correct",
+      "word_cues_ms": [
+       310,
+       1000,
+       1120,
+       1470,
+       2190,
+       2310,
+       2494,
+       2737
+      ],
       "tries": {
        "अँधेरा": "vo_p6_try_andhera",
-       "रात": "vo_p6_try_raat",
        "चाँद": "vo_p6_try_chand",
        "ठंड": "vo_p6_try_thand",
        "कंबल": "vo_p6_try_kambal",
        "अंगूर": "vo_p6_try_angoor"
       }
      }
-    ]
+    ],
+    "scene_img": "scn_raat",
+    "scene_emoji": "🌙"
    }
   },
   {
@@ -1248,7 +1307,7 @@
        }
       ],
       "intro": "vo_frog_r1",
-      "intro_text": "इस मेंढक पर बिन्दु का चिह्न है। जिस पत्ते पर बिन्दु वाला शब्द है, मेंढक को उस पत्ते पर पहुँचाइए।",
+      "intro_text": "मेंढक को बिन्दु वाले शब्द के पत्ते पर पहुँचाइए।",
       "again": "vo_frog_r1_again"
      },
      {
@@ -1316,7 +1375,7 @@
        }
       ],
       "intro": "vo_frog_r2",
-      "intro_text": "अब मेंढक पर चंद्रबिन्दु का चिह्न है। जिस पत्ते पर चंद्रबिन्दु वाला शब्द है, मेंढक को उस पत्ते पर पहुँचाइए।",
+      "intro_text": "मेंढक को चंद्रबिन्दु वाले शब्द के पत्ते पर पहुँचाइए।",
       "again": "vo_frog_r2_again"
      }
     ]
