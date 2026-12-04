@@ -220,7 +220,6 @@
    "vo_pt_practice": "assets/Audio/vo_pt_practice.ogg",
    "vo_pt_tutorial": "assets/Audio/vo_pt_tutorial.ogg",
    "vo_sc_h1": "assets/Audio/vo_sc_h1.ogg",
-   "vo_sc_h2": "assets/Audio/vo_sc_h2.ogg",
    "vo_sc_h3": "assets/Audio/vo_sc_h3.ogg",
    "vo_sc_prompt": "assets/Audio/vo_sc_prompt.ogg",
    "vo_shabash": "assets/Audio/vo_shabash.ogg",
@@ -359,7 +358,6 @@
    "vo_p3_try_angoor": "अंगूर हो चुका था।",
    "vo_sc_prompt": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
    "vo_sc_h1": "वाक्य पढ़िए और देखिए, खाली जगह में कौन-सा शब्द आएगा।",
-   "vo_sc_h2": "हर शब्द को खाली जगह में रखकर सुनिए।",
    "vo_sc_h3": "यह सही शब्द है, इस पर टैप कीजिए।",
    "vo_p3_correct": "अँधेरा हो चुका था।",
    "vo_p4_try_andhera": "आसमान में अँधेरा चमक रहा था।",
@@ -805,6 +803,7 @@
    "data": {
     "target": "मंदिर",
     "matra": "ं",
+    "read_options": false,
     "hint2_cues": [
      {
       "word": "मंदिर",
@@ -857,6 +856,7 @@
    "data": {
     "target": "साँप",
     "matra": "ँ",
+    "read_options": false,
     "hint2_cues": [
      {
       "word": "साँप",
@@ -1112,7 +1112,6 @@
    "audio": {
     "prompt": "vo_sc_prompt",
     "hint1": "vo_sc_h1",
-    "hint2": "vo_sc_h2",
     "hint3": "vo_sc_h3"
    },
    "data": {

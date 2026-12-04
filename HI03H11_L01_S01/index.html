@@ -5601,6 +5601,74 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
   padding:12px 90px 12px 64px !important; }
 .fj-instruction-leaf p{ font-size:34px !important; white-space:nowrap; }
 
+/* [mic-big] bigger mic chip on T3/T5 (MATRA_BUILD) and T4/T6 (MEET_PAIR) — ~30% larger, same centre */
+#stage .hi03-mic.mx-mic{ width:112px; height:109px; margin:-53px 0 0 26px; }
+#stage .mx-v2 .mx-wordrow .mx-mic{ width:114px; height:112px; margin:-44px 0 0 26px; }
+
+/* [HI03] user 2026-12-04: the balloon glow was cut flat by the top edge of the slide - no glow on the
+   balloon art at all (demo pulse keeps only its gentle scale), and a correct balloon no longer rises,
+   so both baskets / plates stay exactly level */
+.bl-coach .coach-body.bl-body, .bl-coach .coach-body.bl-body.tr-demopulse,
+.bl-shell.complete .bl-coach.is-correct .coach-body, #stage .bl-coach.is-correct .coach-body.bl-body{ filter:none !important; }
+@keyframes blDemoPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.05); } }
+.bl-coach .coach-body.bl-body.tr-demopulse{ animation:blDemoPulse 1s ease-in-out 3; }
+.bl-coach.is-correct .coach-body{ transform:none; }
+
+/* [HI03] user 2026-12-04: whole words bigger - on the balloons (G1/G2 words, a sorted word on a balloon)
+   and on the word option cards below. Single-akshar options / P1's split parts stay as they are. */
+#stage:not([data-slide="P1"]) .bl-coach .coach-face .tr-word{ font-size:52px !important; }
+#stage:not([data-slide="P1"]) .bl-coach .coach-face .tr-card.snapped .tr-cardlbl{ font-size:52px !important; }
+#stage:not([data-slide="P1"]) .tr-tray .tr-card.k-word .tr-cardlbl{ font-size:40px !important; }
+
+/* [HI03] user 2026-12-04 frog game: hint 2 - the word on the leaf being said turns orange (a touch bigger) */
+.fj-pad .fj-word{ transition:opacity .16s ease, color .2s ease, scale .2s ease; }
+.fj-pad.fj-say .fj-word{ color:#FF8A00 !important; scale:1.15; }
+/* fish leap lower (about half the old height) */
+@keyframes fjFishLeapBig{
+  0%{ opacity:0; transform:translate(0,4px) rotate(-40deg) scale(.6); }
+  15%{ opacity:1; transform:translate(10px,-20px) rotate(-30deg); }
+  46%{ opacity:1; transform:translate(30px,-40px) rotate(-4deg); }
+  76%{ opacity:1; transform:translate(50px,-20px) rotate(28deg); }
+  100%{ opacity:0; transform:translate(66px,6px) rotate(45deg) scale(.7); }
+}
+
+/* [HI03] user 2026-12-04: the चंद्रबिन्दु basket's brown oval 1px lower */
+#stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label:has(.sg-chb)::before{ translate:-50% calc(-50% + 1px); }
+
+/* [HI03] user 2026-12-04 (G3, two words in one balloon): the top marks (◌ं ◌ँ) were cut off - with two or
+   more words the words are a bit smaller, with room above each, and nothing is clipped */
+#stage .bl-coach .coach-face.multi{ overflow:visible !important; }
+#stage .bl-coach .coach-face.multi .tr-card.snapped{ overflow:visible !important; }
+#stage:not([data-slide="P1"]) .bl-coach .coach-face.multi:has(.tr-card.snapped + .tr-card.snapped) .tr-cardlbl{
+  font-size:40px !important; line-height:1.45 !important; padding-top:4px; overflow:visible !important; }
+
+/* [HI03] user 2026-12-04: P1 - the picture above each balloon bigger (grows upward, clear of the header) */
+#stage[data-slide="P1"] .bl-coach .tr-slotpic{ scale:1.5; transform-origin:50% 100%; }
+/* [HI03] user 2026-12-04: P1 - the picture 2px lower; the word inside the balloon bigger */
+#stage[data-slide="P1"] .bl-coach .tr-slotpic{ translate:0 2px; }
+#stage[data-slide="P1"] .bl-coach .coach-face{ font-size:48px !important; }
+#stage[data-slide="P1"] .bl-coach .wb-fill{ font-size:46px !important; height:auto !important; }
+#stage[data-slide="P1"] .bl-coach .wb-tail{ font-size:58px !important; line-height:1.25; }
+#stage[data-slide="P1"] .bl-coach .wb-blank{ width:66px !important; height:66px !important; }
+#stage[data-slide="P1"] .bl-coach .wb-blank *, #stage[data-slide="P1"] .bl-coach .wb-filled{ font-size:58px !important; }
+#stage[data-slide="P1"] .bl-coach .tr-doneword{ font-size:58px !important; }
+/* [HI03] user 2026-12-04: P1 pictures were cut at the top (slide edge) and had a dark shadow - a little
+   smaller so they fit, and no shadow */
+#stage[data-slide="P1"] .bl-coach .tr-slotpic{ scale:1.33; filter:none !important; }
+
+/* [HI03] user 2026-12-04 «oval kisi ka neeche touch, kisi ka upar»: ONE rule for both signs - the oval is a
+   little shorter and sits in the middle of the basket front (clear of the rim and of the bottom edge),
+   the same on the बिन्दु and the चंद्रबिन्दु basket (the earlier 1px nudge on ◌ँ is undone) */
+#stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label::before,
+#stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label:has(.sg-chb)::before{
+  width:1.24em !important; height:.78em !important; translate:-50% -50% !important; }
+#stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label .sg-sign{ scale:.92; }
+#stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label{ translate:0 calc(-50% - 3px) !important; }
+/* P3 hint 2: the right option lights in place (orange, no lift, no move) */
+.sf-opt.sf-hl{ border-color:#F2A100 !important; }
+.sf-opt.sf-hl .sf-optlbl{ color:#FF8A00 !important; }
+.fj-fish:nth-child(4){ --fj-fish-delay:495ms; --fj-fish-width:92px; }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=ef168c3b4773"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=ef168c3b4773"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=ef168c3b4773">
@@ -5979,7 +6047,6 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
    "vo_pt_practice": "assets/Audio/vo_pt_practice.ogg",
    "vo_pt_tutorial": "assets/Audio/vo_pt_tutorial.ogg",
    "vo_sc_h1": "assets/Audio/vo_sc_h1.ogg",
-   "vo_sc_h2": "assets/Audio/vo_sc_h2.ogg",
    "vo_sc_h3": "assets/Audio/vo_sc_h3.ogg",
    "vo_sc_prompt": "assets/Audio/vo_sc_prompt.ogg",
    "vo_shabash": "assets/Audio/vo_shabash.ogg",
@@ -6118,7 +6185,6 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
    "vo_p3_try_angoor": "अंगूर हो चुका था।",
    "vo_sc_prompt": "सही शब्द चुनकर वाक्य पूरे कीजिए।",
    "vo_sc_h1": "वाक्य पढ़िए और देखिए, खाली जगह में कौन-सा शब्द आएगा।",
-   "vo_sc_h2": "हर शब्द को खाली जगह में रखकर सुनिए।",
    "vo_sc_h3": "यह सही शब्द है, इस पर टैप कीजिए।",
    "vo_p3_correct": "अँधेरा हो चुका था।",
    "vo_p4_try_andhera": "आसमान में अँधेरा चमक रहा था।",
@@ -6564,6 +6630,7 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
    "data": {
     "target": "मंदिर",
     "matra": "ं",
+    "read_options": false,
     "hint2_cues": [
      {
       "word": "मंदिर",
@@ -6616,6 +6683,7 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
    "data": {
     "target": "साँप",
     "matra": "ँ",
+    "read_options": false,
     "hint2_cues": [
      {
       "word": "साँप",
@@ -6871,7 +6939,6 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
    "audio": {
     "prompt": "vo_sc_prompt",
     "hint1": "vo_sc_h1",
-    "hint2": "vo_sc_h2",
     "hint3": "vo_sc_h3"
    },
    "data": {
@@ -7676,7 +7743,7 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "c67cee442000";
+var __AUDIO_V = "479b761b1890";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
@@ -14257,7 +14324,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
     return { left:r.left - p, top:r.top - p, right:r.right + p, bottom:r.bottom + p };
   }
 
-  function finishSlide(slide, train, silent, signal, dropped){
+  function finishSlide(slide, train, silent, signal, dropped, onSaid){
     state.locked = true;
     if(typeof stopNudge === "function") stopNudge();
     /* [r138] on the drag pages every correct drop has already played the success sound, so the last
@@ -14274,7 +14341,8 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       latency_ms: Date.now() - state.slideStart
     });
     const unlock = ()=>{ setNavActive(true); $("navBtn").onclick = ()=> completeSlide(state.attempts === 0); };
-    if(silent) setTimeout(unlock, 900); else say(A(slide, "correct"), unlock);
+    const after = ()=>{ if(typeof onSaid === "function") onSaid(); unlock(); };
+    if(silent) setTimeout(after, 900); else say(A(slide, "correct"), after);
   }
 
   /* ================================================================ 1 · TRAIN_TAP */
@@ -14343,7 +14411,10 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       const tapWalk = ()=> hintHold((fin)=>{
         const cues = d.hint2_cues || [], src = A(slide, "hint2");
         const idxOf = (w)=> coachList.findIndex(c => c.word === w);
-        if(src && cues.length){
+        /* user 2026-12-04 «G1/G2 hint 2 mai pehle left, phir center, phir right»: the balloons are dealt in a
+           fresh order, so the recorded list would jump about - instead each balloon's own word clip is
+           said in screen order, its word lit while it is said */
+        if(src && cues.length && !(d.read_options === false)){
           const T = [];
           cues.forEach((cu, k)=> T.push(setTimeout(()=>{
             train.coaches.forEach((c, j)=> sayLit(wordOf(j), false));
@@ -14382,7 +14453,8 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
           if(!armed || hintBusy || state.locked || isPlaying) return;
           if(typeof sfxTap === "function") sfxTap();
           if(i === correctIdx){
-            const silent = state.attempts >= maxTries() - 1;
+            /* user 2026-12-04: on G1/G2 the right tap ALWAYS gets its «शाबाश! …» line, even after the hints */
+            const silent = d.read_options === false ? false : state.attempts >= maxTries() - 1;
             train.correct(i);
             /* Mark the matra in the word they just chose. The SME's correct-answer VO is
                «शाबाश! पुल शब्द में छोटी उ की मात्रा है» — this is that sentence made visible,
@@ -14390,8 +14462,15 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
             const w = train.coaches[i].body.querySelector(".tr-word");
             if(w && d.matra) matraHLSoon(w, d.matra, { glow:true, pulse:true });
             /* [HI03] «सही उत्तर वाला गुब्बारा उड़ जाएगा» - once the word has been seen lit */
-            setTimeout(()=>{ if(train.chrome && train.chrome.flyOne && train.coaches[i].el.isConnected) train.chrome.flyOne(i); }, 1500);
-            finishSlide(slide, train, silent, "train_tap_first_try");
+            /* [HI03] user 2026-12-04: on the right tap the OTHER balloons float up and away at once; the
+               right one stays until the correct-answer VO is over, then it flies too */
+            const ch = train.chrome;
+            if(ch && ch.coachEls) setTimeout(()=>{
+              if(typeof sfxFile === "function") sfxFile("sfx_balloon_up", null, 0.7);
+              ch.coachEls.forEach((c, j)=>{ if(j !== i && c.isConnected) c.classList.add("bl-fly"); });
+            }, 350);
+            finishSlide(slide, train, silent, "train_tap_first_try", false, ()=>{
+              if(ch && ch.flyOne && train.coaches[i].el.isConnected) ch.flyOne(i); });
           } else {
             /* [r20 / h2] WHICH CART GETS RETIRED, AND WHEN.
                r19 retired every cart tried so far, which on a three-cart screen left the answer
@@ -14423,7 +14502,16 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
          know what each option is». Each coach is lit while its word is spoken, left to right -
          no matra highlight, that stays rung 2's. Taps wait until the last word has been read
          (hintBusy), so a tap cannot land between two words and be talked over. */
-      const readOptions = (done)=> hintHold((fin)=> hintSeq(train.coaches.map((c, i)=> (next)=>{
+      /* [HI03] user 2026-12-04: G1/G2 - the question VO and the idle reminder do not read the options */
+      const readOptions = (slide.data && slide.data.read_options === false)
+        /* user 2026-12-04 «option waise hi aaye highlight hoke, but VO nahi»: each word still comes in and
+           lights in turn, left to right - just silently */
+        ? (done)=> hintHold((fin)=> hintSeq(train.coaches.map((c)=> (next)=>{
+            revealWord(c);
+            const _w = c.body.querySelector(".tr-word"); if(_w) _w.classList.add("hl-say");
+            setTimeout(()=>{ if(_w) _w.classList.remove("hl-say"); setTimeout(next, 200); }, 750);
+          }), fin), ()=>{ revealAll(); if(done) done(); })
+        : (done)=> hintHold((fin)=> hintSeq(train.coaches.map((c, i)=> (next)=>{
         const src = coachList[i];
         revealWord(c);                        /* [r131] the word arrives as it is read */
         if(!src || !src.audio){ next(); return; }
@@ -15142,7 +15230,16 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         $("navBtn").onclick = ()=> completeSlide(true);
         /* [HI03] «बोलने के लिए mic बटन आ जाएगा» - the child says the word, THEN आगे */
         if(d.mic){ const rw = p3.querySelector(".mb-rword");
-          hi03Mic(rw || p3, slide, d.mic_nudge_audio, ()=> setNavActive(true)); return; }
+          /* [HI03] user 2026-12-04: on the mic tap, सं → त → रा → संतरा light up one by one, no VO */
+          const micWalk = ()=>{ const on = ()=> CARD.slides[state.idx] === slide;
+            const parts = [rsyl].concat(rtail.querySelector(".mb-part") ? [...rtail.querySelectorAll(".mb-part")] : [rtail]);
+            const clr = ()=>{ parts.forEach(e => e.classList.remove("mb-say")); resEl.classList.remove("mb-sayall"); };
+            const STEP = 600;
+            parts.forEach((el, k)=> setTimeout(()=>{ if(!on()) return; clr(); el.classList.add("mb-say"); }, k*STEP));
+            setTimeout(()=>{ if(!on()) return; clr(); resEl.classList.add("mb-sayall"); }, parts.length*STEP);
+            setTimeout(()=>{ if(on()) clr(); }, 2950);
+          };
+          hi03Mic(rw || p3, slide, d.mic_nudge_audio, ()=> setNavActive(true), micWalk); return; }
         setNavActive(true);
       };
 
@@ -19596,7 +19693,7 @@ if(document.fonts && document.fonts.load){
      Same chip and the same behaviour as MEET_PAIR's: it pulses once the line has been said; a tap
      shows the level bars for 3 s (nothing is recorded); after 7 s of nothing the hand points at it
      and «इस बटन पर टैप कीजिए और बोलिए।» is said. `done` runs after the 3 s. */
-  function hi03Mic(anchor, slide, nudgeId, done){
+  function hi03Mic(anchor, slide, nudgeId, done, onTap){
     const live = ()=> CARD.slides[state.idx] === slide;
     const mic = document.createElement("button");
     mic.type = "button"; mic.className = "mx-mic hi03-mic mx-hide"; mic.disabled = true;
@@ -19618,6 +19715,7 @@ if(document.fonts && document.fonts.load){
       if(isPlaying && typeof stopAudio === "function") stopAudio();
       if(typeof sfxTap === "function") sfxTap();
       mic.classList.remove("mx-live"); mic.classList.add("mx-rec");
+      if(typeof onTap === "function") onTap();
       setTimeout(()=>{ mic.classList.remove("mx-rec"); mic.classList.add("mx-done"); mic.disabled = true;
         if(live()) done(); }, 3000);
     };
@@ -20249,30 +20347,38 @@ if(document.fonts && document.fonts.load){
       /* many fish leaping out of the water all round the rock, in waves, for about 2 s */
       const rockParty = pt =>{
         if(reduceMotion) return;
-        const waves = 6;
+        const waves = 2;   /* user 2026-12-04: only 5-6 fish in all, over the whole pond, away from the frog */
         for(let w = 0; w < waves; w++) setTimeout(()=>{
           if(!alive() || finished) return;
           const effect = document.createElement("div");
           effect.className = "fj-pond-reward fj-rock-party";
           effect.setAttribute("aria-hidden", "true");
-          const n = 5;
+          const n = 4;   /* user 2026-12-04: a couple more fish (8 in all) */
           effect.innerHTML = Array.from({length:n}, (_, i)=> '<span class="fj-fish">' +
             koiSprite(koi[(w * n + i) % koi.length]) + '</span>').join("");
           effect.querySelectorAll(".fj-fish").forEach((fish, i)=>{
             /* spread over the whole pond: one or two close to the rock, the rest anywhere in the water */
             const W = st.clientWidth, H = st.clientHeight;
             const ang = (w * 1.7 + i * 2.1) % (Math.PI * 2);
-            const near = i < 2;
+            const near = false;
             const x = near ? pt.x + Math.cos(ang) * (170 + Math.random() * 40) : W * (.08 + Math.random() * .84);
             const y = near ? pt.y + 20 + Math.sin(ang) * 80 : H * (.15 + Math.random() * .75);
-            fish.style.left = Math.max(50, Math.min(st.clientWidth - 50, x)) + "px";
-            fish.style.top = Math.max(60, Math.min(st.clientHeight - 40, y)) + "px";
-            fish.classList.toggle("fj-fish-left", Math.cos(ang) < 0);
+            /* keep each fish well clear of the frog / rock (re-roll a few times, then push it out) */
+            let fx = x, fy = y;
+            for(let g = 0; g < 12 && Math.hypot(fx - pt.x, fy - pt.y) < 300; g++){
+              fx = W * (.08 + Math.random() * .84); fy = H * (.15 + Math.random() * .75); }
+            if(Math.hypot(fx - pt.x, fy - pt.y) < 300) fx = pt.x + (fx < pt.x ? -320 : 320);
+            fish.style.left = Math.max(50, Math.min(st.clientWidth - 50, fx)) + "px";
+            fish.style.top = Math.max(60, Math.min(st.clientHeight - 40, fy)) + "px";
+            fish.classList.toggle("fj-fish-left", fx < pt.x);
           });
           world.prepend(effect);
-          hi03Sfx("sfx_fish_jump", w === 0 ? 0.8 : 0.5);
+          /* user 2026-12-04 «fish jab jump kare sfx daalo»: one splash per fish, as it leaves the water
+             (the leap delays are 90 / 225 / 360 ms, see .fj-fish:nth-child) */
+          [90, 225, 360, 495].slice(0, n).forEach((ms, i)=> setTimeout(()=>{
+            if(alive() && !finished) hi03Sfx("sfx_fish_jump", i === 0 ? 0.85 : 0.7); }, ms));
           setTimeout(()=> effect.remove(), 1500);
-        }, w * 380);
+        }, w * 650);
       };
       const ripple = (pt)=>{ const r = document.createElement("i"); r.className = "fj-ring";
         r.style.left = pt.x + "px"; r.style.top = (pt.y + 8) + "px"; world.appendChild(r); setTimeout(()=> r.remove(), 1200); };
@@ -20389,8 +20495,10 @@ if(document.fonts && document.fonts.load){
             sayWithGuide(clip(a.audio), ()=>{ pads[0].classList.remove("fj-say"); pads[1].classList.add("fj-say");
               sayWithGuide(clip(b.audio), ()=>{ pads[1].classList.remove("fj-say"); setReady(true); }); });
           } else {
+            /* [HI03] user 2026-12-04 «third wrong ke baad frog apne aap na kude»: the wrong leaf goes, the
+               right word is said, and the hand points at the right leaf - the child taps it */
             p.classList.add("fj-gone");
-            sayWithGuide(clip(turn.target.audio), ()=> later(()=> jumpOn(right, false), reduceMotion ? 100 : 380));
+            sayWithGuide(clip(turn.target.audio), ()=> later(()=>{ firstHand = true; setReady(true); }, 200));
           }
         });
       });
@@ -20508,7 +20616,8 @@ if(document.fonts && document.fonts.load){
           sayLine(k - 1, ()=> setTimeout(step, 250));
         })();
       };
-      const finishAll = ()=> readAll(()=>{
+      /* user 2026-12-04 «last mai pura na bole»: no read-back of the whole story - straight to the finish */
+      const finishAll = ()=> ((then)=>{ rows.forEach(r => r.classList.add("sf-allread")); then(); })(()=>{
         state.demoRunning = false;
         /* user 2026-12-03 «confetti se pehle sfx nahi aata, aur Swifty screen par aa jaata hai»: the
            celebration sound plays WITH the confetti, and the mascot does not jump in */
@@ -20537,15 +20646,27 @@ if(document.fonts && document.fonts.load){
           else finishAll();
         });
       };
+      /* [HI03] user 2026-12-04 «hint 2 mai pura sahi sentence ek baar bolo, jo word bola wo highlight ho»:
+         the right word sits in the blank for a moment, the correct sentence is said ONCE with its words
+         lighting in step, then the blank is empty again for the child to fill */
+      /* [HI03] user 2026-12-04 «hint 2: option upar na jaaye, bas neeche hi highlight ho»: the correct
+         sentence is said ONCE; its words light in the line as they are said, and when the missing word comes
+         the RIGHT OPTION lights where it is, down in the tray - the blank stays empty */
       const demo = (after)=>{
-        const bl = blankOf(cur), p = part();
-        /* [HI03] user 2026-12-04 «P3 mai 2nd hint par option bolo» (reference HI02H11_L03_S02 walk): each
-           option is read by its own name, left to right, and lights (orange, a touch bigger) while it is said */
-        hintSeq(liveOpts().map(b => (next)=>{
-          b.classList.add("sf-trying");
-          say(clip(b.dataset.audio), ()=>{
-            b.classList.remove("sf-trying"); setTimeout(next, 250); });
-        }), ()=>{ after(); });
+        const k = cur, r = rows[k], bl = blankOf(k), keep = bl.innerHTML, p = parts[k];
+        const right = liveOpts().find(x => x.dataset.word === p.answer);
+        bl.innerHTML = '<span class="sf-word" style="visibility:hidden">' + p.answer + "</span>";
+        r._units = null;
+        const U = unitsOf(r).map(u => u.closest(".sf-blank") ? right : u);
+        bl.innerHTML = keep; r._units = null;
+        const cues = p.word_cues_ms || [], src = clip(p.correct_audio), T = [];
+        const off = ()=>{ U.forEach(u => u && u.classList.remove("sf-wnow", "sf-hl")); };
+        r.classList.add("sf-reading");
+        if(src && cues.length === U.length)
+          cues.forEach((ms, j)=> T.push(setTimeout(()=>{ if(!alive()) return; off();
+            const u = U[j]; if(u) u.classList.add(u === right ? "sf-hl" : "sf-wnow"); }, Math.max(0, ms))));
+        const fin = ()=>{ T.forEach(clearTimeout); off(); r.classList.remove("sf-reading"); after(); };
+        if(src) say(src, fin); else setTimeout(fin, 600);
       };
       const miss = (b)=>{
         tries++; state.attempts = tries; fbWrong();
@@ -20557,7 +20678,7 @@ if(document.fonts && document.fonts.load){
           if(!alive()) return;
           if(t === 1){ say(A(slide, "hint1"), ()=>{ busy = false; }); }
           else if(t === 2){ state.scaffoldLevel = 2; state.hintUsed = true;
-            demo(()=> say(A(slide, "hint2"), ()=>{ busy = false; })); }
+            demo(()=>{ busy = false; }); }
           else {
             state.scaffoldLevel = 3; state.hintUsed = true;
             const right = liveOpts().find(x => x.dataset.word === part().answer);
