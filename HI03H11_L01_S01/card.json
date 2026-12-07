@@ -263,6 +263,8 @@
    "sfx_frog_ribbit3": "assets/Audio/sfx_frog_ribbit3.ogg",
    "sfx_fish_jump": "assets/Audio/sfx_fish_jump.ogg",
    "sfx_frog_drown": "assets/Audio/sfx_frog_drown.ogg",
+   "sfx_frog_win": "assets/Audio/sfx_frog_win.ogg",
+   "sfx_game_win": "assets/Audio/sfx_game_win.ogg",
    "sfx_patang_arrival": "assets/Audio/sfx_patang_arrival.ogg",
    "sfx_oont_arrival": "assets/Audio/sfx_oont_arrival.ogg",
    "sfx_whoosh": "assets/Audio/sfx_whoosh.ogg"
@@ -383,9 +385,9 @@
    "vo_name_kuaan": "कुआँ",
    "vo_name_pankh": "पंख",
    "vo_frog_prompt": "शब्द पढ़िए और मेंढक को सही पत्ते पर पहुँचाइए।",
-   "vo_frog_r1": "मेंढक को बिन्दु वाले शब्द के पत्ते पर पहुँचाइए।",
+   "vo_frog_r1": "मेंढक को बिन्दु वाले शब्दों के पत्तों पर पहुँचाइए।",
    "vo_frog_r1_again": "बिन्दु वाले शब्द के पत्ते पर टैप कीजिए।",
-   "vo_frog_r2": "मेंढक को चंद्रबिन्दु वाले शब्द के पत्ते पर पहुँचाइए।",
+   "vo_frog_r2": "मेंढक को चंद्रबिन्दु वाले शब्दों के पत्तों पर पहुँचाइए।",
    "vo_frog_r2_again": "चंद्रबिन्दु वाले शब्द के पत्ते पर टैप कीजिए।",
    "vo_cel_prompt": "बहुत बढ़िया, दोस्त! तुमने कमाल कर दिया!",
    "vo_matra_anu": "बिन्दु",
@@ -723,7 +725,9 @@
       "img": "obj_oont",
       "emoji": "🐫",
       "audio": "vo_name_oont",
-      "correct_audio": "vo_g0d_oont"
+      "correct_audio": "vo_g0d_oont",
+      "drop_ms": 5870,
+      "sign_ms": 1720
      },
      {
       "bin": "ं",
@@ -731,7 +735,9 @@
       "img": "obj_angoor",
       "emoji": "🍇",
       "audio": "vo_name_angoor",
-      "correct_audio": "vo_g0d_angoor"
+      "correct_audio": "vo_g0d_angoor",
+      "drop_ms": 4800,
+      "sign_ms": 1840
      }
     ]
    }
@@ -784,7 +790,9 @@
       "hint3_audio": "vo_g0_h3_chand"
      }
     ],
-    "single": true
+    "single": true,
+    "hint2_walk": true,
+    "full_is_wrong": true
    }
   },
   {
@@ -804,6 +812,8 @@
     "target": "मंदिर",
     "matra": "ं",
     "read_options": false,
+    "sign_ms": 2730,
+    "word_ms": 850,
     "hint2_cues": [
      {
       "word": "मंदिर",
@@ -857,6 +867,8 @@
     "target": "साँप",
     "matra": "ँ",
     "read_options": false,
+    "sign_ms": 2880,
+    "word_ms": 1030,
     "hint2_cues": [
      {
       "word": "साँप",
@@ -961,7 +973,8 @@
       "hint3_audio": "vo_g3_h3_anda"
      }
     ],
-    "single": false
+    "single": false,
+    "hint2_walk": true
    }
   },
   {
@@ -1029,7 +1042,8 @@
       "akshar": "काँ",
       "audio": "vo_ak_kaan"
      }
-    ]
+    ],
+    "auto_next_hold_ms": 3200
    }
   },
   {
@@ -1067,7 +1081,9 @@
       "audio": "vo_name_oont",
       "correct_audio": "vo_p2_ok_oont",
       "hint2_audio": "vo_name_oont",
-      "hint3_audio": "vo_g0d_oont"
+      "hint3_audio": "vo_g0d_oont",
+      "word_ms": 1060,
+      "sign_ms": 2330
      },
      {
       "bin": "ँ",
@@ -1077,7 +1093,9 @@
       "audio": "vo_name_chand",
       "correct_audio": "vo_p2_ok_chand",
       "hint2_audio": "vo_name_chand",
-      "hint3_audio": "vo_p2_h3_chand"
+      "hint3_audio": "vo_p2_h3_chand",
+      "word_ms": 1020,
+      "sign_ms": 2270
      },
      {
       "bin": "ं",
@@ -1087,7 +1105,9 @@
       "audio": "vo_name_santra",
       "correct_audio": "vo_p2_ok_santra",
       "hint2_audio": "vo_name_santra",
-      "hint3_audio": "vo_p2_h3_santra"
+      "hint3_audio": "vo_p2_h3_santra",
+      "word_ms": 946,
+      "sign_ms": 2340
      },
      {
       "bin": "ं",
@@ -1097,10 +1117,13 @@
       "audio": "vo_name_mandir",
       "correct_audio": "vo_p2_ok_mandir",
       "hint2_audio": "vo_name_mandir",
-      "hint3_audio": "vo_p2_h3_mandir"
+      "hint3_audio": "vo_p2_h3_mandir",
+      "word_ms": 984,
+      "sign_ms": 2333
      }
     ],
-    "single": false
+    "single": false,
+    "auto_next_hold_ms": 3200
    }
   },
   {
@@ -1225,6 +1248,7 @@
       }
      }
     ],
+    "auto_next_hold_ms": 3200,
     "scene_img": "scn_raat",
     "scene_emoji": "🌙"
    }
@@ -1306,7 +1330,7 @@
        }
       ],
       "intro": "vo_frog_r1",
-      "intro_text": "मेंढक को बिन्दु वाले शब्द के पत्ते पर पहुँचाइए।",
+      "intro_text": "मेंढक को बिन्दु वाले शब्दों के पत्तों पर पहुँचाइए।",
       "again": "vo_frog_r1_again"
      },
      {
@@ -1374,7 +1398,7 @@
        }
       ],
       "intro": "vo_frog_r2",
-      "intro_text": "मेंढक को चंद्रबिन्दु वाले शब्द के पत्ते पर पहुँचाइए।",
+      "intro_text": "मेंढक को चंद्रबिन्दु वाले शब्दों के पत्तों पर पहुँचाइए।",
       "again": "vo_frog_r2_again"
      }
     ]
