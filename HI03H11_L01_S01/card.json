@@ -37,7 +37,7 @@
   "practice": "अब आपकी बारी!"
  },
  "phase_distribution": {
-  "tutorial": 7,
+  "tutorial": 6,
   "guided": 5,
   "practice": 5
  },
@@ -449,40 +449,6 @@
       }
      }
     ],
-    "no_heading": true
-   }
-  },
-  {
-   "id": "T2D",
-   "phase": "tutorial",
-   "eis": "iconic",
-   "type": "PAIR_LISTEN",
-   "prompt_hi": "",
-   "audio": {
-    "tap": "vo_t2_tap"
-   },
-   "data": {
-    "cards": [
-     {
-      "word": "बंदर",
-      "matra": "ं",
-      "img": "obj_bandar",
-      "emoji": "🐒",
-      "audio": "vo_name_bandar",
-      "line": "vo_t2_bandar",
-      "glow_ms": 5550
-     },
-     {
-      "word": "चाँद",
-      "matra": "ँ",
-      "img": "obj_chand",
-      "emoji": "🌙",
-      "audio": "vo_name_chand",
-      "line": "vo_t2_chand",
-      "glow_ms": 5310
-     }
-    ],
-    "demo": true,
     "no_heading": true
    }
   },

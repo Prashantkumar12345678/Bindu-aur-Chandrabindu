@@ -1194,6 +1194,11 @@ body.tut-page{background:#FFFFFF;}
 .dev-nav-btn:hover{background:#3c5278;}
 .dev-nav-btn:active{transform:translateY(1px);}
 .dev-nav-sel{border:none;border-radius:8px;padding:4px 6px;font-size:12px;max-width:150px;background:#eef2f8;color:#12203c;cursor:pointer;}
+#dev169Mask{display:none;}
+body.dev-169 #dev169Mask{display:block;position:fixed;left:50%;top:50%;translate:-50% -50%;
+  width:calc(1333px * var(--scale,1));height:calc(750px * var(--scale,1));
+  box-shadow:0 0 0 200vmax #000;pointer-events:none;z-index:99998;}
+.dev-nav-btn.on{background:#FF8A00;}
 .dev-nav-lbl{color:#fff;font-size:13px;font-weight:700;min-width:78px;text-align:center;letter-spacing:.02em;}
 
 /* [figma-port 20a] animated speaker chip — both arcs at rest, cycle 0->1->2 while playing (ruling B4) */
@@ -4889,7 +4894,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=ef168c3b4773") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=daa91313f288") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4909,7 +4914,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=ef168c3b4773") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=daa91313f288") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5796,9 +5801,69 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
 /* the new arrow sits at the middle height of the letters */
 .mb-row.mb-v2 .mb-arrow .mb-arrowsvg{ translate:0 36px; }
 
+/* [HI03] user 2026-12-08 «blue box / title box / cover card 16:9 hi rahe, par screen responsive»: the stage is
+   always 16:9 (fit() no longer grows it); the window around it gets the same background as the slide, so no
+   empty side bars show on any device. Sky slides: the sky is drawn on the page, not on the 16:9 stage, so it
+   runs edge to edge without a seam. */
+body:has(#stage.bl-skybg){ background:#F2F7FA url("assets/Images/bg_sky.webp") center bottom / cover no-repeat !important; }
+#stage.bl-skybg{ background:transparent !important; }
+body:has(#stage.tut){ background:#FFFFFF !important; }
+/* [HI03] user 2026-12-08 «frog screen bhi 16:9»: the frog game is 16:9 too, like every other screen; the pond
+   picture is laid on the page behind it, so the window around the 16:9 game is still water edge to edge */
+body:not(.is-start,.is-end):has(#slideHost > .fj-stage) .stage-wrap{ width:calc(1333px * var(--scale,1)) !important; height:calc(750px * var(--scale,1)) !important; }
+body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage){ width:1333px !important; height:750px !important; }
+body:has(#slideHost > .fj-stage){ background:#5FC3E8 !important; }
+/* the game's own pond layers (picture + ripples) reach past the 16:9 edges to the window's edges, so there is
+   no seam: the game area itself stays 16:9 */
+body:has(#slideHost > .fj-stage) :is(#stage, .slide-stage, .fj-stage){ overflow:visible !important; }
+.fj-stage{ --fj-gx:calc((100vw / var(--scale,1) - 1333px) / 2); --fj-gy:calc((100dvh / var(--scale,1) - 750px) / 2); }
+.fj-stage .fj-bg{ inset:calc(-1 * var(--fj-gy) - 60px) calc(-1 * var(--fj-gx) - 107px) !important; }
+.fj-stage .fj-water{ inset:calc(-1 * var(--fj-gy)) calc(-1 * var(--fj-gx)) !important; }
+
+/* [HI03] user 2026-12-08 «G1 se P2 tak bg hata do»: G1, G2, G3, P1 and P2 lose the sky picture - plain light
+   page colour, the same as P3 (G0D and G0 keep the sky) */
+body:has(#stage.bl-skybg:is([data-slide="G1"],[data-slide="G2"],[data-slide="G3"],[data-slide="P1"],[data-slide="P2"])){ background:#F2F7FA !important; }
+/* ...and the sky's drifting clouds go with it */
+#stage:is([data-slide="G1"],[data-slide="G2"],[data-slide="G3"],[data-slide="P1"],[data-slide="P2"]) .bl-cloud{ display:none !important; }
+
+/* [HI03] user 2026-12-08 (G0) «pehle bina ped wali image thi, aur cloud animation hata do»: G0 goes back to the
+   hills picture (no big trees, no clouds) and its drifting clouds are off */
+body:has(#stage.bl-skybg[data-slide="G0"]){ background:#F2F7FA url("assets/Images/bg_hills.webp") center bottom / cover no-repeat !important; }
+#stage[data-slide="G0"] .bl-cloud{ display:none !important; }
+
+/* [HI03] user 2026-12-08 «andar ke boxes bhi 16:9 aur responsive»: every framed box inside the 16:9 screen is
+   itself exactly 16:9 (it scales with the screen, so it stays 16:9 on every device)
+   - T1, T3-T6 blue board: 1184 x 666 (was 1193 x 666), centred
+   - T2D blue board: 960 x 540 (was 1193 x 515), centred, the आगे button still below it
+   - cover card: 1138 x 640 (was 1220 x 640), centred */
+#stage.tut:not([data-slide="T2D"]) .tut-card{ flex:0 0 auto !important; width:1184px !important; height:666px !important;
+  align-self:center !important; margin:0 auto !important; }
+#stage[data-slide="T2D"] .slide-stage{ padding-top:58px !important; }
+#stage[data-slide="T2D"] .tut-card{ flex:0 0 auto !important; width:960px !important; height:540px !important;
+  align-self:center !important; margin:0 auto !important; }
+.hi03-cover .sg-card{ width:1138px !important; height:640px !important; }
+
+/* [HI03] user 2026-12-08 «4.png ko G1 mein daal do, bg mein only»: G1's page background is the user's meadow
+   picture (sky, two soft clouds, green hill) - nothing else on G1 changes */
+body:has(#stage.bl-skybg[data-slide="G1"]){ background:#8FE3F8 url("assets/Images/bg_g1_meadow.webp") center bottom / cover no-repeat !important; }
+/* [HI03] user 2026-12-08 «6.png ko G2»: G2's page background is the user's meadow picture (only the background) */
+body:has(#stage.bl-skybg[data-slide="G2"]){ background:#5CCBFA url("assets/Images/bg_g2_meadow.webp") center bottom / cover no-repeat !important; }
+
+/* [HI03] user 2026-12-08 (T2) «बंदर / चाँद par chinh aate hi word upar-neeche hota hai»: when the sign lights,
+   the word is rewrapped as an inline-block (.mh) and dropped ~6px onto the baseline. The word is now an
+   inline-block on the line's top from the start, so it sits in exactly the same place before and after */
+.pl-card .pl-word, .pl-card .pl-word.mh{ display:inline-block !important; vertical-align:top !important; }
+
+/* [HI03] user 2026-12-08 «G0D se P2 tak jo bg G2 mein hai wo sab mein daal do»: G0D, G0, G1, G2, G3, P1 and P2
+   all use G2's meadow picture (this replaces the hills on G0, 4.png on G1 and the plain colour on G3/P1/P2);
+   the drifting clouds are off on all of them, exactly like G2 */
+body:has(#stage.bl-skybg:is([data-slide="G0D"],[data-slide="G0"],[data-slide="G1"],[data-slide="G2"],[data-slide="G3"],[data-slide="P1"],[data-slide="P2"])){
+  background:#5CCBFA url("assets/Images/bg_g2_meadow.webp") center bottom / cover no-repeat !important; }
+#stage:is([data-slide="G0D"],[data-slide="G0"]) .bl-cloud{ display:none !important; }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=ef168c3b4773"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=ef168c3b4773"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=ef168c3b4773">
+<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=daa91313f288"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=daa91313f288"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=daa91313f288">
 <style id="bundleLetterGlow">
 /* Landing letter-strip glow. concept_strip returns before the engine adds show/hint-glow, so
    every such landing in the fleet misses it; raised as a dev ask. Base rule, not keyframes-only:
@@ -5991,7 +6056,7 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
   "practice": "अब आपकी बारी!"
  },
  "phase_distribution": {
-  "tutorial": 7,
+  "tutorial": 6,
   "guided": 5,
   "practice": 5
  },
@@ -6403,40 +6468,6 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
       }
      }
     ],
-    "no_heading": true
-   }
-  },
-  {
-   "id": "T2D",
-   "phase": "tutorial",
-   "eis": "iconic",
-   "type": "PAIR_LISTEN",
-   "prompt_hi": "",
-   "audio": {
-    "tap": "vo_t2_tap"
-   },
-   "data": {
-    "cards": [
-     {
-      "word": "बंदर",
-      "matra": "ं",
-      "img": "obj_bandar",
-      "emoji": "🐒",
-      "audio": "vo_name_bandar",
-      "line": "vo_t2_bandar",
-      "glow_ms": 5550
-     },
-     {
-      "word": "चाँद",
-      "matra": "ँ",
-      "img": "obj_chand",
-      "emoji": "🌙",
-      "audio": "vo_name_chand",
-      "line": "vo_t2_chand",
-      "glow_ms": 5310
-     }
-    ],
-    "demo": true,
     "no_heading": true
    }
   },
@@ -7504,7 +7535,9 @@ function fit(){
      mein»: the stage keeps its scale (nothing is cut, nothing is stretched) but GROWS in design px to the
      window's shape - wider on wide windows, taller on tall ones - so its own background reaches every edge
      and the content (laid out from the centre) stays in the middle. */
-  const W = Math.max(1333, Math.round(vw / s)), H = Math.max(750, Math.round(vh / s));
+  /* [HI03] user 2026-12-08 «blue box aur title box 16:9 hi ho, screen responsive»: the stage (every box on it)
+     stays 1333x750 = 16:9; only the page background fills the rest of the window (see hi03_styles.css) */
+  const W = 1333, H = 750;
   document.documentElement.style.setProperty("--stage-w", W + "px");
   document.documentElement.style.setProperty("--stage-h", H + "px");
   _fitSkyHole();
@@ -7905,7 +7938,7 @@ var __AUDIO_V = "1e55607b6d00";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "ef168c3b4773";
+var __IMG_V = "daa91313f288";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -23903,7 +23936,16 @@ function buildDevNav(){
   land.onclick = ()=>{ const sg = $("startGate"); if(sg){ sg.classList.remove("hidden"); document.body.classList.add("is-start"); } };
   first.onclick = ()=> go(0); prev.onclick = ()=> go(cur() - 1); next.onclick = ()=> go(cur() + 1); last.onclick = ()=> go(CARD.slides.length - 1);
   sel.onchange = ()=> go(parseInt(sel.value, 10));
-  bar.append(land, first, prev, sel, lbl, next, last);
+  /* [HI03] user 2026-12-08 «dev mode mein 16:9 screen chhod kar baaki black, laga bhi sakun aur hata bhi sakun»:
+     the «16:9» button blacks out everything outside the 16:9 stage; click again to remove. Remembered across
+     reloads. Dev only - children never see the bar or the mask. */
+  const mask = mk("16:9", "black out everything outside the 16:9 screen (click again to remove)");
+  const mv = document.createElement("div"); mv.id = "dev169Mask"; document.body.appendChild(mv);
+  const setMask = (on)=>{ document.body.classList.toggle("dev-169", on); mask.classList.toggle("on", on);
+    try{ localStorage.setItem("dev169", on ? "1" : "0"); }catch(e){} };
+  mask.onclick = ()=> setMask(!document.body.classList.contains("dev-169"));
+  try{ if(localStorage.getItem("dev169") === "1") setMask(true); }catch(e){}
+  bar.append(land, first, prev, sel, lbl, next, last, mask);
   document.body.appendChild(bar);
   setInterval(sync, 300); sync();
 }
