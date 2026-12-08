@@ -5785,6 +5785,17 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
   text-shadow:1.5px 0 0 #3A2410, -1.5px 0 0 #3A2410, 0 1.5px 0 #3A2410, 0 -1.5px 0 #3A2410,
               1px 1px 0 #3A2410, -1px 1px 0 #3A2410, 1px -1px 0 #3A2410, -1px -1px 0 #3A2410, 0 3px 6px rgba(0,0,0,.3) !important; }
 
+/* [HI03] user 2026-12-08 «arrow size aur color dekho» (T1 jaisa): T3/T5 use T1's arrow - 120x70, light blue */
+.mb-arrow .mb-arrowsvg{ display:block; width:120px; height:70px; overflow:visible; }
+.mb-arrow .mb-arrowsvg path{ fill:none; stroke:#8EC1F0; stroke-width:14; stroke-linecap:round; stroke-linejoin:round; }
+.mb-v2 .mb-arrow{ font-size:0 !important; display:flex; align-items:center; }
+
+/* [HI03] user 2026-12-08 (G3/P2, two words in one balloon): the second word's ◌ँ touched the first word -
+   a little more room between the two lines */
+#stage .bl-coach .coach-face.multi:has(.tr-card.snapped + .tr-card.snapped) .tr-card.snapped + .tr-card.snapped{ margin-top:14px !important; }
+/* the new arrow sits at the middle height of the letters */
+.mb-row.mb-v2 .mb-arrow .mb-arrowsvg{ translate:0 36px; }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=ef168c3b4773"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=ef168c3b4773"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=ef168c3b4773">
@@ -15355,7 +15366,9 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       row.appendChild(p1);
 
       const a1 = document.createElement("div");
-      a1.className = "mb-arrow mb-panel mb-hidden"; a1.textContent = "\u2192";
+      /* [HI03] user 2026-12-08: the same arrow as T1 (big, light blue), not the → glyph */
+      a1.className = "mb-arrow mb-panel mb-hidden";
+      a1.innerHTML = '<svg class="mb-arrowsvg" viewBox="0 0 120 70" aria-hidden="true"><path d="M8 35 H92" /><path d="M70 10 L104 35 L70 60" /></svg>';
       row.appendChild(a1);
 
       const resWord = d.result_word || "", sylGiven = d.syllable || "";
