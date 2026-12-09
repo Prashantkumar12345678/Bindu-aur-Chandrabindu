@@ -60,7 +60,7 @@
   W0.addEventListener("pageshow", function(){ if(!document.hidden) resume(); });
 })();
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><!-- [24a N9] pinch-zoom lock: a child two-finger-zooms the game off-centre in any real browser without it -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><!-- [24a N9] pinch-zoom lock: a child two-finger-zooms the game off-centre in any real browser without it -->
 <title>SwiftPAL · MTKGA02_L02_S02 · क्रम में लगाओ</title>
 <!-- OFFLINE BUILD — factory.py replaces the marker below with a <style>@font-face…</style>.
      Baloo 2 (Devanagari) is ALSO embedded in the inlined style.css below; by CSS order the
@@ -1195,7 +1195,7 @@ body.tut-page{background:#FFFFFF;}
 .dev-nav-btn:active{transform:translateY(1px);}
 .dev-nav-sel{border:none;border-radius:8px;padding:4px 6px;font-size:12px;max-width:150px;background:#eef2f8;color:#12203c;cursor:pointer;}
 #dev169Mask{display:none;}
-body.dev-169 #dev169Mask{display:block;position:fixed;left:50%;top:50%;translate:-50% -50%;
+body.dev-169 #dev169Mask{display:block;position:fixed;left:calc(50% + var(--safe-dx,0px));top:calc(50% + var(--safe-dy,0px));translate:-50% -50%;
   width:calc(1333px * var(--scale,1));height:calc(750px * var(--scale,1));
   box-shadow:0 0 0 200vmax #000;pointer-events:none;z-index:99998;}
 .dev-nav-btn.on{background:#FF8A00;}
@@ -5861,6 +5861,23 @@ body:has(#stage.bl-skybg:is([data-slide="G0D"],[data-slide="G0"],[data-slide="G1
   background:#5CCBFA url("assets/Images/bg_g2_meadow.webp") center bottom / cover no-repeat !important; }
 #stage:is([data-slide="G0D"],[data-slide="G0"]) .bl-cloud{ display:none !important; }
 
+/* [HI03] user 2026-12-08 «notch se bachna»: the 16:9 stage sits in the middle of the SAFE AREA (fit() sets
+   --safe-dx / --safe-dy: 0 on a desktop or a phone without a notch) */
+.stage-wrap{ position:relative; left:var(--safe-dx,0px) !important; top:var(--safe-dy,0px) !important; }
+
+/* [HI03] QA 2026-12-08 #2: T1's signs are not buttons for the child - no tap, no hand cursor */
+.si-card.si-still{ pointer-events:none !important; cursor:default !important; }
+
+/* [HI03] QA 2026-12-08 #1 #3 #6: Play (cover), आगे and the mic are grey and cannot be pressed while a voice line plays */
+body.hi03-vo #sgBtn.lt-play-shown,
+body.hi03-vo #navBtn.active{ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; animation:none !important; }
+/* user 2026-12-08 «jab bolta hai is button par tap karke... tab mic grey kyon rehta hai»: the mic is NOT greyed -
+   it keeps its colour and its pulse (the line is pointing the child at it); it only ignores a press until the line ends */
+body.hi03-vo .mx-mic.mx-live{ pointer-events:none !important; }
+/* #16 #18: P3's options and the frog's leaves cannot be chosen while a voice line plays (no visual change) */
+body.hi03-vo .sf-opt,
+body.hi03-vo .fj-pad{ pointer-events:none !important; }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=daa91313f288"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=daa91313f288"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=daa91313f288">
@@ -7524,13 +7541,29 @@ const CARD = JSON.parse(document.getElementById('cardData').textContent);
 const $ = id => document.getElementById(id);
 
 /* ---------- 1. SCALE THE 1333x750 STAGE ---------- */
+let _safeProbe = null;
+function _safeArea(){
+  if(!_safeProbe){ _safeProbe = document.createElement("div"); _safeProbe.setAttribute("aria-hidden", "true");
+    _safeProbe.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;" +
+      "padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)";
+    (document.body || document.documentElement).appendChild(_safeProbe); }
+  const cs = getComputedStyle(_safeProbe);
+  return { t: parseFloat(cs.paddingTop) || 0, r: parseFloat(cs.paddingRight) || 0, b: parseFloat(cs.paddingBottom) || 0, l: parseFloat(cs.paddingLeft) || 0 };
+}
 function fit(){
   const vw = (window.visualViewport ? window.visualViewport.width  : document.documentElement.clientWidth)  || window.innerWidth;
   const vh = (window.visualViewport ? window.visualViewport.height : document.documentElement.clientHeight) || window.innerHeight;
   // contain-fit, scaling UP to fill the screen (no 1× cap, no margin) so a 16:9
   // viewport is covered edge-to-edge. Any leftover bars on non-16:9 are blue, not white.
-  const s = Math.min(vw/1333, vh/750);
+  /* [HI03] user 2026-12-08 «notch se bachna»: on a phone with a notch / camera cut-out / home bar the page still
+     fills the whole screen (viewport-fit=cover, so the background runs under them), but the 16:9 stage is fitted
+     inside the SAFE AREA and centred in it - no button ever sits under the notch or the home bar. On a desktop
+     or a phone without one the safe area is the whole window, so nothing changes there. */
+  const sa = _safeArea(), aw = Math.max(1, vw - sa.l - sa.r), ah = Math.max(1, vh - sa.t - sa.b);
+  const s = Math.min(aw/1333, ah/750);
   document.documentElement.style.setProperty("--scale", s);
+  document.documentElement.style.setProperty("--safe-dx", (sa.l - sa.r) / 2 + "px");
+  document.documentElement.style.setProperty("--safe-dy", (sa.t - sa.b) / 2 + "px");
   /* [HI03] user 2026-12-07 «responsive chahiye - kisi bhi device par side mein khaali jagah na aaye, poori file
      mein»: the stage keeps its scale (nothing is cut, nothing is stretched) but GROWS in design px to the
      window's shape - wider on wide windows, taller on tall ones - so its own background reaches every edge
@@ -7570,6 +7603,45 @@ function _fitSkyHole(){
   sky.style.setProperty("--sg-hole-x", (r.left - bleed) + "px");
   sky.style.setProperty("--sg-hole-y", (r.top  - bleed) + "px");
 }
+/* [HI03] user 2026-12-08 «phone seedha pakadne par ghumaiye card, aur tab tak awaaz ruk jaaye»: while the
+   turn-your-phone card is up (phone/tablet held upright) every sound waits - the voice/SFX audio context is
+   suspended and the background music pauses - and goes on from the same place once the phone is turned back.
+   On Android a tap on the card goes full screen in landscape, which turns the screen by itself. */
+(function(){
+  let held = false, bgmWas = false;
+  const mq = window.matchMedia ? matchMedia("(orientation:portrait) and (pointer:coarse)") : null;
+  const sync = ()=>{
+    const on = !!(mq && mq.matches);
+    document.documentElement.classList.toggle("ask-rotate", on);
+    if(on === held) return; held = on;
+    try{
+      const c = (typeof _voiceContext === "function") ? _voiceContext() : null;
+      const bgm = (typeof BGM !== "undefined" && BGM && BGM.el) ? BGM.el : null;
+      if(on){ if(c && c.state === "running") c.suspend().catch(()=>{});
+        if(typeof currentAudio !== "undefined" && currentAudio && !currentAudio.paused) currentAudio.pause();
+        bgmWas = !!(bgm && !bgm.paused); if(bgmWas) bgm.pause(); }
+      else { if(c && c.state === "suspended") c.resume().catch(()=>{});
+        if(typeof currentAudio !== "undefined" && currentAudio && currentAudio.paused && !currentAudio.ended && currentAudio.currentTime > 0) currentAudio.play().catch(()=>{});
+        if(bgmWas && bgm) bgm.play().catch(()=>{}); bgmWas = false; }
+    }catch(e){}
+  };
+  if(mq){ if(mq.addEventListener) mq.addEventListener("change", sync); else if(mq.addListener) mq.addListener(sync); }
+  window.addEventListener("resize", sync); sync();
+  const rg = document.getElementById("rotGate");
+  if(rg) rg.addEventListener("click", ()=>{ if(window._goFullscreen) window._goFullscreen(); });
+})();
+/* [HI03] QA 2026-12-08 #1 #3 #6 #16 #18: while a voice line is playing (and for 1.2 s after it, which bridges the
+   gaps inside a sequence) body.hi03-vo is on: the Play and आगे buttons and the mic turn grey and cannot be pressed,
+   and the P3 options / the frog's leaves cannot be chosen (see hi03_styles.css) */
+(function(){
+  let lastOn = 0;
+  setInterval(()=>{
+    const now = performance.now(), on = (typeof isPlaying !== "undefined" && isPlaying);
+    if(on) lastOn = now;
+    const busy = on || (lastOn && now - lastOn < 1200);   // 1.2 s bridges the pause between a line and the mic nudge
+    if(document.body && document.body.classList.contains("hi03-vo") !== !!busy) document.body.classList.toggle("hi03-vo", !!busy);
+  }, 60);
+})();
 window.addEventListener("resize", fit);
 window.addEventListener("load", fit);
 if(window.visualViewport) window.visualViewport.addEventListener("resize", fit);
@@ -7833,6 +7905,7 @@ function _voiceContext(){
    so vo-lock never lifts. */
 function _resumeVoiceAudio(){
   const c=_voiceContext();
+  if(document.documentElement.classList.contains("ask-rotate")) return c;   // [HI03] phone upright: sound waits for the turn
   if(c && c.state==="suspended") try{ const p=c.resume(); if(p&&p.catch)p.catch(()=>{}); }catch(e){}
   return c;
 }
@@ -8195,7 +8268,12 @@ function autoAdvances(idx){
      after completing page 1 automatically start page 2") - the same hidden-button path the test pages use */
   const _s = CARD.slides[idx];
   if(_s && _s.data && _s.data.auto_next && idx < CARD.slides.length - 1) return true;
-  return idx >= AUTO_ADVANCE_FROM && idx < CARD.slides.length - 1;
+  /* [HI03] QA 2026-12-08 #7 «mic ke baad speaker dabane par screen aage chali jaati hai»: the cut-off was a fixed
+     slide NUMBER (5), meant as "from the guided screens on". Removing T2D moved T6 onto number 5, so T6 left by
+     itself after its mic (it looked like the speaker did it). Every tutorial screen now waits for आगे; the
+     self-moving starts at the first non-tutorial screen, wherever it sits in the deck. */
+  const _firstOwn = CARD.slides.findIndex(sl => sl && sl.phase !== "tutorial");
+  return idx >= (_firstOwn >= 0 ? _firstOwn : AUTO_ADVANCE_FROM) && idx < CARD.slides.length - 1;
 }
 function setNavActive(on){
   const btn = $("navBtn");
@@ -20187,11 +20265,9 @@ if(document.fonts && document.fonts.load){
             el.classList.remove("si-now"); showAll(el); setTimeout(()=> teach(i + 1), 700); });
         });
       };
-      /* after the lesson: tap a sign - its name is said and the dot bounces */
-      cards.forEach((el, i)=>{ el.onclick = ()=>{
-        if(!done || !alive()) return;
-        el.classList.remove("si-tap"); void el.offsetWidth; el.classList.add("si-tap");
-        if(typeof sfxTap === "function") sfxTap(); say(clip(signs[i].name_audio), ()=>{}); }; });
+      /* [HI03] QA 2026-12-08 #2 «T1 mein bindu / chandrabindu par click karne par awaaz aati hai»: the signs are
+         only shown on T1 - a tap on them does nothing (no sound, no bounce) */
+      cards.forEach(el =>{ el.onclick = null; el.tabIndex = -1; el.classList.add("si-still"); });
       state.replayAudio = ()=> sayAll(signs.map(g => clip(g.audio)).filter(Boolean), ()=>{});
       setTimeout(()=> teach(0), 700);
       setTimeout(()=>{ if(CARD.slides[state.idx] === slide) finish(); }, 45000);
@@ -20231,7 +20307,7 @@ if(document.fonts && document.fonts.load){
         const c = (d.cards || [])[i], el = cards[i];
         if(!c){ say(A(slide, "tap"), ()=>{ if(!alive()) return; open = true; state.demoRunning = false;
                   cards.forEach(x => x.classList.add("pl-live"));
-                  state.replayAudio = ()=> say(A(slide, "tap"), ()=>{}); }); return; }
+                  state.replayAudio = ()=> say(A(slide, "tap"), ()=>{}); armIdle(); }); return; }
         el.classList.remove("mb-seq-hidden"); el.classList.add("mb-in"); sfxPopSoft();
         const w = el.querySelector(".pl-word"), sg = w;
         const t = setTimeout(()=>{ if(!alive()) return;
@@ -20240,15 +20316,28 @@ if(document.fonts && document.fonts.load){
           matraHLSoon(w, c.matra, { glow:true });
           setTimeout(()=> teach(i + 1), 450); });
       };
+      /* [HI03] QA 2026-12-08 #5 «T2 par idle VO nahi hai»: if the child does not tap a card for 10 s, the studio line
+         «दोनों शब्दों को छूकर सुनिए।» is said again and the hand points at the next card not yet heard; it repeats
+         every 10 s of quiet until both cards have been heard */
+      let idleT = 0;
+      const armIdle = ()=>{ clearTimeout(idleT); if(done || d.demo) return;
+        idleT = setTimeout(()=>{
+          if(!alive() || done || !open) return;
+          if(isPlaying || document.body.classList.contains("hi03-vo")){ armIdle(); return; }
+          const nxt = cards.find((x, k)=> !heard.has(k)) || cards[0];
+          if(typeof pointNudgeAt === "function") pointNudgeAt(nxt);
+          say(A(slide, "tap"), ()=>{ if(typeof stopNudge === "function") stopNudge(); armIdle(); });
+        }, 10000); };
       cards.forEach((el, i)=>{
         el.onclick = ()=>{
           if(!open || !alive()) return;
+          clearTimeout(idleT); if(typeof stopNudge === "function") stopNudge();
           const c = d.cards[i];
           cards.forEach(x => x.classList.remove("pl-now", "pl-pop")); el.classList.add("pl-now");
           void el.offsetWidth; el.classList.add("pl-pop"); hi03Spark(el, 8, 150);
           if(typeof sfxTap === "function") sfxTap();
           say(clip(c.audio), ()=>{ el.classList.remove("pl-now");
-            heard.add(i); if(heard.size >= cards.length) finish(); });
+            heard.add(i); if(heard.size >= cards.length) finish(); else armIdle(); });
         };
       });
       /* [HI03] T2D (user 2026-12-02): watch-only demo of T2 in the first T1-style boxes - each card comes in and
@@ -20864,6 +20953,8 @@ if(document.fonts && document.fonts.load){
       };
       pads.forEach(p => p.onclick = ()=>{
         if(!alive() || busy || !turn || p.classList.contains("fj-gone") || !p.classList.contains("fj-in")) return;
+        /* [HI03] QA 2026-12-08 #18 «game ke VO announcement ke time options tappable hain»: no leaf while a line plays */
+        if((typeof isPlaying !== "undefined" && isPlaying) || document.body.classList.contains("hi03-vo")) return;
         if(firstHand){ firstHand = false; if(typeof stopNudge === "function") stopNudge();
           const nh = document.getElementById("nudgeHand"); if(nh) nh.classList.remove("show", "hint-glow", "fj-first-hand"); }
         guideSpeech++;
@@ -23856,12 +23947,24 @@ function boot(){
     ["navBtn", "endBtn"].forEach(id => { const b = $(id); if(!b) return;
       b.addEventListener("click", ()=>{ if(!b.disabled) playSfx(U.next); }, true); });
   })();
+  /* [HI03] user 2026-12-08 «phone par Play dabate hi full screen»: only a phone/tablet BROWSER - never a desktop,
+     never inside an embedding page (iframe) or the SwiftPAL app's WebView, which run the screen themselves */
+  window._mayFullscreen = ()=>{ try{
+    const bridge = window.SwiftPAL && window.SwiftPAL._platform;
+    return !!(window.matchMedia && matchMedia("(pointer:coarse)").matches) && !document.fullscreenElement && !document.webkitFullscreenElement
+      && window.self === window.top && !(bridge && bridge !== "web") && !/; wv\)/.test(navigator.userAgent);
+  }catch(e){ return false; } };
+  window._goFullscreen = ()=>{ try{ if(!_mayFullscreen()) return;
+    const de = document.documentElement, fs = de.requestFullscreen || de.webkitRequestFullscreen; if(!fs) return;
+    const lock = ()=>{ try{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(()=>{}); }catch(e){} };
+    const pr = fs.call(de, { navigationUI: "hide" }); if(pr && pr.then) pr.then(lock, ()=>{}); else lock();
+  }catch(e){} };
   $("sgBtn").onclick = async()=>{
     /* [r117] on a phone or tablet the lesson goes fullscreen and holds landscape, where the browser
        allows it (Android Chrome does; iOS Safari does not - there the turn-your-phone card does the job).
        Only inside this tap, the one gesture a browser accepts it from; a refusal changes nothing. */
     try{
-      if(window.matchMedia && matchMedia("(pointer:coarse)").matches && !document.fullscreenElement){
+      if(_mayFullscreen()){
         const de = document.documentElement, fs = de.requestFullscreen || de.webkitRequestFullscreen;
         const lock = ()=>{ try{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(()=>{}); }catch(e){} };
         const pr = fs ? fs.call(de) : null;
