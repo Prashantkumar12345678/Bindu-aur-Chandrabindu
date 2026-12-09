@@ -5873,8 +5873,10 @@ body:has(#stage.bl-skybg:is([data-slide="G0D"],[data-slide="G0"],[data-slide="G1
 .si-card.si-still{ pointer-events:none !important; cursor:default !important; }
 
 /* [HI03] QA 2026-12-08 #1 #3 #6: Play (cover), आगे and the mic are grey and cannot be pressed while a voice line plays */
-body.hi03-vo #sgBtn.lt-play-shown,
-body.hi03-vo #navBtn.active{ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; animation:none !important; }
+body.hi03-vo:not(.is-start) #sgBtn.lt-play-shown,
+body.hi03-vo #navBtn.active.hi03-seen{ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; animation:none !important; }
+/* user 2026-12-09: before it has ever been shown, आगे waits HIDDEN (not grey) until the voice line is over */
+body.hi03-vo #navBtn.active:not(.hi03-seen){ visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
 /* user 2026-12-08 «jab bolta hai is button par tap karke... tab mic grey kyon rehta hai»: the mic is NOT greyed -
    it keeps its colour and its pulse (the line is pointing the child at it); it only ignores a press until the line ends */
 body.hi03-vo .mx-mic.mx-live{ pointer-events:none !important; }
@@ -5912,6 +5914,20 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
 .bl-coach .tr-word.wd-pop{ animation:wdPop .55s cubic-bezier(.3,1.6,.5,1); }
 @keyframes wdPop{ 0%{ scale:1; } 35%{ scale:1.28; } 100%{ scale:1; } }
 @media (prefers-reduced-motion:reduce){ .bl-coach .tr-word.wd-pop{ animation:none; } }
+
+/* [HI03] user 2026-12-09 «repo (MT03A01_L01_S05) jaisa box aur title box, same size, responsive waisa hi; blue box size bhi»:
+   measured in that build on its 1333x750 stage - the teach card AND the cover card both sit 52 px in from every edge,
+   1229 x 646; the cover card has an 8 px white rim, radius 40. The title band was already identical (77,46 1215x84). */
+#stage.tut:not([data-slide="T2D"]) .tut-card{ width:1229px !important; height:646px !important; }
+.hi03-cover .sg-card{ width:1229px !important; height:646px !important; border-radius:40px !important;
+  box-shadow:inset 0 0 0 8px #fff, 0 18px 40px rgba(0,47,118,.25) !important; }
+/* the card's host is a column on T1 and a row on T2-T6, so "centred" gave 44 / 54 - pinned to the reference's 52 everywhere */
+#stage.tut:not([data-slide="T2D"]) .tut-card{ align-self:flex-start !important; margin:8px auto auto !important; }
+
+/* [HI03] user 2026-12-09 «landing page pe play button jab aata hai to gray aata hai»: the cover's Play button only
+   appears once the greeting has ended (it is hidden while it plays), so the 1.2 s after-VO grey of QA #1 made it
+   arrive grey for a beat. On the cover it now arrives in full colour and tappable at once. */
+/* (handled above: the grey rule no longer applies on the cover) */
 
 /* == TRAIN STYLES :: END == */
 </style>
@@ -6732,7 +6748,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
    "phase": "guided",
    "eis": "iconic",
    "type": "TRAIN_SORT",
-   "prompt_hi": "देखिए, शब्दों को सही चिह्न वाले गुब्बारे में कैसे डालते हैं।",
+   "prompt_hi": "शब्दों को सही चिह्न वाले गुब्बारे में कैसे डालते हैं।",
    "audio": {
     "prompt": "vo_g0d_prompt",
     "outro": "vo_g0d_end"
@@ -6779,7 +6795,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
      }
     ],
     "balloon_colors": [
-     0,
+     4,
      9
     ]
    }
@@ -6836,7 +6852,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
     "hint2_walk": true,
     "full_is_wrong": true,
     "balloon_colors": [
-     0,
+     4,
      9
     ]
    }
@@ -7022,7 +7038,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
     "single": false,
     "hint2_walk": true,
     "balloon_colors": [
-     0,
+     4,
      9
     ]
    }
@@ -7176,7 +7192,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
     "single": false,
     "auto_next_hold_ms": 3200,
     "balloon_colors": [
-     0,
+     4,
      9
     ]
    }
@@ -7693,6 +7709,12 @@ function _fitSkyHole(){
     if(on) lastOn = now;
     const busy = on || (lastOn && now - lastOn < 1200);   // 1.2 s bridges the pause between a line and the mic nudge
     if(document.body && document.body.classList.contains("hi03-vo") !== !!busy) document.body.classList.toggle("hi03-vo", !!busy);
+    /* [HI03] user 2026-12-09 «baki screen mai pehle next button aata hai gray, VO khatam hone se pehle»: आगे is marked
+       once it has been shown in colour (no voice line on); until then a line keeps it hidden, not grey. A new page
+       starts it unmarked again (the button is made inactive on every mount). */
+    const nb = document.getElementById("navBtn");
+    if(nb){ if(!nb.classList.contains("active")) nb.classList.remove("hi03-seen");
+            else if(!busy) nb.classList.add("hi03-seen"); }
   }, 60);
 })();
 window.addEventListener("resize", fit);
@@ -20391,7 +20413,14 @@ if(document.fonts && document.fonts.load){
       /* [HI03] QA 2026-12-08 #2 «T1 mein bindu / chandrabindu par click karne par awaaz aati hai»: the signs are
          only shown on T1 - a tap on them does nothing (no sound, no bounce) */
       cards.forEach(el =>{ el.onclick = null; el.tabIndex = -1; el.classList.add("si-still"); });
-      state.replayAudio = ()=> sayAll(signs.map(g => clip(g.audio)).filter(Boolean), ()=>{});
+      /* [HI03] user 2026-12-09 «T1 jab speaker button pai tap hota hai wapas se animation start ho»: the speaker
+         replays the whole screen - the page is mounted again, so the names, arrows, boxes and signs come in
+         again with their lines. user 2026-12-09 «speaker par tap karne par T1 mein next button hat hi jaaye»: आगे goes
+         away with the replay and comes back when the screen has been shown again, as the first time. */
+      state.replayAudio = ()=>{
+        if(typeof mountSlide !== "function"){ sayAll(signs.map(g => clip(g.audio)).filter(Boolean), ()=>{}); return; }
+        mountSlide(state.idx);
+      };
       setTimeout(()=> teach(0), 700);
       setTimeout(()=>{ if(CARD.slides[state.idx] === slide) finish(); }, 45000);
     }

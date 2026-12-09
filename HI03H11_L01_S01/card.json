@@ -661,7 +661,7 @@
    "phase": "guided",
    "eis": "iconic",
    "type": "TRAIN_SORT",
-   "prompt_hi": "देखिए, शब्दों को सही चिह्न वाले गुब्बारे में कैसे डालते हैं।",
+   "prompt_hi": "शब्दों को सही चिह्न वाले गुब्बारे में कैसे डालते हैं।",
    "audio": {
     "prompt": "vo_g0d_prompt",
     "outro": "vo_g0d_end"
@@ -708,7 +708,7 @@
      }
     ],
     "balloon_colors": [
-     0,
+     4,
      9
     ]
    }
@@ -765,7 +765,7 @@
     "hint2_walk": true,
     "full_is_wrong": true,
     "balloon_colors": [
-     0,
+     4,
      9
     ]
    }
@@ -951,7 +951,7 @@
     "single": false,
     "hint2_walk": true,
     "balloon_colors": [
-     0,
+     4,
      9
     ]
    }
@@ -1105,7 +1105,7 @@
     "single": false,
     "auto_next_hold_ms": 3200,
     "balloon_colors": [
-     0,
+     4,
      9
     ]
    }
