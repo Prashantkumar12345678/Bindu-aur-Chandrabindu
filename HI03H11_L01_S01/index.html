@@ -87,7 +87,7 @@
   --font-hi:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif;
   --band-top:46px; --band-left:76.5px; --band-w:1214.59px; --band-h:84px;   /* r4/F6 DS header spec */
   --band-pad-l:131px;   /* [r35] back to the right by 4% of the pill (48.6px), 82 -> 131. 82 was the clamp that just cleared the mascot's disc (ends x=149) by 12px - "too close to the circle". The text now starts at x=210, 61px clear of her. */ --band-pad-r:150px; --band-radius:999px; --band-border:3px;
-  --band-font:30px;
+  --band-font:36px;   /* [HI03] user 2026-12-09 «36» (was 30px, then 34px) */
   --sw-hdr-left:16.5px; --sw-hdr-top:12px; --sw-hdr-w:132px;   /* r4/F6 DS: 132px circular avatar on the pill's left end */
   --chip-size:66px;   /* [30j] 70px -> 66px, "a little slim" (Yasir). 66px is the value his own
                         Strilling/Pulling AND Ekvachan reference builds both ship. */ --chip-left:100px; --chip-top:84px;        /* r4/F6 DS: 70px chip at the avatar's bottom-right SHOULDER (pill right stays clean) */
@@ -4894,7 +4894,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=daa91313f288") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=161e9cd15aae") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4914,7 +4914,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=daa91313f288") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=161e9cd15aae") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5065,7 +5065,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
   top:calc(var(--tc-h,250px) * .35 - .5em); height:1em; display:flex; align-items:center; justify-content:center; }
 .bl-coach .coach-label:not(:has(img, .cl-emoji)).cl-pop{ animation:blSignPop2 420ms cubic-bezier(.34,1.5,.6,1) both; }
 @keyframes blSignPop2{ from{ opacity:0; scale:.2; } to{ opacity:1; scale:1; } }
-.stage.tut .nav-btn{ bottom:72px !important; }   /* user: «button ko thoda neeche karo» (was 128) */
+.stage.tut .nav-btn{ bottom:87px !important; }   /* user: «button ko thoda neeche karo» (was 128, then 72); user 2026-12-09 «next button thoda upar» -> 87 */
 .bl-body.bl-wait .bl-svg > :not(.bl-panelrect){ visibility:hidden; }
 
 /* play button: richer colour - the svg's white gloss washed the gold out */
@@ -5206,7 +5206,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 /* [HI03] T3/T5 (user 2026-12-02): the single letter on the left (स / आ) a little bigger */
 .mb-v2 .mb-p1 .mb-word{ font-size:190px !important; height:230px !important; }
 
-/* [HI03] STORY_FILL - P3 «रात का समय», the whole story on one screen, no picture */
+/* P3 · «रात का समय» sentence completion */
 .sf-stage{ display:flex; flex-direction:column; align-items:center; gap:46px; width:100%; margin:auto 0; }
 .sf-lines{ display:flex; flex-direction:column; gap:22px; background:#fff; border:5px solid #CFE0F7; border-radius:30px;
   padding:30px 56px; box-shadow:0 10px 24px rgba(11,61,140,.10); }
@@ -5604,13 +5604,17 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
 
 /* [HI03] user 2026-12-04 «text halka sa bada, box chhota»: the one-line instruction leaf hugs its text -
    a touch bigger type, the leaf only as long and tall as the line needs */
-.fj-instruction-leaf{ width:max-content !important; max-width:min(70%, 900px); min-height:96px !important;
-  padding:12px 90px 12px 64px !important; }
-.fj-instruction-leaf p{ font-size:34px !important; white-space:nowrap; }
+/* user 2026-12-09 «game mai 36 hi krna instruction, uska design bhi bada chota»: text 34 -> 36px and the leaf
+   scaled by the same 36/34 (height, padding, max width) so it keeps its look */
+.fj-instruction-leaf{ width:max-content !important; max-width:min(74%, 953px); min-height:102px !important;
+  padding:13px 95px 13px 68px !important; }
+.fj-instruction-leaf p{ font-size:36px !important; white-space:nowrap; }
 
 /* [mic-big] bigger mic chip on T3/T5 (MATRA_BUILD) and T4/T6 (MEET_PAIR) — ~30% larger, same centre */
-#stage .hi03-mic.mx-mic{ width:112px; height:109px; margin:-53px 0 0 26px; }
-#stage .mx-v2 .mx-wordrow .mx-mic{ width:114px; height:112px; margin:-44px 0 0 26px; }
+/* QA 2026-12-09 «speaker button should be center aligned with the word, thoda upar hai»: measured on the
+   word's ink (shirorekha to base) vs the mic disc - T4/T6 mic sat 11.5-14.5px high, T3/T5 2px high */
+#stage .hi03-mic.mx-mic{ width:112px; height:109px; margin:-51px 0 0 26px; }
+#stage .mx-v2 .mx-wordrow .mx-mic{ width:114px; height:112px; margin:-31px 0 0 26px; }
 
 /* [HI03] user 2026-12-04: the balloon glow was cut flat by the top edge of the slide - no glow on the
    balloon art at all (demo pulse keeps only its gentle scale), and a correct balloon no longer rises,
@@ -5878,9 +5882,40 @@ body.hi03-vo .mx-mic.mx-live{ pointer-events:none !important; }
 body.hi03-vo .sf-opt,
 body.hi03-vo .fj-pad{ pointer-events:none !important; }
 
+/* [HI03] user 2026-12-09 «balloon ka fire tabhi chale jab neeche se upar jaaye; sahi karne par centre se
+   upar jaaye tab bhi; jab ruk jaaye to na aaye». The burner (painted glow + drawn flame) is OFF while a
+   balloon is parked, and fades in only while it is rising: entry from below, the final lift-off, a right
+   balloon flying away, and the right balloon's small lift on a correct answer (its 1 s burn). A card
+   landing (bump) is not a rise, so no fire there. */
+.bl-body .bl-glow{ filter:opacity(0); transition:filter .3s ease; }
+.bl-flame{ opacity:0 !important; transition:opacity .3s ease; }
+.bl-rail.tr-entering .bl-body .bl-glow,
+.bl-rail.tr-leaving .bl-body .bl-glow,
+.bl-coach.bl-fly .bl-body .bl-glow,
+.bl-coach.is-correct.bl-burn .bl-body .bl-glow{ filter:opacity(1); }
+.bl-rail.tr-entering .bl-flame,
+.bl-rail.tr-leaving .bl-flame,
+.bl-coach.bl-fly .bl-flame,
+.bl-coach.is-correct.bl-burn .bl-flame{ opacity:1 !important; }
+
+/* [HI03] user 2026-12-09 «ek ke neeche dusra patta»: the faded leaf under a word leaf leaves quickly once the
+   word leaf is in (it fades in slowly as before) - the bobbing word leaf no longer shows a second leaf's edge */
+.fj-lookahead:not(.fj-la-in){ transition-duration:.15s !important; }
+.fj-lookahead[data-wait]{ opacity:0 !important; }
+
+/* [HI03] user 2026-12-09 (T1 screenshot with lines drawn) «upar wala box line tak touch hona chahiye, baaki ko thoda
+   upar, next ko sahi position pe - jahan jahan next button aata hai»: on every teach screen (T1-T6, the only screens
+   with आगे) the content block moves up 42px so its top box meets the line, and the next button sits 15px higher */
+#stage.tut .tut-content{ translate:0 -42px; }
+
+/* [HI03] QA 2026-12-09: G1/G2 hint 2 - each word POPS as it is read (no orange) */
+.bl-coach .tr-word.wd-pop{ animation:wdPop .55s cubic-bezier(.3,1.6,.5,1); }
+@keyframes wdPop{ 0%{ scale:1; } 35%{ scale:1.28; } 100%{ scale:1; } }
+@media (prefers-reduced-motion:reduce){ .bl-coach .tr-word.wd-pop{ animation:none; } }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=daa91313f288"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=daa91313f288"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=daa91313f288">
+<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=161e9cd15aae"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=161e9cd15aae"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=161e9cd15aae">
 <style id="bundleLetterGlow">
 /* Landing letter-strip glow. concept_strip returns before the engine adds show/hint-glow, so
    every such landing in the fleet misses it; raised as a dev ask. Base rule, not keyframes-only:
@@ -6145,7 +6180,8 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
   "obj_daant": "🦷",
   "obj_maa": "👩‍👦",
   "obj_kuaan": "🪣",
-  "scn_raat": "🌙"
+  "scn_raat": "🌙",
+  "scn_raat_simple": "🌙"
  },
  "assets": {
   "audio": {
@@ -6312,7 +6348,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
    "vo_name_bandar": "बंदर",
    "vo_t2_chand": "यह शब्द देखिए — चाँद। चाँद शब्द में च के ऊपर चंद्रबिन्दु लगा है।",
    "vo_name_chand": "चाँद",
-   "vo_t2_tap": "दोनों शब्दों को छूकर सुनिए।",
+   "vo_t2_tap": "दोनों शब्दों को सुनने के लिए उन पर टैप कीजिए।",
    "vo_t3_base": "यह अक्षर देखिए, स।",
    "vo_t3_onset": "स पर बिन्दु लगने से बना सं।",
    "vo_t3_result": "सं, त, रा — इस तरह शब्द बना संतरा।",
@@ -6450,7 +6486,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
    "obj_paanch": "assets/Images/obj_paanch.webp",
    "obj_patang": "assets/Images/obj_patang.webp",
    "obj_santra": "assets/Images/obj_santra.webp",
-   "scn_raat": "assets/Images/scn_raat.webp"
+   "scn_raat_simple": "assets/Images/scn_raat_simple.webp"
   },
   "audio_ext": "ogg",
   "img_ext": "webp"
@@ -6741,6 +6777,10 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
       "drop_ms": 4800,
       "sign_ms": 1840
      }
+    ],
+    "balloon_colors": [
+     0,
+     9
     ]
    }
   },
@@ -6794,7 +6834,11 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
     ],
     "single": true,
     "hint2_walk": true,
-    "full_is_wrong": true
+    "full_is_wrong": true,
+    "balloon_colors": [
+     0,
+     9
+    ]
    }
   },
   {
@@ -6976,7 +7020,11 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
      }
     ],
     "single": false,
-    "hint2_walk": true
+    "hint2_walk": true,
+    "balloon_colors": [
+     0,
+     9
+    ]
    }
   },
   {
@@ -7045,6 +7093,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
       "audio": "vo_ak_kaan"
      }
     ],
+    "demo_hand": true,
     "auto_next_hold_ms": 3200
    }
   },
@@ -7125,7 +7174,11 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
      }
     ],
     "single": false,
-    "auto_next_hold_ms": 3200
+    "auto_next_hold_ms": 3200,
+    "balloon_colors": [
+     0,
+     9
+    ]
    }
   },
   {
@@ -7251,7 +7304,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
      }
     ],
     "auto_next_hold_ms": 3200,
-    "scene_img": "scn_raat",
+    "scene_img": "scn_raat_simple",
     "scene_emoji": "🌙"
    }
   },
@@ -8007,11 +8060,11 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "1e55607b6d00";
+var __AUDIO_V = "e4da038a5abc";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "daa91313f288";
+var __IMG_V = "161e9cd15aae";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -8529,13 +8582,21 @@ function pointNudgeAt(el, earned){
      guided because two failed attempts paid for it. Round 3 gets no hand by ANY route. */
   const _ph = (CARD.slides[state.idx] || {}).phase;
   if(!(earned ? HAND_PHASES : IDLE_HAND_PHASES).has(_ph)) return;
+  /* [HI03] user 2026-12-09 «ya handnudge wahaa ku aaraha hai» (hand at the window's top-left on T3): a target that is
+     no longer on the page, or has no box (hidden / still 0-size), measures as 0,0 and the hand lands in the corner.
+     Such a target gets no hand at all. */
+  const _nr = el.isConnected && el.getBoundingClientRect();
+  if(!_nr || (_nr.width < 2 && _nr.height < 2)) return;
   const nh = $("nudgeHand");
   /* Placement is computed TWICE: now, and once more on the next frame. Measuring text rects only helps
      if the text has stopped moving, and a teach slide places the hand while its card is still animating
      in — GENDER_INTRO T3 measured 0% coverage on the first sample and 17% on the next, as .cat-word
      settled underneath an already-positioned hand. One rAF re-place costs nothing and makes the
      measurement match what the child actually sees. */
-  requestAnimationFrame(()=>{ if(nh.classList.contains("show")) _placeNudge(el, nh); });
+  requestAnimationFrame(()=>{ if(!nh.classList.contains("show")) return;
+    const r2 = el.isConnected && el.getBoundingClientRect();
+    if(!r2 || (r2.width < 2 && r2.height < 2)){ nh.classList.remove("show","hint-glow"); return; }
+    _placeNudge(el, nh); });
   _placeNudge(el, nh);
   nh.classList.add("show","hint-glow");
 }
@@ -14684,7 +14745,12 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
          rung 2 plays the hint line «मंदिर, मूँछ, काँच।» and lights each balloon's WORD (orange, a touch bigger -
          never the balloon, never a glow) on the moment it is said; no measured cues -> each word's own clip */
       const wordOf = (i)=> train.coaches[i] && train.coaches[i].body.querySelector(".tr-word");
-      const sayLit = (el, on)=>{ if(el) el.classList.toggle("hl-say", !!on); };
+      /* [HI03] QA 2026-12-09 «orange highlight is not required, wo visibility kam kar raha hai words ki - simply read
+         karte hue, har word ko ek ek karke pop kar do»: the word being said no longer turns orange; it just pops
+         once (a quick grow-and-settle) in its own colour. The orange on the sign after a right answer is unchanged. */
+      const sayLit = (el, on)=>{ if(!el) return;
+        el.classList.remove("hl-say");
+        if(on){ el.classList.remove("wd-pop"); void el.offsetWidth; el.classList.add("wd-pop"); } };
       const tapWalk = ()=> hintHold((fin)=>{
         const cues = d.hint2_cues || [], src = A(slide, "hint2");
         const idxOf = (w)=> coachList.findIndex(c => c.word === w);
@@ -14797,7 +14863,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         const src = coachList[i];
         revealWord(c);
         if(!src || !src.audio){ next(); return; }
-        const _w = c.body.querySelector(".tr-word"); if(_w) _w.classList.add("hl-say");
+        const _w = c.body.querySelector(".tr-word"); if(_w){ _w.classList.remove("wd-pop"); void _w.offsetWidth; _w.classList.add("wd-pop"); }   /* QA 2026-12-09: pop, no orange */
         say(clip(src.audio), ()=> setTimeout(()=>{ if(_w) _w.classList.remove("hl-say"); next(); }, 220));
       }), fin), ()=>{ revealAll(); if(done) done(); });
       const readOptions = (slide.data && slide.data.read_options === false)
@@ -14805,14 +14871,14 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
            lights in turn, left to right - just silently */
         ? (done)=> hintHold((fin)=> hintSeq(train.coaches.map((c)=> (next)=>{
             revealWord(c);
-            const _w = c.body.querySelector(".tr-word"); if(_w) _w.classList.add("hl-say");
+            const _w = c.body.querySelector(".tr-word"); if(_w){ _w.classList.remove("wd-pop"); void _w.offsetWidth; _w.classList.add("wd-pop"); }   /* QA 2026-12-09: pop, no orange */
             setTimeout(()=>{ if(_w) _w.classList.remove("hl-say"); setTimeout(next, 200); }, 750);
           }), fin), ()=>{ revealAll(); if(done) done(); })
         : (done)=> hintHold((fin)=> hintSeq(train.coaches.map((c, i)=> (next)=>{
         const src = coachList[i];
         revealWord(c);                        /* [r131] the word arrives as it is read */
         if(!src || !src.audio){ next(); return; }
-        const _w = c.body.querySelector(".tr-word"); if(_w) _w.classList.add("hl-say");   /* [HI03] the word, not the balloon */
+        const _w = c.body.querySelector(".tr-word"); if(_w){ _w.classList.remove("wd-pop"); void _w.offsetWidth; _w.classList.add("wd-pop"); }   /* QA 2026-12-09: pop, no orange */   /* [HI03] the word, not the balloon */
         say(clip(src.audio), ()=> setTimeout(()=>{ if(_w) _w.classList.remove("hl-say"); next(); }, 220));
       }), fin), ()=>{ revealAll(); if(done) done(); });
       /* [S03 QA pages 8-10] after the 3rd wrong attempt the other coaches are locked and only the answer
@@ -16873,11 +16939,68 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       wbCards.forEach(t => t.classList.add("tr-seq-hidden"));
       const wbShowAll = ()=> wbCards.forEach(t => t.classList.remove("tr-seq-hidden"));
       const wbLive = ()=> CARD.slides[state.idx] === slide;
+      /* [HI03] user 2026-12-09 «P1 mai hand nudge ke through, jo bhi first mai aaya, usko dikha do kaise drag karna
+         hai» (data.demo_hand): once the letter cards are all in, the hand shows the move ONCE - it presses on the
+         letter that fills the first balloon and carries a faint copy of it up into that balloon's blank, on a
+         loop, until the child picks up any card. Drawn here directly: round 3 has no engine hand by rule, and
+         this is a how-to-drag demonstration the user asked for, not a hint. The loop is kept on
+         state._handTravel so stopNudge (slide change, any hint) also ends it. */
+      let wbGhost = null;
+      const wbDemoStop = ()=>{
+        if(state._handTravel){ try{ state._handTravel.cancel(); }catch(e){} state._handTravel = null; }
+        if(wbGhost){ wbGhost.remove(); wbGhost = null; }
+        const nh = document.getElementById("nudgeHand");
+        if(nh) nh.classList.remove("show", "hint-glow");
+      };
+      const wbDemoStart = ()=>{
+        if(!d.demo_hand || !wbLive() || done > 0 || state._wbDemoSeen === slide) return;
+        const k0 = firstEmpty(); if(k0 < 0) return;
+        const sl = d.slots[k0];
+        const from = wbCards.find(t => !t.classList.contains("snapped") && t.dataset.akshar + sl.tail === sl.word);
+        const bl = train.coaches[k0].body.querySelector(".wb-blank");
+        const nh = document.getElementById("nudgeHand"), ss = document.querySelector(".slide-stage");
+        if(!from || !bl || !nh || !ss || typeof nh.animate !== "function") return;
+        const fr = from.getBoundingClientRect(), br = bl.getBoundingClientRect();
+        if(fr.width < 2 || br.width < 2) return;
+        state._wbDemoSeen = slide;
+        const sw = ss.getBoundingClientRect();
+        const sc = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1;
+        /* the fingertip (top-centre of the hand picture) on the centre of each */
+        const tip = r => ({ left: (r.left - sw.left)/sc + r.width/sc/2 - 46, top: (r.top - sw.top)/sc + r.height/sc/2 - 6 });
+        const a = tip(fr), b = tip(br);
+        const dx = (br.left + br.width/2 - fr.left - fr.width/2)/sc, dy = (br.top + br.height/2 - fr.top - fr.height/2)/sc;
+        /* the faint copy of the card that rides along with the hand */
+        wbGhost = from.cloneNode(true);
+        wbGhost.classList.remove("tr-seq-hidden", "hl-say", "hl-answer");
+        wbGhost.classList.add("wb-ghost"); wbGhost.removeAttribute("data-akshar"); wbGhost.setAttribute("aria-hidden", "true");
+        Object.assign(wbGhost.style, { position:"absolute", left:from.offsetLeft + "px", top:from.offsetTop + "px",
+          width:from.offsetWidth + "px", height:from.offsetHeight + "px", margin:"0", pointerEvents:"none", zIndex:"5" });
+        from.parentElement.appendChild(wbGhost);
+        const T = 2600;
+        state._handTravel = nh.animate([
+          { left:a.left + "px", top:a.top + "px", transform:"scale(1)", offset:0 },
+          { left:a.left + "px", top:a.top + "px", transform:"scale(.86)", offset:.16 },
+          { left:b.left + "px", top:b.top + "px", transform:"scale(.86)", offset:.66 },
+          { left:b.left + "px", top:b.top + "px", transform:"scale(1)", offset:.76 },
+          { left:b.left + "px", top:b.top + "px", transform:"scale(1)", offset:1 } ],
+          { duration:T, iterations:Infinity, easing:"ease-in-out" });
+        wbGhost.animate([
+          { transform:"translate(0,0) scale(1)", opacity:0, offset:0 },
+          { transform:"translate(0,0) scale(1.04)", opacity:.75, offset:.16 },
+          { transform:"translate(" + dx + "px," + dy + "px) scale(.92)", opacity:.75, offset:.66 },
+          { transform:"translate(" + dx + "px," + dy + "px) scale(.92)", opacity:0, offset:.86 },
+          { transform:"translate(" + dx + "px," + dy + "px) scale(.92)", opacity:0, offset:1 } ],
+          { duration:T, iterations:Infinity, easing:"ease-in-out" });
+        nh.style.left = a.left + "px"; nh.style.top = a.top + "px";
+        nh.classList.add("show", "hint-glow");
+        /* the first card the child picks up ends it */
+        tray.addEventListener("pointerdown", wbDemoStop, { capture:true, once:true });
+      };
       train.whenParked(()=> say(A(slide, "prompt"), ()=>{
         let k = 0;
         (function step(){
           if(!wbLive()) return;
-          if(k >= wbCards.length) return;
+          if(k >= wbCards.length){ setTimeout(()=>{ if(wbLive()) wbDemoStart(); }, 350); return; }
           wbCards[k++].classList.remove("tr-seq-hidden");
           if(typeof sfxPopSoft === "function") sfxPopSoft();
           setTimeout(step, 450);
@@ -20141,7 +20264,7 @@ if(document.fonts && document.fonts.load){
     anchor.appendChild(mic);
     let idleT = 0, over = false;
     const arm = ()=>{ clearTimeout(idleT); idleT = setTimeout(remind, 13000); };
-    const remind = ()=>{ if(over || !live()) return;
+    const remind = ()=>{ if(over || !live() || !mic.isConnected) return;
       if(typeof pointNudgeAt === "function") pointNudgeAt(mic);
       sayOpt(clip(nudgeId), ()=>{ if(!over && live()) arm(); }); };
     requestAnimationFrame(()=>{
@@ -20637,6 +20760,20 @@ if(document.fonts && document.fonts.load){
       const _stg = {};
       const staggerFor = n => (_stg[n] != null ? _stg[n]
         : (_stg[n] = (3 + Math.random() * 3.5) * (Math.random() < .5 ? 1 : -1)));
+      /* does a faded leaf sit under any of these leaves? (a few px of touching edges are fine) */
+      const underALeaf = (preview, leaves)=>{
+        const a = preview.getBoundingClientRect();
+        return leaves.some(l =>{ const b = l.getBoundingClientRect();
+          return Math.min(a.right, b.right) - Math.max(a.left, b.left) > 14 &&
+                 Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 10; });
+      };
+      /* the faded leaves that waited come in once the leaf above them has gone (the frog's leaf stays: one
+         still under it waits for the camera to move on, when the new word leaves take its place) */
+      const showWaiting = (keep)=> lookahead.forEach(preview =>{
+        if(!preview.dataset.wait || preview.hidden) return;
+        if(keep && underALeaf(preview, [keep])) return;
+        delete preview.dataset.wait; preview.classList.add("fj-la-in");
+      });
       const showTurn = ()=>{
         if(!alive() || finished) return;
         if(ri >= rounds.length){ end(); return; }
@@ -20663,13 +20800,21 @@ if(document.fonts && document.fonts.load){
            leaves move up to show the turn after this one */
         /* the faded leaves stay put UNDER the word leaves until those are fully in (no empty beat),
            then fade away there and reappear further up for the turn after */
-        later(()=> lookahead.forEach(preview => preview.classList.remove("fj-la-in")), reduceMotion ? 0 : 700);
+        /* user 2026-12-09 «kabhi kabhi ek ke neeche dusra patta aa raha hai»: (a) the word leaves bob (fjFloat) and the
+           still faded leaf under them peeked out - it now goes as soon as the word leaf is fully in (CSS: a quick
+           fade-out); (b) a faded leaf for the turn after that would land UNDER a leaf still on screen waits,
+           hidden, until that leaf has gone (showWaiting, called from next()) */
+        later(()=> lookahead.forEach(preview => preview.classList.remove("fj-la-in")), reduceMotion ? 0 : 460);
         later(()=>{
           lookahead.forEach((preview, i)=>{
             preview.hidden = roundEnd;
             setPoint(preview, upcoming[i], upcoming[2] + (i === 0 ? sNext : -sNext) - (perchY - landY));
           });
-          requestAnimationFrame(()=> lookahead.forEach(preview => preview.classList.add("fj-la-in")));
+          requestAnimationFrame(()=> lookahead.forEach(preview => {
+            if(preview.hidden) return;
+            if(underALeaf(preview, pads.filter(x => x.classList.contains("fj-in")))){ preview.dataset.wait = "1"; return; }
+            delete preview.dataset.wait; preview.classList.add("fj-la-in");
+          }));
         }, reduceMotion ? 0 : 1250);
         pads.forEach((p, i)=>{
           const w = sides[i];
@@ -20777,6 +20922,7 @@ if(document.fonts && document.fonts.load){
         prog.setAttribute("aria-valuenow", done);
         hi03Sfx("sfx_pop", 0.6);
         pads.filter(p => p !== platform).forEach(p => p.classList.remove("fj-in"));
+        later(()=> showWaiting(platform), reduceMotion ? 0 : 260);
         if(ti < R().turns.length){
           follow(landed, platform, platform.querySelector(".fj-word").textContent);
           return;
@@ -20907,7 +21053,11 @@ if(document.fonts && document.fonts.load){
               fbCorrect();
               if(typeof setSwMood === "function") setSwMood("celebrate");
               /* user 2026-12-07 «game mein ek ke baad शाबाश aata hai, doosre par nahi»: every right jump */
-              sayOpt(A(slide, "ok"), ()=> later(()=> next(p, landed), 210));
+              /* user 2026-12-09 «jab sahi shabd pe jump kare frog toh us correct word ka vo aana chahiye»: the right
+                 word is said first, then «शाबाश» */
+              const word = turn && turn.target ? clip(turn.target.audio) : null;
+              sayOpt(word, ()=>{ if(!alive() || finished) return;
+                sayOpt(A(slide, "ok"), ()=> later(()=> next(p, landed), 210)); });
             } else later(()=> next(p, landed), 370);
           };
         });
@@ -21006,12 +21156,8 @@ if(document.fonts && document.fonts.load){
   };
 
   /* ================================================================ STORY_FILL · P3 «रात का समय»
-     user 2026-12-02: «p3 p4 p5 p6 ek hi complete story hai, usme image nahi chahiye, wo sab ek screen
-     ka content hai». ONE screen, the whole story on it, no picture. The four sentences are stacked;
-     the one being worked on is lit, the ones still to come are faded, the finished ones keep their
-     word in orange. One shared word tray below: drag a word into the lit blank (a tap only reads the
-     word, as on the old sentence screens). Wrong → the card shakes and springs back, then the same
-     three-rung ladder per sentence: hint1 · try every word in the blank (hint2) · lock + hand (hint3).
+     Four sentences stay visible, with upcoming lines faded and one active blank at a time.
+     The shared word tray supports tapping or dragging. Wrong answers use the hint ladder.
      data: { options:[{word,audio}], parts:[{pre, post, answer, correct_audio, tries:{word: clip}}] } */
   SlideModules.STORY_FILL = {
     mount(host, slide){
