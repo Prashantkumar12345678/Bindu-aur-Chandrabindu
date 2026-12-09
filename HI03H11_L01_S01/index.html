@@ -4894,7 +4894,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=161e9cd15aae") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=5ecf61c6a978") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4914,7 +4914,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=161e9cd15aae") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=5ecf61c6a978") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5874,9 +5874,11 @@ body:has(#stage.bl-skybg:is([data-slide="G0D"],[data-slide="G0"],[data-slide="G1
 
 /* [HI03] QA 2026-12-08 #1 #3 #6: Play (cover), आगे and the mic are grey and cannot be pressed while a voice line plays */
 body.hi03-vo:not(.is-start) #sgBtn.lt-play-shown,
-body.hi03-vo #navBtn.active.hi03-seen{ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; animation:none !important; }
+body.hi03-vo:not(.hi03-navnudge) #navBtn.active.hi03-seen{ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; animation:none !important; }
 /* user 2026-12-09: before it has ever been shown, आगे waits HIDDEN (not grey) until the voice line is over */
 body.hi03-vo #navBtn.active:not(.hi03-seen){ visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
+/* user 2026-12-09: while the idle line «इस बटन पर टैप कीजिए।» plays, आगे stays in colour AND can be pressed */
+body.hi03-navnudge #navBtn.active{ pointer-events:auto !important; }
 /* user 2026-12-08 «jab bolta hai is button par tap karke... tab mic grey kyon rehta hai»: the mic is NOT greyed -
    it keeps its colour and its pulse (the line is pointing the child at it); it only ignores a press until the line ends */
 body.hi03-vo .mx-mic.mx-live{ pointer-events:none !important; }
@@ -5914,6 +5916,10 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
 .bl-coach .tr-word.wd-pop{ animation:wdPop .55s cubic-bezier(.3,1.6,.5,1); }
 @keyframes wdPop{ 0%{ scale:1; } 35%{ scale:1.28; } 100%{ scale:1; } }
 @media (prefers-reduced-motion:reduce){ .bl-coach .tr-word.wd-pop{ animation:none; } }
+/* [HI03] user 2026-12-09: every rung-2 read pops the word / card (G0-G3, P1, P2, frog game); only the sign is orange */
+:is(.tr-card, .wb-tail, .fj-word, .tr-word).wd-pop{ animation:wdPop .55s cubic-bezier(.3,1.6,.5,1); }
+.fj-pad.fj-say .fj-word{ color:#163f2e !important; scale:1 !important; }
+@media (prefers-reduced-motion:reduce){ :is(.tr-card, .wb-tail, .fj-word, .tr-word).wd-pop{ animation:none; } }
 
 /* [HI03] user 2026-12-09 «repo (MT03A01_L01_S05) jaisa box aur title box, same size, responsive waisa hi; blue box size bhi»:
    measured in that build on its 1333x750 stage - the teach card AND the cover card both sit 52 px in from every edge,
@@ -5929,9 +5935,63 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
    arrive grey for a beat. On the cover it now arrives in full colour and tappable at once. */
 /* (handled above: the grey rule no longer applies on the cover) */
 
+/* [HI03] user 2026-12-09 «itna upar kaise ho gaya, isko neeche karo» (T4 screenshot - the kite touching the card's top
+   border): T4/T6's picture sits high, so the general 42px lift took it past the card's inner edge. These two go 60px
+   lower than the others (net +18px): the kite / camel clears the top edge, the word still ends above आगे. */
+#stage.tut:is([data-slide="T4"],[data-slide="T6"]) .tut-content{ translate:0 18px; }
+
+/* [HI03] user 2026-12-09 G0D intro: «yeh hai bindu wala gubbara» - the balloon named gives a soft bounce and glow */
+.bl-coach.bl-intro{ animation:blIntro 1.1s ease-in-out 2; filter:drop-shadow(0 0 18px rgba(255,214,90,.95)); }
+@keyframes blIntro{ 0%,100%{ translate:0 0; } 40%{ translate:0 -14px; } }
+/* the basket sign pops (grow, then settle a little bigger) - on the intro and whenever a demo line names it */
+#stage .bl-coach .coach-label.sg-pop .sg-sign{ animation:sgPop .7s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes sgPop{ 0%{ scale:.92; } 40%{ scale:1.55; } 100%{ scale:1.2; } }
+@media (prefers-reduced-motion:reduce){ .bl-coach.bl-intro, #stage .bl-coach .coach-label.sg-pop .sg-sign{ animation:none; } }
+/* QA «bada karna»: on G0D the basket plate and its sign are bigger */
+#stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label{ font-size:calc(var(--tc-h,290px) * .2) !important; }   /* user 2026-12-09 «size difference dikho»: one plate size on EVERY sign basket (G0D, G0, G3, P2 …) */
+
+/* [HI03] user 2026-12-09 P3 «white box itna hi rahe, but ek sentence hi aaye»: the box keeps its full size, but a
+   line that has not been reached yet is not shown - each sentence comes in when its turn comes */
+.sf-line.sf-todo{ opacity:0 !important; visibility:hidden; }
+.sf-line{ transition:opacity .35s ease; }
+
+/* [HI03] user 2026-12-09 G0D: the chandrabindu balloon waits out of sight, then rises in (fire on) for its intro */
+.bl-coach.bl-later{ visibility:hidden; }
+.bl-coach.bl-risein{ animation:blRiseIn 1.4s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes blRiseIn{ 0%{ translate:0 560px; } 100%{ translate:0 0; } }
+.bl-coach.bl-risein .bl-body .bl-glow{ filter:opacity(1); }
+.bl-coach.bl-risein .bl-flame{ opacity:1 !important; }
+@media (prefers-reduced-motion:reduce){ .bl-coach.bl-risein{ animation:none; } }
+/* user 2026-12-09 «chandrabindu wala bhi neeche se hi aaye»: the shell's bob animation outranked the rise-in (and the
+   intro bounce), so the balloon just appeared in place - both now win over it, and the rise is the arrival's own
+   path and pace (from below the stage, fading in, 2.3 s) */
+#stage .bl-coach.bl-risein{ animation:blRiseIn2 2.3s cubic-bezier(.22,.9,.3,1) both !important; }
+@keyframes blRiseIn2{ from{ translate:0 620px; opacity:0; } 12%{ opacity:1; } to{ translate:0 0; opacity:1; } }
+#stage .bl-coach.bl-intro{ animation:blIntro 1.1s ease-in-out 2 !important; }
+@media (prefers-reduced-motion:reduce){ #stage .bl-coach.bl-risein, #stage .bl-coach.bl-intro{ animation:none !important; } }
+/* [HI03] user 2026-12-09 «2nd hint mein pura card kyun pop ho raha hai, maine word bola tha»: only the card's WORD pops */
+:is(.tr-cardlbl, .tr-revealword, .wb-akshar).wd-pop{ display:inline-block; animation:wdPop .55s cubic-bezier(.3,1.6,.5,1); }
+@media (prefers-reduced-motion:reduce){ :is(.tr-cardlbl, .tr-revealword, .wb-akshar).wd-pop{ animation:none; } }
+
+
+/* [HI03] user 2026-12-09 «G0D aur G0 mein size alag; highlight ho to brown white ho jaye aur sign highlight; chandrabindu
+   ek second ke liye chala kyun jaata hai; bucket se bahar na jaye, sign apne circle se»:
+   · the pop no longer animates the label itself - the label carries the sign's fade-in (tr-lblseq), and taking the pop
+     off restarted that fade, so the sign vanished and faded back. The pop now runs on the plate and the sign only.
+   · lit: the plate turns WHITE with a thin brown rim, the dot / moon orange, the dotted circle brown (visible on white) */
+#stage .bl-coach .coach-label.sg-pop::before{ animation:sgPlatePop2 .7s cubic-bezier(.3,1.6,.5,1) both; }
+#stage .bl-coach .coach-label.sg-pop .sg-sign{ animation:sgSignPop2 .7s cubic-bezier(.3,1.6,.5,1) both !important; }
+@keyframes sgPlatePop2{ 0%{ scale:1; } 40%{ scale:1.12; } 100%{ scale:1; } }
+@keyframes sgSignPop2{ 0%{ scale:.92; } 40%{ scale:1.03; } 100%{ scale:.92; } }
+@media (prefers-reduced-motion:reduce){ #stage .bl-coach .coach-label.sg-pop::before, #stage .bl-coach .coach-label.sg-pop .sg-sign{ animation:none !important; } }
+#stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label.sg-say::before{ background:#fff !important;
+  box-shadow:0 0 0 .035em #7B4A1E, 0 2px 6px rgba(0,0,0,.2) !important; transition:background .2s ease; }
+#stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label.sg-say .sg-ring{ border-color:#7B4A1E !important; }
+#stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label::before{ transition:background .2s ease; }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=161e9cd15aae"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=161e9cd15aae"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=161e9cd15aae">
+<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=5ecf61c6a978"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=5ecf61c6a978"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=5ecf61c6a978">
 <style id="bundleLetterGlow">
 /* Landing letter-strip glow. concept_strip returns before the engine adds show/hint-glow, so
    every such landing in the fleet misses it; raised as a dev ask. Base rule, not keyframes-only:
@@ -6197,7 +6257,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
   "obj_maa": "👩‍👦",
   "obj_kuaan": "🪣",
   "scn_raat": "🌙",
-  "scn_raat_simple": "🌙"
+  "scn_raat_crescent": "🌙"
  },
  "assets": {
   "audio": {
@@ -6218,6 +6278,8 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
    "vo_g0_prompt": "assets/Audio/vo_g0_prompt.ogg",
    "vo_g0d_angoor": "assets/Audio/vo_g0d_angoor.ogg",
    "vo_g0d_end": "assets/Audio/vo_g0d_end.ogg",
+   "vo_g0d_intro_anu": "assets/Audio/vo_g0d_intro_anu.ogg",
+   "vo_g0d_intro_chb": "assets/Audio/vo_g0d_intro_chb.ogg",
    "vo_g0d_oont": "assets/Audio/vo_g0d_oont.ogg",
    "vo_g0d_prompt": "assets/Audio/vo_g0d_prompt.ogg",
    "vo_g1_correct": "assets/Audio/vo_g1_correct.ogg",
@@ -6262,6 +6324,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
    "vo_name_saanp": "assets/Audio/vo_name_saanp.ogg",
    "vo_name_santra": "assets/Audio/vo_name_santra.ogg",
    "vo_name_thand": "assets/Audio/vo_name_thand.ogg",
+   "vo_nav_nudge": "assets/Audio/vo_nav_nudge.ogg",
    "vo_p1_h1": "assets/Audio/vo_p1_h1.ogg",
    "vo_p1_h2": "assets/Audio/vo_p1_h2.ogg",
    "vo_p1_h3_any": "assets/Audio/vo_p1_h3_any.ogg",
@@ -6383,6 +6446,8 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
    "vo_name_angoor": "अंगूर",
    "vo_g0d_prompt": "देखिए, शब्दों को उनके सही चिह्न वाले गुब्बारे में कैसे डालते हैं।",
    "vo_g0d_end": "अब आप करके देखिए।",
+   "vo_g0d_intro_anu": "यह बिन्दु वाला गुब्बारा है।",
+   "vo_g0d_intro_chb": "यह चंद्रबिन्दु वाला गुब्बारा है।",
    "vo_g0_ok_bandar": "शाबाश! बंदर में ब के ऊपर बिन्दु लगा है।",
    "vo_g0_h3_bandar": "बंदर शब्द में ब पर बिन्दु लगा है, इसे बिन्दु वाले गुब्बारे में डालिए।",
    "vo_g0_ok_chand": "शाबाश! चाँद में चा के ऊपर चंद्रबिन्दु लगा है।",
@@ -6483,6 +6548,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
    "vo_letter_anu": "अं",
    "vo_letter_chb": "अँ",
    "vo_landing": "नमस्ते दोस्त! मैं हूँ स्विफ्टी, आज हम बिन्दु और चंद्र बिन्दु वाले शब्द पढ़ेंगे।",
+   "vo_nav_nudge": "इस बटन पर टैप कीजिए।",
    "vo_try_again": "एक बार फिर सुनिए।",
    "vo_pt_tutorial": "चलिए, शुरू करें!",
    "vo_pt_guided": "चलिए, साथ में करें!",
@@ -6502,7 +6568,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
    "obj_paanch": "assets/Images/obj_paanch.webp",
    "obj_patang": "assets/Images/obj_patang.webp",
    "obj_santra": "assets/Images/obj_santra.webp",
-   "scn_raat_simple": "assets/Images/scn_raat_simple.webp"
+   "scn_raat_crescent": "assets/Images/scn_raat_crescent.webp"
   },
   "audio_ext": "ogg",
   "img_ext": "webp"
@@ -6623,7 +6689,8 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
     "cap_result": null,
     "mic": true,
     "mic_nudge_audio": "vo_mic_nudge",
-    "no_heading": true
+    "no_heading": true,
+    "word_audio": "vo_name_santra"
    }
   },
   {
@@ -6652,7 +6719,8 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
        "sfx": "sfx_patang_arrival",
        "mode": "fly",
        "ms": 2400
-      }
+      },
+      "word_audio": "vo_name_patang"
      }
     ],
     "mic_nudge_audio": "vo_mic_nudge",
@@ -6706,7 +6774,8 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
     "cap_result": null,
     "mic": true,
     "mic_nudge_audio": "vo_mic_nudge",
-    "no_heading": true
+    "no_heading": true,
+    "word_audio": "vo_name_aankh"
    }
   },
   {
@@ -6735,7 +6804,8 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
        "sfx": "sfx_oont_arrival",
        "mode": "walk",
        "ms": 2800
-      }
+      },
+      "word_audio": "vo_name_oont"
      }
     ],
     "mic_nudge_audio": "vo_mic_nudge",
@@ -6751,7 +6821,9 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
    "prompt_hi": "शब्दों को सही चिह्न वाले गुब्बारे में कैसे डालते हैं।",
    "audio": {
     "prompt": "vo_g0d_prompt",
-    "outro": "vo_g0d_end"
+    "outro": "vo_g0d_end",
+    "intro_anu": "vo_g0d_intro_anu",
+    "intro_chb": "vo_g0d_intro_chb"
    },
    "data": {
     "kind": "word",
@@ -7320,7 +7392,7 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
      }
     ],
     "auto_next_hold_ms": 3200,
-    "scene_img": "scn_raat_simple",
+    "scene_img": "scn_raat_crescent",
     "scene_emoji": "🌙"
    }
   },
@@ -8082,11 +8154,11 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "e4da038a5abc";
+var __AUDIO_V = "c728239d8d23";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "161e9cd15aae";
+var __IMG_V = "5ecf61c6a978";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -13064,6 +13136,17 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
     if(el.dataset.mhWord) el.textContent = el.dataset.mhWord;
   }
 
+  /* [HI03] user 2026-12-09 «jaha jaha 2nd hint aa raha hai (game bhi): word pop ho, highlight nahi -
+     highlight uska sign ho, bindu ya chandrabindu»: while a word is said on rung 2 the word (or its card)
+     pops once in its own colour, and only its ◌ं / ◌ँ lights orange; `on=false` takes the sign back off. */
+  function hi03SignOf(t){ t = t || ""; return t.indexOf("ँ") >= 0 ? "ँ" : (t.indexOf("ं") >= 0 ? "ं" : null); }
+  function hint2Lit(popEl, textEl, on){
+    if(!on){ if(textEl){ matraClear(textEl); delete textEl.dataset.mhWord; } return; }
+    if(popEl){ popEl.classList.remove("wd-pop", "hl-say"); void popEl.offsetWidth; popEl.classList.add("wd-pop"); }
+    const m = textEl && hi03SignOf(textEl.dataset.mhWord || textEl.textContent);
+    if(m) matraHLSoon(textEl, m, { glow:true, pulse:true });
+  }
+
   /* THE HAND, ON RUNG 3, ON EVERY SCREEN.
      [28f]/[28j]: the hand is allowed in tutorial and guided and never in practice, and the rule
      is enforced inside pointNudgeAt because ~25 call sites reach it directly - gating the call
@@ -14772,7 +14855,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
          once (a quick grow-and-settle) in its own colour. The orange on the sign after a right answer is unchanged. */
       const sayLit = (el, on)=>{ if(!el) return;
         el.classList.remove("hl-say");
-        if(on){ el.classList.remove("wd-pop"); void el.offsetWidth; el.classList.add("wd-pop"); } };
+        hint2Lit(el, el, on); };   /* user 2026-12-09: the word pops, its bindu / chandrabindu lights */
       const tapWalk = ()=> hintHold((fin)=>{
         const cues = d.hint2_cues || [], src = A(slide, "hint2");
         const idxOf = (w)=> coachList.findIndex(c => c.word === w);
@@ -15060,7 +15143,10 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
             t.appendChild(w);
             t.classList.add("tr-revealing");
             requestAnimationFrame(()=> w.classList.add("in"));
+            /* user 2026-12-09: the card pops, the shown word's bindu / chandrabindu lights */
+            setTimeout(()=>{ if(w.isConnected) hint2Lit(w, w, true); }, 200);
             say(clip(t.dataset.audio), ()=> setTimeout(()=>{
+              hint2Lit(null, w, false);
               w.classList.remove("in");
               t.classList.remove("tr-revealing");
               setTimeout(()=> w.remove(), 340);
@@ -15257,14 +15343,15 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
                 sortDemo(tile, ()=>{});   /* user 2026-12-07: no extra name after the last option */
               } else if(d.hint2_walk && left.length > 1){
                 left.sort((a, b)=> a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+                /* user 2026-12-09: each card pops and only its bindu / chandrabindu lights (no orange word) */
                 hintHold((fin)=> hintSeq(left.map(c => (next)=>{
-                  c.classList.add("hl-say");
-                  say(clip(c.dataset.audio), ()=>{ c.classList.remove("hl-say"); setTimeout(next, 250); });
+                  const lb = c.querySelector(".tr-cardlbl"); hint2Lit(lb, lb, true);
+                  say(clip(c.dataset.audio), ()=>{ hint2Lit(lb, lb, false); setTimeout(next, 250); });
                 }), fin), ()=>{});
               } else
-              hintHold((fin)=>{ tile.classList.add("hl-say");
+              hintHold((fin)=>{ const lb = tile.querySelector(".tr-cardlbl"); hint2Lit(lb, lb, true);
                 say(clip(tile.dataset.h2) || A(slide, "hint2") || A(slide, "hint") || A(slide, "try_again"),
-                    ()=>{ tile.classList.remove("hl-say"); fin(); }); }, ()=>{});
+                    ()=>{ hint2Lit(lb, lb, false); fin(); }); }, ()=>{});
             } else {
               state.hintUsed = true;
               SwiftPAL.emit("hint_shown", { slide_id: slide.id, level: 3 });
@@ -15292,7 +15379,36 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
          listen-before-you-act contract sortSeqReveal gives the stock sort. */
       state.revealing = true;
       [...tray.children].forEach(t => t.classList.add("tr-seq-hidden"));
-      train.whenParked(()=> say(A(slide, "prompt"), ()=>{
+      /* [HI03] user 2026-12-09 G0D (QA «pehle batana hoga ki dekhiye yeh hai bindu wala gubbara - pop the bindu symbol at
+         the bottom, and bada karna; phir chandrabindu wala gubbara introduce karo; phir yeh flow aayega»): before the
+         prompt each balloon is named in turn - the balloon gives a little bounce and glow, and the sign on its basket
+         pops and stays orange while its line plays */
+      const introLines = [["intro_anu", "ं"], ["intro_chb", "ँ"]]
+        .map(([k, m])=> ({ src: A(slide, k), ci: binIdx(m) })).filter(x => x.src && x.ci >= 0 && train.coaches[x.ci]);
+      /* user 2026-12-09 «G0D mein pehle bindu wala balloon aaye, bola; phir chandrabindu wala aaye»: only the first
+         balloon comes in with the arrival; each later one waits out of sight and rises in when its turn comes */
+      introLines.slice(1).forEach(x => train.coaches[x.ci].el.classList.add("bl-later"));
+      const introThen = (go)=>{
+        let n = 0;
+        (function one(){
+          if(!alive()) return;
+          if(n >= introLines.length){ setTimeout(go, introLines.length ? 250 : 0); return; }
+          const { src, ci } = introLines[n];
+          const el = train.coaches[ci].el;
+          if(el.classList.contains("bl-later")){
+            el.classList.remove("bl-later"); el.classList.add("bl-risein");
+            if(typeof sfxFile === "function") sfxFile("sfx_balloon_up", null, 0.7);
+            setTimeout(()=>{ el.classList.remove("bl-risein"); one(); }, 2400);
+            return;
+          }
+          n++;
+          const lab = train.coaches[ci].zone.querySelector(".coach-label");
+          el.classList.remove("bl-intro"); void el.offsetWidth; el.classList.add("bl-intro");
+          if(lab){ lab.classList.remove("sg-pop"); void lab.offsetWidth; lab.classList.add("sg-pop", "sg-say"); }
+          say(src, ()=>{ el.classList.remove("bl-intro"); if(lab) lab.classList.remove("sg-pop", "sg-say"); setTimeout(one, 300); });
+        })();
+      };
+      train.whenParked(()=> introThen(()=> say(A(slide, "prompt"), ()=>{
         const tiles = [...tray.children];
         let i = 0;
         (function step(){
@@ -15306,7 +15422,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
           say(clip(t.dataset.audio),
               ()=> setTimeout(step, 160));
         })();
-      }));
+      })));
       /* [r83] THE DEMONSTRATION. Yasir: "a copy of page 9 where we'll teach the kid how to drag
          and drop ... user won't have to do anything, we'll show him". After the cards have been
          read out, the hand goes to each in turn: it lands on the card (its name is said again),
@@ -15348,6 +15464,11 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
                 const lbl = tile.querySelector(".tr-cardlbl");
                 if(lbl){ matraHLSoon(lbl, tile.dataset.bin, { glow:true, pulse:true });
                   setTimeout(()=> matraClear(lbl), 1600); }
+                /* [HI03] user 2026-12-09 «keep highlighting/popping the gubbare wale chandrabindu and bindu also»: the
+                   sign on the basket the card goes into pops and lights at the same moment */
+                const _bl = train.coaches[ci] && train.coaches[ci].zone.querySelector(".coach-label");
+                if(_bl){ _bl.classList.remove("sg-pop"); void _bl.offsetWidth; _bl.classList.add("sg-pop", "sg-say");
+                  setTimeout(()=> _bl.classList.remove("sg-pop", "sg-say"), 1600); }
               }, Math.max(0, parseInt(tile.dataset.signms, 10)));
               setTimeout(()=>{ if(alive()) go(()=>{ landed = true; end(); }); }, Math.max(0, dropAt - T));
             }, T });
@@ -15694,8 +15815,21 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         [p1, a1, p3].forEach(e => e.classList.remove("mb-hidden"));
         form(); showTail(); showPic();
         matraHLSoon(rsyl, d.matra, { glow:true });
-        state.replayAudio = ()=> sayAll(
-          [A(slide,"base"), A(slide,"onset"), A(slide,"result"), A(slide,"sounds")].filter(Boolean), ()=>{});
+        /* [HI03] user 2026-12-09 «T3 se T6 speaker pe tap kiya to bole, aur word jaise highlight bhi ho - सं, त, रा, phir
+           pura word bola with highlight»: the speaker says the «सं, त, रा — … संतरा» line, each part lit as it is
+           said and then the whole word, on the same measured cues as the first time through */
+        state.replayAudio = ()=>{
+          const on = ()=> CARD.slides[state.idx] === slide;
+          const SP = d.say_parts || [];
+          if(SP.length > 2 && !rtail.querySelector(".mb-part") && SP.slice(1).map(x => x[0]).join("") === rtail.textContent.trim())
+            rtail.innerHTML = SP.slice(1).map(x => '<span class="mb-part">' + x[0] + "</span>").join("");
+          const P = [rsyl].concat(rtail.querySelector(".mb-part") ? [...rtail.querySelectorAll(".mb-part")] : [rtail]);
+          const clr = ()=>{ P.forEach(e => e.classList.remove("mb-say")); resEl.classList.remove("mb-sayall"); };
+          const T = [];
+          if(SP.length === P.length) P.forEach((el, k)=> T.push(setTimeout(()=>{ if(!on()) return; clr(); el.classList.add("mb-say"); }, Math.max(0, SP[k][1]))));
+          if(d.say_whole_ms != null) T.push(setTimeout(()=>{ if(!on()) return; clr(); resEl.classList.add("mb-sayall"); }, Math.max(0, d.say_whole_ms)));
+          say(A(slide, "result") || A(slide, "onset"), ()=>{ T.forEach(clearTimeout); setTimeout(clr, 500); });
+        };
         $("navBtn").onclick = ()=> completeSlide(true);
         /* [HI03] «बोलने के लिए mic बटन आ जाएगा» - the child says the word, THEN आगे */
         if(d.mic){ const rw = p3.querySelector(".mb-rword");
@@ -15705,8 +15839,10 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
             const clr = ()=>{ parts.forEach(e => e.classList.remove("mb-say")); resEl.classList.remove("mb-sayall"); };
             const STEP = 600;
             parts.forEach((el, k)=> setTimeout(()=>{ if(!on()) return; clr(); el.classList.add("mb-say"); }, k*STEP));
-            setTimeout(()=>{ if(!on()) return; clr(); resEl.classList.add("mb-sayall"); }, parts.length*STEP);
-            setTimeout(()=>{ if(on()) clr(); }, 2950);
+            /* user 2026-12-09 «phir pura word highlight ho to uski VO bhi aaye»: the word's own clip as it lights whole */
+            setTimeout(()=>{ if(!on()) return; clr(); resEl.classList.add("mb-sayall");
+              if(d.word_audio) sayOpt(clip(d.word_audio), ()=>{}); }, parts.length*STEP);
+            setTimeout(()=>{ if(on()) clr(); }, Math.max(2950, parts.length*STEP + 1300));
           };
           hi03Mic(rw || p3, slide, d.mic_nudge_audio, ()=> setNavActive(true), micWalk); return; }
         setNavActive(true);
@@ -15921,6 +16057,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         if(!mic){ after(); return; }
         const live = ()=> CARD.slides[state.idx] === slide && myGen === _voGen;
         let idleT = 0, done = false;
+        const _wr0 = mic && mic.closest(".mx-wordrow"), _w0 = _wr0 && _wr0.querySelector(".mx-word");
         const arm = ()=>{ clearTimeout(idleT); idleT = setTimeout(remind, 13000); };
         const remind = ()=>{ if(done || !live()) return;
           pointNudgeAt(mic);
@@ -15934,10 +16071,12 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
              live (and pulses) again when the line ends. The 7 s reminder does NOT grey it - that line
              says «इस बटन पर टैप करिए» with the hand on the mic, so the mic must stay tappable. */
           mic.disabled = true; mic.classList.add("mx-wait");
-          say(clip(ex.audio_line), ()=>{
+          /* [HI03] user 2026-12-09: the word lights akshar by akshar (प → तं → ग), then whole as its line is said */
+          litWalk(_w0, ()=> CARD.slides[state.idx] === slide, (unlit)=> say(clip(ex.audio_line), ()=>{
+            unlit();
             if(done || !live()) return;
             mic.disabled = false; mic.classList.remove("mx-wait");
-            arm(); });
+            arm(); }));
         };
         mic.disabled = false;
         mic.classList.remove("mx-hide"); mic.classList.add("mx-live");
@@ -15958,6 +16097,9 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
              (प → तं → ग), then the whole word - silently. Its markup is put back afterwards. */
           const _w = _wr && _wr.querySelector(".mx-word");
           let _keep = null;
+          /* the turn ends after the 3 s AND after the word's clip, so the clip is never cut by what follows */
+          let _clipOver = !ex.word_audio, _timeUp = false, _fin = null;
+          const _wordSay = ()=> sayOpt(clip(ex.word_audio), ()=>{ _clipOver = true; if(_timeUp && _fin) _fin(); });
           if(_w){
             const txt = _w.textContent.trim();
             let parts = [];
@@ -15969,14 +16111,18 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
               P.forEach((el, k)=> setTimeout(()=>{ if(!live()) return;
                 P.forEach(e => e.classList.remove("mx-say")); el.classList.add("mx-say"); }, k * STEP));
               setTimeout(()=>{ if(!live()) return; P.forEach(e => e.classList.remove("mx-say"));
-                _w.classList.add("mx-word-lit"); }, P.length * STEP);
-            } else _w.classList.add("mx-word-lit");
+                _w.classList.add("mx-word-lit");
+                /* user 2026-12-09 «phir pura word highlight ho to uski VO bhi aaye» */
+                if(ex.word_audio) _wordSay(); }, P.length * STEP);
+            } else { _w.classList.add("mx-word-lit"); if(ex.word_audio) _wordSay(); }
           }
-          setTimeout(()=>{
+          _fin = ()=>{ if(_fin.ran) return; _fin.ran = true;
             if(_w){ _w.classList.remove("mx-word-lit"); if(_keep != null) _w.innerHTML = _keep; }
             mic.classList.remove("mx-rec"); mic.classList.add("mx-done"); mic.disabled = true;
             if(live()) after();
-          }, 3000);
+          };
+          setTimeout(()=>{ _timeUp = true; if(_clipOver) _fin(); }, 3000);
+          setTimeout(()=>{ if(!_fin.ran) _fin(); }, 8000);   /* a clip that never reports back must not hold the page */
         };
         /* [r151] Yasir, pages 3 / 5: "when the VO «बोलकर देखिए» ends, «इस बटन पर टैप करिए» plays and the hand nudge
            appears - currently only after 7 s of inactivity". So the reminder now opens the child's turn: a beat
@@ -15996,11 +16142,25 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
            question's VO too". It replayed the opening line and BOTH words; now only the word that is on
            screen - the last one - as during each word's own turn. */
         const last = exs[exs.length - 1];
-        state.replayAudio = ()=> say(clip(last && last.audio_line), ()=>{});
+        state.replayAudio = ()=>{ const lw = [...host.querySelectorAll(".mx-word")].pop();
+          litWalk(lw, ()=> CARD.slides[state.idx] === slide, (unlit)=> say(clip(last && last.audio_line), unlit)); };
         $("navBtn").onclick = ()=> completeSlide(true);
         setNavActive(true);
       };
 
+      /* [HI03] user 2026-12-09: a word lit one akshar at a time (no voice of its own - there are no recordings of the
+         separate aksharas), then the whole word, which then stays lit while `then` speaks; then(unlit) clears it */
+      const litWalk = (w, on, then)=>{
+        if(!w){ then(()=>{}); return; }
+        const keep = w.innerHTML, txt = w.textContent.trim(); let parts = [];
+        try{ parts = [...new Intl.Segmenter("hi", { granularity:"grapheme" }).segment(txt)].map(x => x.segment); }catch(e){}
+        const unlit = ()=>{ w.classList.remove("mx-word-lit"); if(w.querySelector(".mx-part")) w.innerHTML = keep; };
+        if(parts.length < 2){ w.classList.add("mx-word-lit"); then(unlit); return; }
+        w.innerHTML = parts.map(x => '<span class="mx-part">' + x + "</span>").join("");
+        const P = [...w.querySelectorAll(".mx-part")], STEP = 600;
+        P.forEach((el, k)=> setTimeout(()=>{ if(!on()) return; P.forEach(e => e.classList.remove("mx-say")); el.classList.add("mx-say"); }, k * STEP));
+        setTimeout(()=>{ if(!on()) return; w.innerHTML = keep; w.classList.add("mx-word-lit"); then(unlit); }, P.length * STEP);
+      };
       const runOne = (after)=>{
         const ex = exs[i];
         if(!ex){ after(); return; }
@@ -16792,13 +16952,16 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         const tailEl = c.body.querySelector(".wb-tail");
         const card = [...tray.querySelectorAll(".tr-card")].find(t => !t.classList.contains("snapped")
                        && !t.classList.contains("wb-used") && t.dataset.akshar === sl.head);
-        if(tailEl) tailEl.classList.add("wb-say");
-        if(card) card.classList.add("hl-say");
+        /* user 2026-12-09 «2nd hint: word pop ho, highlight sign ka»: the balloon's part pops, the card pops
+           and only the bindu / chandrabindu on the card lights */
+        const cardTxt = card && card.querySelector(".wb-akshar");
+        if(tailEl){ tailEl.classList.remove("wd-pop"); void tailEl.offsetWidth; tailEl.classList.add("wd-pop"); }
+        if(card) hint2Lit(cardTxt, cardTxt, true);
         say(clip(sl.name_audio), ()=> setTimeout(()=>{
           c.label.classList.remove("wb-read");
           bl.classList.remove("wb-blink");
-          if(tailEl) tailEl.classList.remove("wb-say");
-          if(card) card.classList.remove("hl-say");
+          if(tailEl) tailEl.classList.remove("wd-pop");
+          if(card) hint2Lit(cardTxt, cardTxt, false);
           next();
         }, 240));
       }), fin), after);
@@ -20306,6 +20469,35 @@ if(document.fonts && document.fonts.load){
     };
   }
 
+  /* [HI03] user 2026-12-09 «idle pe screen mein T1 se T6 mein bole "is button pe tap kijiye"»: on a teach screen, once
+     आगे has come up (in colour, no voice line on), 10 s of nothing - no tap, no key, no line - says «इस बटन पर टैप
+     कीजिए।» with the hand on आगे; it comes again after every further 10 s of quiet. Any touch starts the count again. */
+  (function navIdle(){
+    let quietSince = 0;
+    const touch = ()=>{ if(quietSince) quietSince = performance.now(); };
+    ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, touch, true));
+    let nudgeAt = -1;
+    setInterval(()=>{
+      const sl = CARD.slides[state.idx], nb = document.getElementById("navBtn"), b = document.body;
+      /* user 2026-12-09 «idle pe "is button pe tap kijiye" bole to next button gray na ho»: while the nudge line
+         (and its tail) is on, body.hi03-navnudge keeps आगे in colour; it comes off when the line is over or the page changes */
+      if(b && b.classList.contains("hi03-navnudge") && (state.idx !== nudgeAt
+           || (!b.classList.contains("hi03-vo") && !(typeof isPlaying !== "undefined" && isPlaying))))
+        b.classList.remove("hi03-navnudge");
+      const ok = !!(sl && sl.phase === "tutorial" && nb && nb.classList.contains("active") && nb.classList.contains("hi03-seen")
+                 && b && !b.classList.contains("is-start") && !b.classList.contains("hi03-vo")
+                 && !(typeof isPlaying !== "undefined" && isPlaying) && !state.locked);
+      if(!ok){ quietSince = 0; return; }
+      if(!quietSince){ quietSince = performance.now(); return; }
+      if(performance.now() - quietSince < 10000) return;
+      quietSince = 0;
+      const at = state.idx;
+      nudgeAt = at; b.classList.add("hi03-navnudge");
+      if(typeof pointNudgeAt === "function") pointNudgeAt(nb);
+      say(clip("vo_nav_nudge"), ()=>{});
+    }, 200);
+  })();
+
   /* [HI03] a little burst of stars round an element (stage px), and a named sfx file */
   function hi03Spark(el, n, dist){
     if(!el) return;
@@ -21154,9 +21346,13 @@ if(document.fonts && document.fonts.load){
           if(tries === 1){ setReady(true); sayWithLeaf(clip(R().again)); }
           else if(tries === 2){
             const a = sides[0], b = sides[1];
-            pads[0].classList.add("fj-say");
-            sayWithGuide(clip(a.audio), ()=>{ pads[0].classList.remove("fj-say"); pads[1].classList.add("fj-say");
-              sayWithGuide(clip(b.audio), ()=>{ pads[1].classList.remove("fj-say"); setReady(true); }); });
+            /* user 2026-12-09 «game mein bhi 2nd hint: word pop ho, highlight sirf bindu / chandrabindu»: the
+               word on the leaf pops and only its sign lights */
+            const fw = (p)=> p.querySelector(".fj-word");
+            pads[0].classList.add("fj-say"); hint2Lit(fw(pads[0]), fw(pads[0]), true);
+            sayWithGuide(clip(a.audio), ()=>{ pads[0].classList.remove("fj-say"); hint2Lit(null, fw(pads[0]), false);
+              pads[1].classList.add("fj-say"); hint2Lit(fw(pads[1]), fw(pads[1]), true);
+              sayWithGuide(clip(b.audio), ()=>{ pads[1].classList.remove("fj-say"); hint2Lit(null, fw(pads[1]), false); setReady(true); }); });
           } else {
             /* [HI03] user 2026-12-04 «third wrong ke baad frog apne aap na kude»: the wrong leaf goes, the
                right word is said, and the hand points at the right leaf - the child taps it */
@@ -22393,7 +22589,9 @@ if(document.fonts && document.fonts.load){
         /* once, and the watcher stops: classList.add() rewrites the class attribute even when the
            class is already there, so adding it from inside this observer would re-trigger it forever */
         if(ob){ ob.disconnect(); ob = null; }
-        if(!b.classList.contains("lt-play-shown")) b.classList.add("lt-play-shown");
+        if(!b.classList.contains("lt-play-shown")){ b.classList.add("lt-play-shown");
+          /* [HI03] user 2026-12-09 «play button ka sfx jab aata hai»: a pop as the button comes up */
+          if(typeof playSfx === "function" && document.body.classList.contains("is-start")) playSfx("sfx_pop"); }
       };
       ob = new MutationObserver(chk);
       ob.observe(b, { attributes:true, attributeFilter:["class", "disabled"] });
@@ -24158,6 +24356,10 @@ function boot(){
        playSfx is its own buffer source, so the stopAudio() above cannot cut it. */
     /* [r107] ...unless the press already played it (see uiSfx) */
     if(CARD.ui_sfx && CARD.ui_sfx.play && !(performance.now() - _playPressAt < 1500)) playSfx(CARD.ui_sfx.play);
+    /* [HI03] user 2026-12-09 «play button ka sfx kyun nahi aa raha jab click karta hai»: it did play, but the gate line,
+       the whoosh and the music all began in the same instant and buried it - the press sound now gets ~0.45 s alone */
+    if(CARD.ui_sfx && CARD.ui_sfx.play){ const _left = 450 - (performance.now() - _playPressAt);
+      await new Promise(r => setTimeout(r, Math.max(0, Math.min(450, _left)))); }
     /* [31x] hold the start until slide 1's clips are decoded, so a fast tap cannot beat the warm.
        Capped: a stalled network must never strand the child on the landing. */
     await Promise.race([_initialAudioWarmPromise,new Promise(resolve=>setTimeout(resolve,3000))]);

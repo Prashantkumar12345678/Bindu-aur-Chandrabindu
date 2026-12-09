@@ -110,7 +110,7 @@
   "obj_maa": "👩‍👦",
   "obj_kuaan": "🪣",
   "scn_raat": "🌙",
-  "scn_raat_simple": "🌙"
+  "scn_raat_crescent": "🌙"
  },
  "assets": {
   "audio": {
@@ -131,6 +131,8 @@
    "vo_g0_prompt": "assets/Audio/vo_g0_prompt.ogg",
    "vo_g0d_angoor": "assets/Audio/vo_g0d_angoor.ogg",
    "vo_g0d_end": "assets/Audio/vo_g0d_end.ogg",
+   "vo_g0d_intro_anu": "assets/Audio/vo_g0d_intro_anu.ogg",
+   "vo_g0d_intro_chb": "assets/Audio/vo_g0d_intro_chb.ogg",
    "vo_g0d_oont": "assets/Audio/vo_g0d_oont.ogg",
    "vo_g0d_prompt": "assets/Audio/vo_g0d_prompt.ogg",
    "vo_g1_correct": "assets/Audio/vo_g1_correct.ogg",
@@ -175,6 +177,7 @@
    "vo_name_saanp": "assets/Audio/vo_name_saanp.ogg",
    "vo_name_santra": "assets/Audio/vo_name_santra.ogg",
    "vo_name_thand": "assets/Audio/vo_name_thand.ogg",
+   "vo_nav_nudge": "assets/Audio/vo_nav_nudge.ogg",
    "vo_p1_h1": "assets/Audio/vo_p1_h1.ogg",
    "vo_p1_h2": "assets/Audio/vo_p1_h2.ogg",
    "vo_p1_h3_any": "assets/Audio/vo_p1_h3_any.ogg",
@@ -296,6 +299,8 @@
    "vo_name_angoor": "अंगूर",
    "vo_g0d_prompt": "देखिए, शब्दों को उनके सही चिह्न वाले गुब्बारे में कैसे डालते हैं।",
    "vo_g0d_end": "अब आप करके देखिए।",
+   "vo_g0d_intro_anu": "यह बिन्दु वाला गुब्बारा है।",
+   "vo_g0d_intro_chb": "यह चंद्रबिन्दु वाला गुब्बारा है।",
    "vo_g0_ok_bandar": "शाबाश! बंदर में ब के ऊपर बिन्दु लगा है।",
    "vo_g0_h3_bandar": "बंदर शब्द में ब पर बिन्दु लगा है, इसे बिन्दु वाले गुब्बारे में डालिए।",
    "vo_g0_ok_chand": "शाबाश! चाँद में चा के ऊपर चंद्रबिन्दु लगा है।",
@@ -396,6 +401,7 @@
    "vo_letter_anu": "अं",
    "vo_letter_chb": "अँ",
    "vo_landing": "नमस्ते दोस्त! मैं हूँ स्विफ्टी, आज हम बिन्दु और चंद्र बिन्दु वाले शब्द पढ़ेंगे।",
+   "vo_nav_nudge": "इस बटन पर टैप कीजिए।",
    "vo_try_again": "एक बार फिर सुनिए।",
    "vo_pt_tutorial": "चलिए, शुरू करें!",
    "vo_pt_guided": "चलिए, साथ में करें!",
@@ -415,7 +421,7 @@
    "obj_paanch": "assets/Images/obj_paanch.webp",
    "obj_patang": "assets/Images/obj_patang.webp",
    "obj_santra": "assets/Images/obj_santra.webp",
-   "scn_raat_simple": "assets/Images/scn_raat_simple.webp"
+   "scn_raat_crescent": "assets/Images/scn_raat_crescent.webp"
   },
   "audio_ext": "ogg",
   "img_ext": "webp"
@@ -536,7 +542,8 @@
     "cap_result": null,
     "mic": true,
     "mic_nudge_audio": "vo_mic_nudge",
-    "no_heading": true
+    "no_heading": true,
+    "word_audio": "vo_name_santra"
    }
   },
   {
@@ -565,7 +572,8 @@
        "sfx": "sfx_patang_arrival",
        "mode": "fly",
        "ms": 2400
-      }
+      },
+      "word_audio": "vo_name_patang"
      }
     ],
     "mic_nudge_audio": "vo_mic_nudge",
@@ -619,7 +627,8 @@
     "cap_result": null,
     "mic": true,
     "mic_nudge_audio": "vo_mic_nudge",
-    "no_heading": true
+    "no_heading": true,
+    "word_audio": "vo_name_aankh"
    }
   },
   {
@@ -648,7 +657,8 @@
        "sfx": "sfx_oont_arrival",
        "mode": "walk",
        "ms": 2800
-      }
+      },
+      "word_audio": "vo_name_oont"
      }
     ],
     "mic_nudge_audio": "vo_mic_nudge",
@@ -664,7 +674,9 @@
    "prompt_hi": "शब्दों को सही चिह्न वाले गुब्बारे में कैसे डालते हैं।",
    "audio": {
     "prompt": "vo_g0d_prompt",
-    "outro": "vo_g0d_end"
+    "outro": "vo_g0d_end",
+    "intro_anu": "vo_g0d_intro_anu",
+    "intro_chb": "vo_g0d_intro_chb"
    },
    "data": {
     "kind": "word",
@@ -1233,7 +1245,7 @@
      }
     ],
     "auto_next_hold_ms": 3200,
-    "scene_img": "scn_raat_simple",
+    "scene_img": "scn_raat_crescent",
     "scene_emoji": "🌙"
    }
   },
