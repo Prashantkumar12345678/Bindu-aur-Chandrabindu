@@ -5989,6 +5989,10 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
 #stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label.sg-say .sg-ring{ border-color:#7B4A1E !important; }
 #stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label::before{ transition:background .2s ease; }
 
+/* [HI03] user 2026-12-10 «uut yaha sa ayaa» (T6): the camel walks in from the board's right border, not from
+   outside the board - while it walks, the board's inside clips it, so it emerges from behind the border */
+.tut-card:has(.mx-motion-walk){ overflow:clip; }
+
 /* == TRAIN STYLES :: END == */
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=5ecf61c6a978"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=5ecf61c6a978"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=5ecf61c6a978">
