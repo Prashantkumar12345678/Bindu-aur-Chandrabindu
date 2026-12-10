@@ -274,13 +274,13 @@
    "sfx_whoosh": "assets/Audio/sfx_whoosh.ogg"
   },
   "audio_text": {
-   "vo_pair_anu": "यह बिन्दु है। इसका चिह्न एक बिन्दु जैसा ही होता है। इसे बोलते समय नाक की सहायता लेते हैं।",
-   "vo_pair_chb": "यह है चंद्रबिन्दु। यह चाँद के ऊपर बिंदी जैसा दिखता है। जब किसी स्वर पर चंद्रबिन्दु लगता है, तो उसकी आवाज़ नाक और मुँह दोनों से निकलती है।",
    "vo_t2_bandar": "यह शब्द देखिए — बंदर। बंदर शब्द में ब के ऊपर बिन्दु लगा है।",
    "vo_name_bandar": "बंदर",
    "vo_t2_chand": "यह शब्द देखिए — चाँद। चाँद शब्द में च के ऊपर चंद्रबिन्दु लगा है।",
    "vo_name_chand": "चाँद",
    "vo_t2_tap": "दोनों शब्दों को सुनने के लिए उन पर टैप कीजिए।",
+   "vo_pair_anu": "यह बिन्दु है। इसका चिह्न एक बिन्दु जैसा ही होता है। इसे बोलते समय नाक की सहायता लेते हैं।",
+   "vo_pair_chb": "यह है चंद्रबिन्दु। यह चाँद के ऊपर बिंदी जैसा दिखता है। जब किसी स्वर पर चंद्रबिन्दु लगता है, तो उसकी आवाज़ नाक और मुँह दोनों से निकलती है।",
    "vo_t3_base": "यह अक्षर देखिए, स।",
    "vo_t3_onset": "स पर बिन्दु लगने से बना सं।",
    "vo_t3_result": "सं, त, रा — इस तरह शब्द बना संतरा।",
@@ -430,38 +430,6 @@
   {
    "id": "T1",
    "phase": "tutorial",
-   "eis": "enactive",
-   "type": "SIGN_INTRO",
-   "prompt_hi": "",
-   "audio": {},
-   "data": {
-    "signs": [
-     {
-      "matra": "ं",
-      "name": "बिन्दु",
-      "audio": "vo_pair_anu",
-      "name_audio": "vo_matra_anu",
-      "cues": {
-       "shape": 1850
-      }
-     },
-     {
-      "matra": "ँ",
-      "name": "चंद्रबिन्दु",
-      "audio": "vo_pair_chb",
-      "name_audio": "vo_matra_chb",
-      "cues": {
-       "moon": 2370,
-       "dot": 3070
-      }
-     }
-    ],
-    "no_heading": true
-   }
-  },
-  {
-   "id": "T2",
-   "phase": "tutorial",
    "eis": "iconic",
    "type": "PAIR_LISTEN",
    "prompt_hi": "",
@@ -487,6 +455,38 @@
       "audio": "vo_name_chand",
       "line": "vo_t2_chand",
       "glow_ms": 5310
+     }
+    ],
+    "no_heading": true
+   }
+  },
+  {
+   "id": "T2",
+   "phase": "tutorial",
+   "eis": "enactive",
+   "type": "SIGN_INTRO",
+   "prompt_hi": "",
+   "audio": {},
+   "data": {
+    "signs": [
+     {
+      "matra": "ं",
+      "name": "बिन्दु",
+      "audio": "vo_pair_anu",
+      "name_audio": "vo_matra_anu",
+      "cues": {
+       "shape": 1850
+      }
+     },
+     {
+      "matra": "ँ",
+      "name": "चंद्रबिन्दु",
+      "audio": "vo_pair_chb",
+      "name_audio": "vo_matra_chb",
+      "cues": {
+       "moon": 2370,
+       "dot": 3070
+      }
      }
     ],
     "no_heading": true
@@ -787,7 +787,7 @@
    "phase": "guided",
    "eis": "symbolic",
    "type": "TRAIN_TAP",
-   "prompt_hi": "बिन्दु (◌ं) के चिह्न वाले गुब्बारे पर टैप कीजिए।",
+   "prompt_hi": "बिन्दु के चिह्न वाले गुब्बारे पर टैप कीजिए।",
    "audio": {
     "prompt": "vo_tap_prompt_anu",
     "hint1": "vo_tap_h1",
