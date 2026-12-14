@@ -4894,7 +4894,7 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 body:not(.is-start,.is-end) #stage.g0d-background::before,
 body:not(.is-start,.is-end) #stage.g0d-background::after{
   content:""; position:absolute; bottom:30px; width:132px; height:59px; pointer-events:none;
-  background:url("assets/Images/g0d_wildflowers.webp?v=5ecf61c6a978") center bottom / contain no-repeat;
+  background:url("assets/Images/g0d_wildflowers.webp?v=f20173e74a16") center bottom / contain no-repeat;
 }
 #stage.g0d-background::before{ left:8%; }
 #stage.g0d-background::after{ right:10%; scale:-.85 .85; transform-origin:center bottom; }
@@ -4914,7 +4914,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::after{
 .hi03-cover .sg-card {
   height: 536px;
   background: linear-gradient(rgba(255, 255, 255, .37), rgba(255, 255, 255, .12)),
-    #bce5fa url("assets/Images/bg_sky.webp?v=5ecf61c6a978") center bottom / cover no-repeat;
+    #bce5fa url("assets/Images/bg_sky.webp?v=f20173e74a16") center bottom / cover no-repeat;
   border-radius: 44px;
   box-shadow: inset 0 0 0 9px #fff;
 }
@@ -5878,7 +5878,8 @@ body.hi03-vo:not(.hi03-navnudge) #navBtn.active.hi03-seen{ pointer-events:none !
 /* user 2026-12-09: before it has ever been shown, आगे waits HIDDEN (not grey) until the voice line is over */
 body.hi03-vo #navBtn.active:not(.hi03-seen){ visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
 /* user 2026-12-09: while the idle line «इस बटन पर टैप कीजिए।» plays, आगे stays in colour AND can be pressed */
-body.hi03-navnudge #navBtn.active{ pointer-events:auto !important; }
+/* QA 2026-12-14 BUG_05: it stays in colour, but cannot be pressed until the line is over */
+body.hi03-navnudge.hi03-vo #navBtn.active{ pointer-events:none !important; }
 /* user 2026-12-08 «jab bolta hai is button par tap karke... tab mic grey kyon rehta hai»: the mic is NOT greyed -
    it keeps its colour and its pulse (the line is pointing the child at it); it only ignores a press until the line ends */
 body.hi03-vo .mx-mic.mx-live{ pointer-events:none !important; }
@@ -5993,9 +5994,27 @@ body.hi03-vo .fj-pad{ pointer-events:none !important; }
    outside the board - while it walks, the board's inside clips it, so it emerges from behind the border */
 .tut-card:has(.mx-motion-walk){ overflow:clip; }
 
+/* [HI03] QA 2026-12-14 BUG_01: on the title, a tap on the speaker greys the Play button (and it takes no tap) until the line is over */
+body.hi03-coverspk #sgBtn.lt-play-shown{ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; animation:none !important; }
+
+/* [HI03] QA 2026-12-14 BUG_07 / BUG_08: after the last hint the wrong balloons are greyed out and only the right one glows */
+#stage .bl-coach.is-out, #stage .bl-coach.is-off{ filter:grayscale(.9) opacity(.45) !important; }
+#stage .bl-coach.hi03-glow{ filter:drop-shadow(0 0 10px rgba(255,214,64,.95)) drop-shadow(0 0 24px rgba(255,190,30,.75)) !important; }
+
+/* [HI03] user 2026-12-14 «p1 ko thoda upar karna - image, balloon and option»: the whole P1 group sits a little higher (user: «jada hi upar kar diya» - eased to ~22px) */
+#stage[data-slide="P1"] .slide-host > .bl-shell.bl-shell{ translate:0 -14px !important; }
+#stage[data-slide="P1"] .tr-tray.tr-tray{ translate:0 -48px !important; }
+
+/* [HI03] user 2026-12-14 «p1 mai options ke beech mai distance badha do thoda»: a little more room between the letter cards */
+#stage[data-slide="P1"] .tr-tray.wb-tray{ gap:40px !important; }
+
+/* [HI03] user 2026-12-14 «ek baar tap karke sun liya, dusre par tap karne jaata hai to pehla bhi pulsate kyon karne lagta hai»:
+   while a word is being said no card pulses, and a card once heard stays still - only the card not yet heard pulses */
+.pl-stage.pl-quiet .pl-card.pl-live:not(.pl-pop), .pl-card.pl-heard.pl-live:not(.pl-pop){ animation:none !important; }
+
 /* == TRAIN STYLES :: END == */
 </style>
-<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=5ecf61c6a978"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=5ecf61c6a978"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=5ecf61c6a978">
+<link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=f20173e74a16"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=f20173e74a16"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=f20173e74a16">
 <style id="bundleLetterGlow">
 /* Landing letter-strip glow. concept_strip returns before the engine adds show/hint-glow, so
    every such landing in the fleet misses it; raised as a dev ask. Base rule, not keyframes-only:
@@ -7783,8 +7802,19 @@ function _fitSkyHole(){
   setInterval(()=>{
     const now = performance.now(), on = (typeof isPlaying !== "undefined" && isPlaying);
     if(on) lastOn = now;
-    const busy = on || (lastOn && now - lastOn < 1200);   // 1.2 s bridges the pause between a line and the mic nudge
+    /* [HI03] QA 2026-12-14 BUG_01: from a speaker tap until its voice has started (at most 6 s), count as busy */
+    const ra = window.__hi03ReplayAt;
+    if(ra && (on || now - ra > 6000)) window.__hi03ReplayAt = 0;
+    const busy = on || (lastOn && now - lastOn < 1200) || !!window.__hi03ReplayAt;   // 1.2 s bridges the pause between a line and the mic nudge
     if(document.body && document.body.classList.contains("hi03-vo") !== !!busy) document.body.classList.toggle("hi03-vo", !!busy);
+    /* [HI03] QA 2026-12-14 BUG_01: title speaker - Play stays grey from the tap until the replayed line has ended */
+    if(window.__hi03CoverSpk){
+      if(on) window.__hi03CoverHeard = true;
+      const wait = !window.__hi03CoverHeard && now - window.__hi03CoverSpk < 6000;
+      if(!(wait || on || (window.__hi03CoverHeard && lastOn && now - lastOn < 600)) || !document.body.classList.contains("is-start"))
+        window.__hi03CoverSpk = 0;
+    }
+    if(document.body) document.body.classList.toggle("hi03-coverspk", !!window.__hi03CoverSpk);
     /* [HI03] user 2026-12-09 «baki screen mai pehle next button aata hai gray, VO khatam hone se pehle»: आगे is marked
        once it has been shown in colour (no voice line on); until then a line keeps it hidden, not grey. A new page
        starts it unmarked again (the button is made inactive on every mount). */
@@ -8158,11 +8188,11 @@ function _chainMs(srcs, gapMs){
    no reason to fetch it again and the reviewer keeps hearing the previous take. __AUDIO_V is
    stamped by the builder from the CONTENT of the audio folder, so it changes exactly when a clip
    changes and not otherwise - a fresh URL on every build would defeat caching for no reason. */
-var __AUDIO_V = "c728239d8d23";
+var __AUDIO_V = "07ebcd7d9b00";
 /* [S05] THE LESSON'S PICTURES ARE VERSIONED TOO. They are replaced under the SAME names (obj_bandar.webp
    …), and a browser that had the old file kept drawing it. The builder stamps this from the content of
    assets/Images, so a changed picture gets a new address; unchanged, the cache still works. */
-var __IMG_V = "5ecf61c6a978";
+var __IMG_V = "f20173e74a16";
 const _iv = (u)=> (/^__IMG/.test(__IMG_V) ? u : u + "?v=" + __IMG_V);
 function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
@@ -8802,6 +8832,8 @@ function armIdleVo(){
     // slide — measured in-browser, which is the only way this was visible. Slide teardown is what
     // really ends the watch, and after a correct answer the hold simply means nothing more is spoken.
     if(state.locked || state.hintActive || isPlaying || state.revealing || state.demoRunning){ _idleSince = 0; return; }
+    /* [HI03] QA 2026-12-14 BUG_07 case 3 / BUG_09 case 3: no reminder while the child is holding a card */
+    if(document.querySelector(".dragging")){ _idleSince = 0; return; }
     if(!_idleSince){ _idleSince = Date.now(); return; }
     if(Date.now() - _idleSince < ms) return;
     // [27f] ONE reminder, then done for this slide. Mark spent and stop the ticker BEFORE speaking,
@@ -9660,11 +9692,8 @@ function makeDraggable(tileEl, onDrop, opts){
     if(!dragging) return;
     const p = e.touches ? e.touches[0] : e;
     let ndx = (p.clientX - startX) / scale, ndy = (p.clientY - startY) / scale;
-    if(tileEl.dataset.only != null && _hitsOff(ndx, ndy)){
-      if(!_hitsOff(ndx, dy)) ndy = dy;            /* slide along the wall horizontally */
-      else if(!_hitsOff(dx, ndy)) ndx = dx;       /* ...or vertically */
-      else { ndx = dx; ndy = dy; }                /* or stay put */
-    }
+    /* [HI03] QA 2026-12-14 BUG_07 case 2: no wall any more - the card moves freely over every balloon; a drop on a
+       greyed one simply sends it home with a shake and the wrong sound (see onUp) */
     dx = ndx; dy = ndy;
     tileEl.style.transform = `translate(${dx}px,${dy}px) scale(1.08)`;
     // highlight zone under — hide the tile from hit-testing so the dragged tile
@@ -9709,6 +9738,13 @@ function makeDraggable(tileEl, onDrop, opts){
     } else {
       tileEl.style.transform = "";
       if(Math.abs(dx) < 6 && Math.abs(dy) < 6 && opts && opts.onTap) opts.onTap();   // a tap (not a drag) → speak the word
+      else if([...document.querySelectorAll(".is-off")].some(o => { const r = o.getBoundingClientRect();
+                return r.width && p.clientX >= r.left && p.clientX <= r.right && p.clientY >= r.top && p.clientY <= r.bottom; })){
+        /* [HI03] QA 2026-12-14 BUG_07: dropped on a greyed balloon - back home with a shake and the wrong sound */
+        tileEl.classList.remove("tr-cshake"); void tileEl.offsetWidth; tileEl.classList.add("tr-cshake");
+        setTimeout(()=> tileEl.classList.remove("tr-cshake"), 560);
+        if(typeof fbWrong === "function") fbWrong();
+      }
     }
   }
   tileEl.addEventListener("mousedown", onDown);
@@ -13100,7 +13136,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
      every coach but the correct one, so only one coach is left". The others are greyed and take nothing
      (a card dropped there springs back, not counted) until the locked card is in its coach. */
   function coachesOnly(train, keep){ train.coaches.forEach((c, k)=> c.el.classList.toggle("is-off", k !== keep)); }
-  function coachesAll(train){ train.coaches.forEach(c => c.el.classList.remove("is-off")); }
+  function coachesAll(train){ train.coaches.forEach(c => c.el.classList.remove("is-off", "hi03-glow")); }
   const coachOff = (train, k)=> !!(train.coaches[k] && train.coaches[k].el.classList.contains("is-off"));
 
   /* [r148] A WRONG ATTEMPT: THE SHAKE AND THE WRONG SOUND, THEN THE HINT. Yasir (BUG_09 pages): "in case of a
@@ -14843,12 +14879,24 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       }), fin), done);
 
       /* RUNG 3: "'सूरज' और 'दूध' वाले डिब्बे lock हो जाएँगे (टैप नहीं होंगे)।" */
-      const tapLock = ()=> train.coaches.forEach((c, i)=>{
+      const tapLock = ()=>{ train.coaches.forEach((c, i)=>{
         if(i === correctIdx) return;
         c.el.classList.remove("is-press", "is-tappable");
         c.el.classList.add("is-out");
         c.el.onclick = null;
       });
+        /* [HI03] QA 2026-12-14 BUG_08: the wrong balloons grey (CSS), the right one glows; after this the idle
+           reminder brings back only the hand on the answer - the line is not said again and again */
+        const cc = train.coaches[correctIdx];
+        if(cc) cc.el.classList.add("hi03-glow");
+        /* user 2026-12-14 «lagoo isko»: the first idle after rung 3 says the hint-3 line ONCE with the hand; after that, the hand only */
+        let h3Said = false;
+        state.idleReplay = ()=>{ const nh = document.getElementById("nudgeHand");
+          if(cc && !(nh && nh.classList.contains("show")) && typeof handOnAnswer === "function")
+            handOnAnswer(wordOf(correctIdx) || cc.el, slide);
+          if(!h3Said){ h3Said = true; sayOpt(A(slide, "hint3") || A(slide, "hint2") || A(slide, "hint") || A(slide, "try_again"), ()=>{}); }
+          return true; };
+      };
 
       /* [HI03] user 2026-12-03 (reference HI02H11_L03_S02 «jaise jaise word bolta hai, waise word highlight»):
          rung 2 plays the hint line «मंदिर, मूँछ, काँच।» and lights each balloon's WORD (orange, a touch bigger -
@@ -15169,7 +15217,19 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
          screen-wide lock earned by one card would refuse a different card the coach it actually
          belongs in. The drop handler reads `only` and hands the card back without counting it,
          so a child who keeps trying the wrong coach is not punished for it either. */
-      const lockToBin = (tile, want)=>{ tile.dataset.only = String(want); coachesOnly(train, want); };
+      const lockToBin = (tile, want)=>{ tile.dataset.only = String(want); coachesOnly(train, want);
+        /* [HI03] QA 2026-12-14 BUG_07 case 1: the wrong balloon greys (CSS), the right one glows; the idle reminder
+           only brings the hand back - no voice (BUG_08) */
+        if(train.coaches[want]) train.coaches[want].el.classList.add("hi03-glow");
+        /* user 2026-12-14 «lagoo isko»: the first idle after rung 3 says the hint-3 line ONCE with the hand; after that, the hand only */
+        let h3Said = false;
+        state.idleReplay = ()=>{ const nh = document.getElementById("nudgeHand");
+          if(tile.isConnected && !tile.classList.contains("snapped") && !(nh && nh.classList.contains("show")))
+            withHand3(()=> train.nudgeTo(want, tile, slide));
+          if(!h3Said && tile.isConnected && !tile.classList.contains("snapped")){ h3Said = true;
+            sayOpt(clip(tile.dataset.h3) || A(slide, "hint3") || A(slide, "hint2") || A(slide, "hint") || A(slide, "try_again"), ()=>{}); }
+          return true; };
+      };
 
       /* [r83] a card that has gone into its RIGHT coach - shared by the child's drop and the
          demonstration's, so the watch-first page shows exactly what a real drop does */
@@ -15192,7 +15252,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
           tile._ghost = g;
           requestAnimationFrame(()=> closeGap(g));         /* [r96] and folds away */
         }
-        if(tile.dataset.only != null) coachesAll(train);      /* [r139] the locked card is home: all coaches back */
+        if(tile.dataset.only != null){ coachesAll(train); state.idleReplay = null; }   /* [r139] the locked card is home: all coaches back */
         tile.classList.add("snapped");
         /* the card belongs on the coach's painted CREAM PANEL, not loose in the coach body.
            `body` is the drop target (it is what carries .dd-zone); `.coach-face` is the panel
@@ -17094,15 +17154,30 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
               const bl = train.coaches[at].body.querySelector(".wb-blank");
               /* the letter now goes to that blank and nowhere else */
               if(from && want >= 0){ from.dataset.only = String(want); coachesOnly(train, want); }   /* [r139] */
-              withHand3(()=> train.nudgeTo(at, (want >= 0 ? from : null), slide,
-                                           (want >= 0 ? bl : null)));
+              if(train.coaches[at]) train.coaches[at].el.classList.add("is-nudge");
+              if(!(from && bl && want >= 0 && wbHand(from, bl)))      /* [HI03] the demo's own hand, under the akshar */
+                withHand3(()=> train.nudgeTo(at, (want >= 0 ? from : null), slide,
+                                             (want >= 0 ? bl : null)));
+              if(from && want >= 0) from.addEventListener("pointerdown", wbDemoStop, { capture:true, once:true });
               if(bl && want >= 0) bl.classList.add("wb-pulse");
               if(from && from !== tile) from.classList.add("wb-callout");
               /* user 2026-12-07: the right letter card lights (orange) and stays lit while it is carried up */
               if(from && want >= 0) from.classList.add("hl-answer");
               const sl3 = want >= 0 ? d.slots[want] : null;
-              say(clip(sl3 && sl3.hint3_audio) || A(slide, "hint3") || A(slide, "hint2")
-                  || A(slide, "hint") || A(slide, "try_again"), ()=>{});
+              const h3src = clip(sl3 && sl3.hint3_audio) || A(slide, "hint3") || A(slide, "hint2")
+                  || A(slide, "hint") || A(slide, "try_again");
+              say(h3src, ()=>{});
+              /* user 2026-12-14 «lagoo isko»: after rung 3 the first idle says this line ONCE with the hand; then the hand
+                 only (it used to repeat the question every 13 s). Cleared when that letter is home. */
+              if(from && bl && want >= 0){
+                let h3Said = false;
+                state.idleReplay = ()=>{
+                  if(!from.isConnected || from.classList.contains("snapped")){ state.idleReplay = null; return false; }
+                  const nh = document.getElementById("nudgeHand");
+                  if(!(nh && nh.classList.contains("show"))) wbHand(from, bl);
+                  if(!h3Said){ h3Said = true; sayOpt(h3src, ()=>{}); }
+                  return true; };
+              }
             }
             });
           }
@@ -17147,16 +17222,26 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         const sl = d.slots[k0];
         const from = wbCards.find(t => !t.classList.contains("snapped") && t.dataset.akshar + sl.tail === sl.word);
         const bl = train.coaches[k0].body.querySelector(".wb-blank");
-        const nh = document.getElementById("nudgeHand"), ss = document.querySelector(".slide-stage");
-        if(!from || !bl || !nh || !ss || typeof nh.animate !== "function") return;
-        const fr = from.getBoundingClientRect(), br = bl.getBoundingClientRect();
-        if(fr.width < 2 || br.width < 2) return;
+        if(!wbHand(from, bl)) return;
         state._wbDemoSeen = slide;
+        /* the first card the child picks up ends it */
+        tray.addEventListener("pointerdown", wbDemoStop, { capture:true, once:true });
+      };
+      /* [HI03] user 2026-12-14 «p1 mai hand nudge word ke box ke andar aaye, but just word ke neeche; hint three mai bhi
+         waisa hi»: the fingertip presses INSIDE the letter card, just under its akshar (never on it), then carries the
+         faint copy up to the blank. The same loop serves the opening demo and rung 3. */
+      function wbHand(from, bl){
+        const nh = document.getElementById("nudgeHand"), ss = document.querySelector(".slide-stage");
+        if(!from || !bl || !nh || !ss || typeof nh.animate !== "function") return false;
+        wbDemoStop();
+        const fr = from.getBoundingClientRect(), br = bl.getBoundingClientRect();
+        if(fr.width < 2 || br.width < 2) return false;
         const sw = ss.getBoundingClientRect();
         const sc = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1;
-        /* the fingertip (top-centre of the hand picture) on the centre of each */
-        const tip = r => ({ left: (r.left - sw.left)/sc + r.width/sc/2 - 46, top: (r.top - sw.top)/sc + r.height/sc/2 - 6 });
-        const a = tip(fr), b = tip(br);
+        /* the fingertip (top-centre of the hand picture): on the card just below its akshar, and on the blank's centre */
+        const under = fr.top + fr.height * 0.74;     /* the akshar's ink ends at ~70% of the card (its line box runs lower) */
+        const a = { left: (fr.left - sw.left)/sc + fr.width/sc/2 - 46, top: (under - sw.top)/sc - 2 };
+        const b = { left: (br.left - sw.left)/sc + br.width/sc/2 - 46, top: (br.top - sw.top)/sc + br.height/sc/2 - 6 };
         const dx = (br.left + br.width/2 - fr.left - fr.width/2)/sc, dy = (br.top + br.height/2 - fr.top - fr.height/2)/sc;
         /* the faint copy of the card that rides along with the hand */
         wbGhost = from.cloneNode(true);
@@ -17182,9 +17267,8 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
           { duration:T, iterations:Infinity, easing:"ease-in-out" });
         nh.style.left = a.left + "px"; nh.style.top = a.top + "px";
         nh.classList.add("show", "hint-glow");
-        /* the first card the child picks up ends it */
-        tray.addEventListener("pointerdown", wbDemoStop, { capture:true, once:true });
-      };
+        return true;
+      }
       train.whenParked(()=> say(A(slide, "prompt"), ()=>{
         let k = 0;
         (function step(){
@@ -17272,7 +17356,7 @@ const ONLY_UU = POOL_UU.filter(w=>hasUU(w[0]) && !hasU(w[0]));
    that had heard the old goal_u.ogg would go on playing it after every redeploy. The lesson build
    stamps this from the CONTENT of the game's voice, music and feedback files, so it moves exactly
    when one of them changes. Opened on its own the game keeps the placeholder, which is harmless. */
-const MR_AV = "d76b8f0a03ac";
+const MR_AV = "8514a6f830f7";
 const mrv = u => u + "?v=" + MR_AV;
 /* [r124] THE SAME FOR THE GAME'S PICTURES AND ITS VIDEO. Yasir: "when I enter the game screen it
    plays the very earlier version ... multiple times". The art has been replaced several times under
@@ -17280,7 +17364,7 @@ const mrv = u => u + "?v=" + MR_AV;
    immutable for a year, so a device that had played an earlier build kept drawing the old pictures.
    Stamped from the CONTENT of the art folder by the lesson build, so a changed file gets a new
    address and every device fetches it; unchanged, the address stays and the cache still works. */
-const MR_IV = "ab04d98a3ae7";
+const MR_IV = "6ca03fc000f0";
 const mri = u => u + "?v=" + MR_IV;
 /* बोली जाने वाली पंक्तियाँ — assets/MatraRunner/voice/<id>.ogg */
 /* [r76] the lesson's आप register, as the recordings now speak it (the SME's round-3 rule: the
@@ -20480,9 +20564,11 @@ if(document.fonts && document.fonts.load){
     let quietSince = 0;
     const touch = ()=>{ if(quietSince) quietSince = performance.now(); };
     ["pointerdown", "keydown"].forEach(ev => document.addEventListener(ev, touch, true));
-    let nudgeAt = -1;
+    let nudgeAt = -1, voSpentAt = -1;
     setInterval(()=>{
       const sl = CARD.slides[state.idx], nb = document.getElementById("navBtn"), b = document.body;
+      /* QA 2026-12-14 BUG_03: the line is said ONCE per visit to a page; a new page (or a return) arms it again */
+      if(voSpentAt !== -1 && state.idx !== voSpentAt) voSpentAt = -1;
       /* user 2026-12-09 «idle pe "is button pe tap kijiye" bole to next button gray na ho»: while the nudge line
          (and its tail) is on, body.hi03-navnudge keeps आगे in colour; it comes off when the line is over or the page changes */
       if(b && b.classList.contains("hi03-navnudge") && (state.idx !== nudgeAt
@@ -20496,10 +20582,22 @@ if(document.fonts && document.fonts.load){
       if(performance.now() - quietSince < 10000) return;
       quietSince = 0;
       const at = state.idx;
-      nudgeAt = at; b.classList.add("hi03-navnudge");
       if(typeof pointNudgeAt === "function") pointNudgeAt(nb);
+      if(voSpentAt === at) return;            /* already said on this page: the hand only, no voice */
+      voSpentAt = at;
+      nudgeAt = at; b.classList.add("hi03-navnudge");
       say(clip("vo_nav_nudge"), ()=>{});
     }, 200);
+    /* [HI03] user 2026-12-14 (T1): once आगे is up, the speaker says the same «इस बटन पर टैप कीजिए।» with the hand on आगे -
+       in colour, not pressable until the line is over (as the idle line) */
+    window.__hi03NavSay = ()=>{
+      const nb = document.getElementById("navBtn"), b = document.body;
+      if(!nb || !nb.classList.contains("active")) return false;
+      nudgeAt = state.idx; b.classList.add("hi03-navnudge");
+      if(typeof pointNudgeAt === "function") pointNudgeAt(nb);
+      say(clip("vo_nav_nudge"), ()=>{});
+      return true;
+    };
   })();
 
   /* [HI03] a little burst of stars round an element (stage px), and a named sfx file */
@@ -20647,8 +20745,10 @@ if(document.fonts && document.fonts.load){
       const cards = [...wrap.querySelectorAll(".pl-card")];
       state.ownsAudio = true; state.demoRunning = true; setNavActive(false);
       if(typeof setSwMood === "function") setSwMood("teach");
-      let heard = new Set(), open = false, done = false;
+      let heard = new Set(), open = false, done = false, tapBusy = 0;
       const finish = ()=>{ done = true; state.demoRunning = false;
+        /* user 2026-12-14: both words heard -> आगे comes; from now the speaker (like the idle) says «इस बटन पर टैप कीजिए।» */
+        if(!d.demo) state.replayAudio = ()=>{ if(!(window.__hi03NavSay && window.__hi03NavSay())) say(A(slide, "tap"), ()=>{}); };
         $("navBtn").onclick = ()=> completeSlide(true); setNavActive(true); };
       const teach = (i)=>{
         if(!alive()) return;
@@ -20672,19 +20772,23 @@ if(document.fonts && document.fonts.load){
         idleT = setTimeout(()=>{
           if(!alive() || done || !open) return;
           if(isPlaying || document.body.classList.contains("hi03-vo")){ armIdle(); return; }
-          const nxt = cards.find((x, k)=> !heard.has(k)) || cards[0];
-          if(typeof pointNudgeAt === "function") pointNudgeAt(nxt);
-          say(A(slide, "tap"), ()=>{ if(typeof stopNudge === "function") stopNudge(); armIdle(); });
+          /* QA 2026-12-14 BUG_02: the cards already pulse - no hand here, the line only */
+          say(A(slide, "tap"), ()=> armIdle());
         }, 10000); };
       cards.forEach((el, i)=>{
         el.onclick = ()=>{
           if(!open || !alive()) return;
+          /* QA 2026-12-14 BUG_04: one card at a time - while a word (or any line) is being said, the other card waits */
+          if(isPlaying || (tapBusy && performance.now() - tapBusy < 5000)) return;   /* 5 s fail-safe if a line never reports back */
+          tapBusy = performance.now();
           clearTimeout(idleT); if(typeof stopNudge === "function") stopNudge();
           const c = d.cards[i];
           cards.forEach(x => x.classList.remove("pl-now", "pl-pop")); el.classList.add("pl-now");
+          wrap.classList.add("pl-quiet");   /* user 2026-12-14: while a word is said, no other card pulses */
           void el.offsetWidth; el.classList.add("pl-pop"); hi03Spark(el, 8, 150);
           if(typeof sfxTap === "function") sfxTap();
-          say(clip(c.audio), ()=>{ el.classList.remove("pl-now");
+          say(clip(c.audio), ()=>{ tapBusy = 0; el.classList.remove("pl-now"); wrap.classList.remove("pl-quiet");
+            el.classList.add("pl-heard");   /* a card that has been heard stops pulsing; only the unheard one calls */
             heard.add(i); if(heard.size >= cards.length) finish(); else armIdle(); });
         };
       });
@@ -20717,7 +20821,8 @@ if(document.fonts && document.fonts.load){
         return;
       }
       say(A(slide, "prompt"), ()=> setTimeout(()=> teach(0), 300));
-      setTimeout(()=>{ if(CARD.slides[state.idx] === slide && !done) finish(); }, 90000);
+      /* user 2026-12-14 «dono shabd bina tap karke sune next button kyon aa raha hai»: the 90 s fail-safe that opened आगे
+         without both words being heard is gone - आगे comes only once the child has tapped and heard both */
     }
   };
 
@@ -21427,6 +21532,8 @@ if(document.fonts && document.fonts.load){
 
       const activate = (i)=>{
         cur = i; tries = 0; state.scaffoldLevel = 0;
+        /* a new sentence: the speaker says the question again, and the idle reminder is the usual one */
+        state.replayAudio = ()=> say(A(slide, "prompt"), ()=>{}); state.idleReplay = null;
         rows.forEach((r, k)=> r.classList.toggle("sf-now", k === i));
         rows[i].classList.remove("sf-todo");
         rows.forEach(r => r.querySelector(".sf-blank").classList.remove("dd-zone"));
@@ -21487,6 +21594,7 @@ if(document.fonts && document.fonts.load){
       });
       const land = (b)=>{
         busy = true;
+        state.replayAudio = ()=> say(A(slide, "prompt"), ()=>{}); state.idleReplay = null;   /* the hint-3 replay is over */
         if(typeof stopNudge === "function") stopNudge();
         const bl = blankOf(cur);
         bl.classList.remove("dd-zone"); bl.classList.add("sf-filled");
@@ -21545,6 +21653,19 @@ if(document.fonts && document.fonts.load){
             if(right){ right.classList.add("sf-nudge");
               withHand3(()=>{ if(typeof handOnAnswer === "function") handOnAnswer(right, slide); }); }
             say(A(slide, "hint3"), ()=>{ busy = false; });
+            /* [HI03] user 2026-12-14 «p3 mai hand nudge aa jaaye, tab speaker par tap karein to hint 3 wala VO aaye»
+               (= QA BUG_11 case 1): once the hand is on the answer, the speaker replays the LAST line - hint 3 - with the
+               hand back on the answer. QA BUG_11 case 2: the idle reminder brings back only the hand, no voice. */
+            const handBack = ()=>{ if(right && right.isConnected && !right.disabled)
+              withHand3(()=>{ if(typeof handOnAnswer === "function") handOnAnswer(right, slide); }); };
+            state.replayAudio = ()=>{ if(busy) return; busy = true; handBack();
+              say(A(slide, "hint3"), ()=>{ busy = false; }); };
+            /* user 2026-12-14 «lagoo isko»: the first idle says the hint-3 line ONCE with the hand; then the hand only */
+            let h3Said = false;
+            state.idleReplay = ()=>{ const nh = document.getElementById("nudgeHand");
+              if(!(nh && nh.classList.contains("show"))) handBack();
+              if(!h3Said && !busy){ h3Said = true; busy = true; say(A(slide, "hint3"), ()=>{ busy = false; }); }
+              return true; };
           }
         });
       };
@@ -22449,8 +22570,8 @@ if(document.fonts && document.fonts.load){
        it never competes with the lesson's own voice. The pictures are kept, decoded, until the game
        has started. */
     const D = "assets/MatraRunner/";
-    const ART_V = "ab04d98a3ae7", AUD_V = "d76b8f0a03ac";
-    const imgs = "bg_hills.webp,bg_mountains.webp,bg_sky.webp,bg_valley.webp,bridge_deck.webp,bridge_post.webp,bridge_wall.webp,bush_1.webp,bush_2.webp,coin.webp,gate_correct.webp,gate_neutral.webp,gate_wrong.webp,heart_empty.webp,heart_full.webp,hedge.webp,lantern.webp,ob_beam.webp,ob_block.webp,ob_log.webp,ob_thorns.webp,panel3.webp,pillar_1.webp,pillar_2.webp,plate.webp,rail.webp,star_empty.webp,star_full.webp,swifty_bump.webp,swifty_cheer.webp,swifty_fall.webp,swifty_happy.webp,swifty_hit.webp,swifty_jump.webp,swifty_lean_left.webp,swifty_lean_right.webp,swifty_run.webp,swifty_slide.webp,swifty_stumble.webp,tex_grass.webp,tex_path.webp,tree_1.webp,tree_2.webp,tree_3.webp,ui_badge.webp,ui_banner.webp,ui_btn.webp,coin.svg".split(",").filter(Boolean);
+    const ART_V = "6ca03fc000f0", AUD_V = "8514a6f830f7";
+    const imgs = "coin.svg".split(",").filter(Boolean);
     const vid = (()=>{ try{ const v = document.createElement("video");
                        return v.canPlayType('video/webm; codecs="vp9"') ? "bg_valley.webm" : "bg_valley.mp4"; }
                      catch(e){ return "bg_valley.mp4"; } })();
@@ -23580,6 +23701,9 @@ function mountSlide(idx){
     if(isPlaying || state.revealing || state.demoRunning || (state.ownsAudio && !state.replayAudio)) return;
     state.audioReplays++;
     SwiftPAL.emit("audio_replay", { slide_id: slide.id, phase: slide.phase, count: state.audioReplays });
+    /* [HI03] QA 2026-12-14 BUG_01 / BUG_06: a replay may open with a silent part (the word lit akshar by akshar)
+       before its line - आगे is grey and dead from the tap, not only once the voice starts */
+    window.__hi03ReplayAt = performance.now();
     if(state.replayAudio){ state.replayAudio(); navUnlock(); } else autoPlayChain(slide, navUnlock);
   };
   $("audioChip").onclick = replaySlideAudio;
@@ -24213,6 +24337,8 @@ function boot(){
      the speaker keeps its normal look (no grey), and an explicit replay after that still replays at once. */
   const sgVo = $("sgVo"); if(sgVo) sgVo.onclick = (e)=>{ e.stopPropagation();
     if(typeof window.landingTrainReady === "function" && !window.__ltReady) return;
+    /* [HI03] QA 2026-12-14 BUG_01: the title's speaker greys the Play button until its line is over */
+    window.__hi03CoverSpk = performance.now(); window.__hi03CoverHeard = false;
     playLanding(true); };   /* true = an explicit replay never waits for the train */
   // ---- [engine JS] r4/P2 boot loader: loader.gif until assets warm, then it dismisses ITSELF into
   // the landing (NO tap gate). DUAL auto-dismiss (window 'load' OR a 2.5s watchdog — never strand the
