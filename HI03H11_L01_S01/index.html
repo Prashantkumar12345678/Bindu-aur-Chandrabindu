@@ -11841,7 +11841,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       if(seq){ quietSince = 0; heard = true; } else if(!quietSince) quietSince = now;
       const settled = !seq && now - quietSince >= 700;
       if(window.__spkIntro && ((heard && settled) || (!heard && now - openAt > 8000))) window.__spkIntro = false;
-      const busy = !settled || !!state.locked || window.__spkIntro;
+      const busy = !settled || !!state.locked || window.__spkIntro || window.__hi03Leaving === state.idx;   /* [HI03] BUG_16 */
       if(typeof swMood !== "undefined" && swMood === "tryagain"){
         if(!sadAt){ sadAt = now; sadHeard = false; }
         if(seq) sadHeard = true;
@@ -17096,11 +17096,11 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
               withHand3(()=>{ if(typeof handOnAnswer === "function") handOnAnswer(right, slide); }); };
             state.replayAudio = ()=>{ if(busy) return; busy = true; handBack();
               say(A(slide, "hint3"), ()=>{ busy = false; }); };
-            /* user 2026-12-14 «lagoo isko»: the first idle says the hint-3 line ONCE with the hand; then the hand only */
-            let h3Said = false;
+            /* QA 2026-12-15 «idr idle VO "ye sahi shabd hai" play nahi ho raha»: EVERY idle says the hint-3 line with the
+               hand on the answer (was: once, then the hand only) */
             state.idleReplay = ()=>{ const nh = document.getElementById("nudgeHand");
               if(!(nh && nh.classList.contains("show"))) handBack();
-              if(!h3Said && !busy){ h3Said = true; busy = true; say(A(slide, "hint3"), ()=>{ busy = false; }); }
+              if(!busy){ busy = true; say(A(slide, "hint3"), ()=>{ busy = false; }); }
               return true; };
           }
         });
@@ -19140,6 +19140,7 @@ function mountSlide(idx){
     /* [r145] QA BUG_09: grey = deaf. The speaker ignores taps for the whole of the page's opening voice
        (window.__spkIntro) and in the gaps of a sequence (body.spk-busy), not only while a clip plays */
     if(window.__spkIntro || document.body.classList.contains("spk-busy")) return;
+    if(window.__hi03Leaving === state.idx) return;   /* [HI03] BUG_16: leaving this page */
     if(isPlaying || state.revealing || state.demoRunning || (state.ownsAudio && !state.replayAudio)) return;
     state.audioReplays++;
     SwiftPAL.emit("audio_replay", { slide_id: slide.id, phase: slide.phase, count: state.audioReplays });
@@ -19373,6 +19374,9 @@ function completeSlide(success){
   }
   // advance only AFTER the correct-answer confetti has landed (to the gate AND to the next slide alike).
   const fromIdx = state.idx, nextIdx = state.idx + 1;
+  /* [HI03] QA 2026-12-15 BUG_16: from the आगे tap until the next page mounts, the speaker is grey and deaf */
+  window.__hi03Leaving = fromIdx; try{ document.body.classList.add("spk-busy"); }catch(e){}
+  if(typeof stopNudge === "function") stopNudge();
   const next = CARD.slides[nextIdx];
   /* [28h] ONE GATE PER ROUND, NOT PER PHASE NAME.
      `independent` and `practice` are two names for round 3 (Yasir 2026-07-28), so a card that uses
