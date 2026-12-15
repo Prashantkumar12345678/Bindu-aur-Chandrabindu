@@ -4515,6 +4515,9 @@ body.hi03-sad :is(.sf-opt, .fj-pad){ pointer-events:none !important; }
   pointer-events:none !important; opacity:.4 !important; filter:grayscale(.6); }
 
 
+body:has(.mx-mic.mx-rec) :is(.audio-chip, .tut-audio){ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; }
+
+
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=3a2e74fcbcd8"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=3a2e74fcbcd8"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=3a2e74fcbcd8">
 <style id="bundleLetterGlow">
@@ -19141,6 +19144,7 @@ function mountSlide(idx){
        (window.__spkIntro) and in the gaps of a sequence (body.spk-busy), not only while a clip plays */
     if(window.__spkIntro || document.body.classList.contains("spk-busy")) return;
     if(window.__hi03Leaving === state.idx) return;   /* [HI03] BUG_16: leaving this page */
+    if(document.querySelector(".mx-mic.mx-rec")) return;   /* [HI03] QA 2026-12-15: deaf while the mic is listening (T3-T6) */
     if(isPlaying || state.revealing || state.demoRunning || (state.ownsAudio && !state.replayAudio)) return;
     state.audioReplays++;
     SwiftPAL.emit("audio_replay", { slide_id: slide.id, phase: slide.phase, count: state.audioReplays });
