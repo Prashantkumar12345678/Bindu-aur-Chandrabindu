@@ -171,6 +171,9 @@ body.is-start{background:#47BCFD;}
 
 
 .opt-grid{display:grid;gap:20px;flex:1;min-height:0;width:100%;max-width:1100px;align-items:center;align-content:center;justify-content:center;}
+.opt-grid.cols-2{grid-template-columns:repeat(2,minmax(0,300px));}
+.opt-grid.cols-3{grid-template-columns:repeat(3,minmax(0,260px));}
+.opt-grid.cols-4{grid-template-columns:repeat(4,minmax(0,230px));}
 
 .opt-cell{background:#fff;border:2px solid #EEF3FA;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s,box-shadow .15s;padding:12px;min-height:210px;box-shadow:0 12px 28px rgba(11,61,140,.14),0 2px 6px rgba(11,61,140,.06);}
 .opt-cell:hover{transform:translateY(-3px);border-color:var(--selected);box-shadow:0 8px 20px rgba(56,106,246,.18);}
@@ -432,8 +435,15 @@ body.is-start{background:#47BCFD;}
 .count-row.dense .count-item .count-badge{min-width:32px;height:32px;font-size:20px;top:-10px;right:-10px;padding:0 5px;}
 .count-set.dense{flex-wrap:wrap;max-width:700px;gap:12px;padding:22px 26px 16px;}
 .count-set.dense .cobj-img{width:52px;height:52px;} .count-set.dense .cobj-emoji{font-size:42px;}
+
+.count-row.arr-circle{position:relative;width:440px;height:380px;margin:0 auto;flex-wrap:nowrap;}
+.count-row.arr-circle .count-item{width:118px;height:118px;}
+.count-row.arr-circle .count-item .cobj-img{width:88px;height:88px;} .count-row.arr-circle .count-item .cobj-emoji{font-size:72px;}
+.count-row.arr-two_groups{display:flex;align-items:center;justify-content:center;gap:26px;flex-wrap:nowrap;}
 .count-cluster{display:flex;flex-wrap:wrap;gap:14px;max-width:320px;align-items:center;justify-content:center;
   padding:16px;border-radius:22px;background:#FBFDFF;border:2px dashed #E0E8F4;}
+.count-row.arr-two_groups .count-item{width:118px;height:118px;border-radius:18px;}
+.count-row.arr-two_groups .count-item .cobj-img{width:86px;height:86px;} .count-row.arr-two_groups .count-item .cobj-emoji{font-size:70px;}
 .count-plus{font-family:var(--font-hi);font-weight:800;font-size:34px;color:var(--navy);opacity:.75;}
 
 .combine-stage{flex:1;display:flex;align-items:center;justify-content:center;width:100%;}
@@ -474,6 +484,7 @@ body.is-start{background:#47BCFD;}
 .count-item.act-item .count-badge{min-width:34px;height:34px;font-size:22px;top:-10px;right:-10px;}
 .count-item.act-go{animation:actGo .5s cubic-bezier(.5,-0.2,.7,1) forwards;pointer-events:none;}
 @keyframes actGo{0%{transform:scale(1);opacity:1;}55%{transform:translateY(-120px) scale(.5);opacity:.8;}100%{transform:translateY(-220px) scale(.1);opacity:0;}}
+.count-stage.act-pop .count-item.act-go{animation:popGo .45s ease forwards;}
 @keyframes popGo{0%{transform:scale(1);opacity:1;}45%{transform:scale(1.3);opacity:1;}100%{transform:scale(.2);opacity:0;}}
 
 .count-stage.dragmatch .count-row.show-set{margin-top:8px;}
@@ -548,6 +559,7 @@ body.is-start{background:#47BCFD;}
 .ord-strip{display:flex;align-items:flex-end;justify-content:center;gap:20px;min-height:200px;
   border-radius:22px;background:#FBFDFF;border:2px solid #E7EEF8;box-shadow:0 5px 12px rgba(11,61,140,.07);padding:16px 24px;}
 .ord-slot{width:158px;min-height:176px;display:flex;align-items:flex-end;justify-content:center;border-radius:18px;border:3px dashed #A9CBFF;background:#F3F7FF;position:relative;padding-bottom:8px;}
+.ord-slot .ord-slotnum{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:var(--font-hi);font-weight:800;color:#A9CBFF;font-size:24px;}
 .ord-slot.active{border-color:#386AF6;box-shadow:0 0 0 4px rgba(56,106,246,.18);animation:pulseSlot 1.3s ease-in-out infinite;}
 .ord-slot.filled{border-style:solid;border-color:#F5C24B;background:#FFF6DF;}
 .ord-tray{display:flex;align-items:flex-end;justify-content:center;gap:28px;min-height:170px;flex-wrap:wrap;}
@@ -823,7 +835,10 @@ body.loaded .sg-acell{animation-play-state:running;}
 .nudge-hand{position:absolute;width:96px;height:96px;z-index:55;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22));animation:nudgeMove 1s ease-in-out infinite;display:none;}
 .nudge-hand img{width:100%;height:100%;object-fit:contain;}
 .nudge-hand.show{display:block;}
-@keyframes nudgeMove{0%,100%{transform:translateY(2px);}50%{transform:translateY(-14px);}}  
+@keyframes nudgeMove{0%,100%{transform:translateY(2px);}50%{transform:translateY(-14px);}}
+
+.nudge-hand.hand-sm{width:56px;height:56px;animation-name:nudgeMoveSm;}
+@keyframes nudgeMoveSm{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}  
 
 
 
@@ -1283,6 +1298,9 @@ body.is-start .phase-gate{
 
 .opt-cell{min-height:184px;}
 .opt-cell .pic-img{width:118px;height:118px;}
+.opt-grid.cols-2{grid-template-columns:repeat(2,minmax(0,264px));}
+.opt-grid.cols-3{grid-template-columns:repeat(3,minmax(0,229px));}
+.opt-grid.cols-4{grid-template-columns:repeat(4,minmax(0,202px));}
 .stage:not(.tut) .q-row:not(:has(> .stimulus-pic)) .opt-cell{min-height:264px;}
 
 .stage:not(.tut) .q-row:not(:has(> .stimulus-pic)) .opt-cell .pic-img{width:160px;height:160px;}
@@ -2101,6 +2119,7 @@ body.is-start .phase-gate{
 .coach-face .tr-card.snapped .tr-pic{ width:62px; height:62px; }
 .coach-face .tr-card.snapped .tr-emoji{ font-size:50px; }
 .coach-face .tr-card.snapped .tr-cardlbl{ font-size:17px; }
+.coach-face .tr-card.k-picture.snapped .tr-pic{ width:80px; height:80px; }
 .coach-face:not(.multi) .tr-card.snapped .tr-pic{ width:84px; height:84px; }
 .coach-face:not(.multi) .tr-card.snapped .tr-cardlbl{ font-size:19px; }
 .coach-face .tr-matra{ font-size:36px; }
@@ -2538,6 +2557,12 @@ body.auto-next #navBtn{ visibility:hidden; pointer-events:none; }
   opacity:0; transform:translateY(-4px) scale(.7);
   transition:opacity .22s ease, transform .22s cubic-bezier(.34,1.4,.6,1); }
 .coach-label .tr-lblmatra.in{ opacity:1; transform:none; }
+
+
+.tr-card.k-picture{ position:relative; }
+
+.tr-card.k-picture .tr-pic, .tr-card.k-picture .tr-emoji{ transition:transform .22s cubic-bezier(.34,1.4,.6,1); }
+.tr-card.k-picture.tr-revealing .tr-pic, .tr-card.k-picture.tr-revealing .tr-emoji{ transform:translateY(-15px); }
 .tr-card .tr-revealword{
   position:absolute; left:50%; bottom:5px; transform:translate(-50%,6px);
   font-family:var(--font-hi); font-size:19px; font-weight:800; line-height:1.2;
@@ -2803,6 +2828,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .tr-tray .tr-card.k-word .tr-pic{ width:54px; height:54px; }
 .tr-tray .tr-card.k-word .tr-emoji{ font-size:40px; }
 .tr-tray .tr-card.k-word .tr-cardlbl{ font-size:32px; }
+.tr-tray .tr-card.k-picture .tr-pic{ width:100px; height:100px; }
 
 .coach-face .tr-card.snapped .tr-pic, .coach-face .tr-card.snapped .tr-emoji{ display:none; }
 .coach-face .tr-card.k-word.snapped .tr-cardlbl,
@@ -2820,6 +2846,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .sc-opt.sc-textonly{ min-height:110px; justify-content:center; }
 .sc-opt.sc-textonly .sc-optlbl{ font-size:36px; }
 @media (prefers-reduced-motion:reduce){ .sc-sentence.sc-reading{ animation:none; } }
+
+
+
+
+.coach-label .tr-slotpic.tr-slot-obj_pul{ width:96px; height:84px; max-width:96px; max-height:84px; }
 .coach-label:has(.tr-slotpic){ height:96px; box-sizing:border-box; }
 
 
@@ -3118,10 +3149,12 @@ body.spk-busy .tut-audio{ pointer-events:none !important; opacity:.45; filter:gr
 .pl-card{ position:relative; width:330px; height:400px; border-radius:30px; background:#fff; cursor:default;
   border:5px solid #CFE0F7; box-shadow:0 14px 28px rgba(11,61,140,.14); display:flex; flex-direction:column;
   align-items:center; justify-content:center; gap:10px; font-family:var(--font-hi); padding:0; }
+.pl-c0{ border-color:#7FD1B9; background:#F2FBF8; } .pl-c1{ border-color:#B9A3F0; background:#F6F2FF; }
 .pl-pic{ width:200px; height:180px; display:flex; align-items:center; justify-content:center; }
 .pl-pic img{ max-width:100%; max-height:100%; object-fit:contain; } .pl-emoji{ font-size:130px; line-height:1; }
 .pl-word{ font-size:84px; font-weight:800; color:var(--navy,#0B3D8C); line-height:1.1; }
 .pl-card.pl-live{ cursor:pointer; animation:plPulse 1.6s ease-in-out infinite; }
+.pl-card.pl-c1.pl-live{ animation-delay:.8s; }
 @keyframes plPulse{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.03); } }
 .pl-card.pl-now{ animation:none; transform:scale(1.06); box-shadow:0 0 0 8px rgba(255,206,46,.6), 0 14px 28px rgba(11,61,140,.18); }
 
@@ -3171,6 +3204,9 @@ body:not(.is-start,.is-end) .stage:has(#slideHost > .fj-stage) {
 .fj-pond-bloom{ position:absolute; left:var(--bloom-x); top:var(--bloom-y);
   width:var(--bloom-size,82px); aspect-ratio:1; translate:-50% -50%; opacity:.87;
   animation:fjBloomDrift 5.8s var(--bloom-phase) ease-in-out infinite; }
+.fj-pond-bloom-pink{ --bloom-x:10%; --bloom-y:25%; --bloom-phase:-2s; }
+.fj-pond-bloom-lilac{ --bloom-x:90%; --bloom-y:41%; --bloom-phase:-8s; --bloom-size:73px; --bloom-hue:-45deg; }
+.fj-pond-bloom-gold{ --bloom-x:13%; --bloom-y:75%; --bloom-phase:-12s; --bloom-size:68px; --bloom-hue:47deg; }
 .fj-pond-bloom i{ display:block; width:100%; height:100%; background:var(--fj-lotus-art) 100% 0 / 400% 100% no-repeat;
   filter:hue-rotate(var(--bloom-hue,0deg)) drop-shadow(0 3px 2px #0e5a5460);
   animation:fjAmbientBloom 15s var(--bloom-phase) steps(1,end) infinite; }
@@ -3816,6 +3852,7 @@ body:not(.is-start,.is-end) #stage.g0d-background::before, #stage[data-slide="G0
 
 .pl-stage.pl-demo .pl-card{ width:300px; height:auto; min-height:300px; padding:18px 10px 14px; border:6px solid #8EC5FF;
   border-radius:30px; box-shadow:0 10px 24px rgba(11,61,140,.12); }
+.pl-stage.pl-demo .pl-card.pl-c1{ border-color:#8EC5FF; }
 .pl-stage.pl-demo{ gap:80px; }
 
 
@@ -4224,6 +4261,7 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
 
 .tr-card .tr-revealword{ background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important;
   font-size:34px !important; bottom:4px !important; color:var(--navy-dk,#0B3D8C) !important; }
+.tr-card.k-picture.tr-revealing .tr-pic, .tr-card.k-picture.tr-revealing .tr-emoji{ transform:translateY(-22px) !important; }
 
 
 .bl-coach .tr-word.hl-okword{ scale:1.15; transition:scale .2s ease; }
@@ -4239,10 +4277,24 @@ body.auto-next #navBtn.nav-btn, body.auto-next #navBtn.nav-btn.active{ visibilit
 
 #stage[data-slide="P1"] .bl-coach .tr-slotpic{ translate:0 18px !important; }
 #stage[data-slide="P1"] .tr-tray{ translate:0 -26px !important; }
+
+
+.tr-card.k-picture.tr-revealing .tr-pic, .tr-card.k-picture.tr-revealing .tr-emoji{ transform:translateY(-24px) scale(.8) !important; }
+
+.tr-tray .tr-card.k-picture.tr-revealing .tr-pic, .tr-tray .tr-card.k-picture.tr-revealing .tr-emoji{ transform:translateY(-32px) scale(.8) !important; }
 .coach-face .tr-card .tr-revealword{ display:none !important; }
+.coach-face .tr-card.k-picture.tr-revealing .tr-pic, .coach-face .tr-card.k-picture.tr-revealing .tr-emoji{ transform:none !important; }
+
+
+.coach-face .tr-card.k-picture.hl-okpic{ scale:1.18; transition:scale .2s ease; }
+.coach-face .tr-card.k-picture{ transition:scale .2s ease; }
 #stage .bl-coach .coach-label.sg-say .sg-sign i{ background:#FF8A00 !important; }
 #stage .bl-coach .coach-label.sg-say .sg-sign b{ border-color:#FF8A00 !important; }
 #stage .bl-coach .coach-label.sg-say .sg-ring{ border-color:#FF8A00 !important; }
+
+
+.coach-face .tr-card.k-picture.hl-okpic .tr-cardlbl{ color:#FF8A00 !important; -webkit-text-fill-color:#FF8A00 !important;
+  text-shadow:1.5px 0 0 #3A2410, -1.5px 0 0 #3A2410, 0 1.5px 0 #3A2410, 0 -1.5px 0 #3A2410, 1px 1px 0 #3A2410, -1px 1px 0 #3A2410, 1px -1px 0 #3A2410, -1px -1px 0 #3A2410 !important; }
 #stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label.sg-say :is(.sg-anu, .sg-chb) i{ background:#FF8A00 !important; }
 #stage.bl-basketsign .bl-body:not(.bl-plate-plain) .coach-label.sg-say .sg-chb b{ border-color:#FF8A00 !important; }
 
@@ -7023,8 +7075,12 @@ function startNudge(slide, target){
 function stopNudge(){
   clearTimeout(state.nudgeTimer);
   if(state._handTravel){ try { state._handTravel.cancel(); } catch(e){} state._handTravel = null; }
-  $("nudgeHand").classList.remove("show");
+  $("nudgeHand").classList.remove("show", "hand-sm");
 }
+/* [HI03] user 2026-12-15 (G0): «hand nudge word ka uppar na aaye, box mai jo word likha hai uska just nicha and thoda
+   chota hand nudge, bss screen ka bahar cutta na dikhe» - on these pages the drag hand starts INSIDE the word card,
+   just under its word, at a smaller size, so it is never clipped by the stage's bottom edge */
+const HAND_IN_CARD = new Set(["G0", "G3", "P2"]);   /* user 2026-12-15: G3 and P2 too (P2: under the word hint 3 shows) */
 /* [28o] ON A DRAG, THE HAND SHOWS THE MOVE — it does not just sit on the tile.
    Yasir 2026-07-28: "on drag, the hand nudge guides the student precisely... move the hand nudge from
    the question card to the answer card." A static hand on the tile says "this one" but never says WHERE
@@ -7042,10 +7098,19 @@ function travelNudge(fromEl, toEl, slide){
   const nh = $("nudgeHand");
   const sw = document.querySelector(".slide-stage").getBoundingClientRect();
   const scale = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scale")) || 1;
+  const lbl = HAND_IN_CARD.has(slide.id) && fromEl.matches(".tr-card") && fromEl.querySelector(".tr-cardlbl, .tr-revealword");
+  const HALF = lbl ? 28 : 48;                               /* .hand-sm is 56 px, the usual hand 96 */
+  nh.classList.toggle("hand-sm", !!lbl);
   const at = (el)=>{ const r = el.getBoundingClientRect();
-    return { left: (r.left - sw.left)/scale + r.width/scale/2 - 48,
+    return { left: (r.left - sw.left)/scale + r.width/scale/2 - HALF,
              top:  (r.top  - sw.top )/scale + r.height/scale + 4 }; };
   const a = at(fromEl), b = at(toEl);
+  if(lbl){
+    /* fingertip just under the word (clear of it at the top of its smaller bounce), never past the stage */
+    const lr = lbl.getBoundingClientRect(), stageH = sw.height/scale;
+    a.top = Math.min((lr.bottom - sw.top)/scale + 8, stageH - 2 * HALF);
+    b.top = Math.min(b.top, stageH - 2 * HALF);
+  }
   nh.style.left = a.left + "px"; nh.style.top = a.top + "px";
   nh.classList.add("show","hint-glow");
   state._handTravel = nh.animate(
@@ -13865,16 +13930,17 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
               SwiftPAL.emit("hint_shown", { slide_id: slide.id, level: 3 });
               lockToBin(tile, want);
               /* [r25] from the card the child is holding to the cart it belongs in */
-              withHand3(()=> train.nudgeTo(want, tile, slide));
-              if(train.coaches[want]) train.coaches[want].el.classList.add("is-nudge");
-              tile.classList.add("hl-answer");
-              /* user 2026-12-07 «P2 3rd hint mein word bhi rahe option mein»: the picture card shows its word too */
+              /* user 2026-12-07 «P2 3rd hint mein word bhi rahe option mein»: the picture card shows its word too.
+                 [HI03] user 2026-12-15: the word goes in FIRST, so the hand can sit just under it (HAND_IN_CARD) */
               if(d.kind === "picture" && !tile.querySelector(".tr-revealword")){
                 const w = document.createElement("span");
                 w.className = "tr-revealword ink-glyph"; w.textContent = tile.dataset.word || "";
                 tile.appendChild(w); tile.classList.add("tr-revealing");
                 requestAnimationFrame(()=> w.classList.add("in"));
               }
+              withHand3(()=> train.nudgeTo(want, tile, slide));
+              if(train.coaches[want]) train.coaches[want].el.classList.add("is-nudge");
+              tile.classList.add("hl-answer");
               say(clip(tile.dataset.h3) || A(slide, "hint3") || A(slide, "hint2")
                   || A(slide, "hint") || A(slide, "try_again"), ()=>{});
             }
@@ -15928,8 +15994,8 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       quietSince = 0;
       const at = state.idx;
       if(typeof pointNudgeAt === "function") pointNudgeAt(nb);
-      if(voSpentAt === at) return;            /* already said on this page: the hand only, no voice */
-      voSpentAt = at;
+      /* QA 2026-12-15 «T2 m jb hand nudge aata h next button pr and user idle rhe to IDLE VO play nhi ho rha»: every
+         idle (10 s of quiet after the last line ends) brings the hand AND the line again - not once per page */
       nudgeAt = at; b.classList.add("hi03-navnudge");
       say(clip("vo_nav_nudge"), ()=>{});
     }, 200);
@@ -19055,6 +19121,9 @@ function mountSlide(idx){
     /* [HI03] QA 2026-12-14 BUG_01 / BUG_06: a replay may open with a silent part (the word lit akshar by akshar)
        before its line - आगे is grey and dead from the tap, not only once the voice starts */
     window.__hi03ReplayAt = performance.now();
+    /* [HI03] QA 2026-12-15 BUG_12: the speaker greys आगे out, so the idle hand on it goes away at the tap
+       (a replay that says «इस बटन पर टैप कीजिए।» brings it back itself, with आगे in colour) */
+    if(typeof stopNudge === "function") stopNudge();
     if(state.replayAudio){ state.replayAudio(); navUnlock(); } else autoPlayChain(slide, navUnlock);
   };
   $("audioChip").onclick = replaySlideAudio;
