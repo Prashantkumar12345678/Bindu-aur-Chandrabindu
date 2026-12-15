@@ -4507,6 +4507,14 @@ body.hi03-loading #sgBtn{ visibility:hidden !important; opacity:0 !important; po
 .hi03-load.hi03-load-out{ opacity:0; transform:translateX(-50%) scale(.85); }
 
 
+body:is(.spk-busy, .hi03-sad) .tr-tray .tr-card:not(.dragging),
+body:is(.spk-busy, .hi03-sad) #slideHost:not(:has(.tr-tray)) .bl-coach,
+body.hi03-sad :is(.sf-opt, .fj-pad){ pointer-events:none !important; }
+
+.tr-tray:has(.tr-card[data-only]:not(.snapped)) .tr-card:not([data-only]):not(.snapped){
+  pointer-events:none !important; opacity:.4 !important; filter:grayscale(.6); }
+
+
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="assets/Images/bg_sky.webp?v=3a2e74fcbcd8"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_0.webp?v=3a2e74fcbcd8"><link rel="preload" as="image" fetchpriority="high" href="assets/Images/balloon_cover_9.webp?v=3a2e74fcbcd8">
 <style id="bundleLetterGlow">
@@ -6302,6 +6310,8 @@ function _fitSkyHole(){
         window.__hi03CoverSpk = 0;
     }
     if(document.body) document.body.classList.toggle("hi03-coverspk", !!window.__hi03CoverSpk);
+    /* [HI03] QA 2026-12-15 BUG_14: Swiftee's sad (wrong-answer) face also holds the options (hi03_styles.css) */
+    if(document.body) document.body.classList.toggle("hi03-sad", typeof swMood !== "undefined" && swMood === "tryagain");
     /* [HI03] user 2026-12-09 «baki screen mai pehle next button aata hai gray, VO khatam hone se pehle»: आगे is marked
        once it has been shown in colour (no voice line on); until then a line keeps it hidden, not grey. A new page
        starts it unmarked again (the button is made inactive on every mount). */
@@ -6685,6 +6695,19 @@ function _av(src){
   if(typeof src !== "string" || src.indexOf("assets/Audio/") < 0) return src;
   return src.indexOf("?") >= 0 ? src : src + "?v=" + __AUDIO_V;
 }
+/* [HI03] QA 2026-12-15 BUG_13 «idle in another tab, come back -> VO echo»: the watchdog counts only the time the
+   page was ON SCREEN. A hidden tab suspends the voice (lesson pause), but plain timers kept running, so the watchdog
+   "ended" the held clip, the chain started the next line into the suspended context, and on return both sounded. */
+/* [HI03] BUG_13: the page is away (hidden tab / lesson pause) - idle reminders neither count nor speak then */
+function _away(){ return !!(window.__lessonPaused || document.hidden); }
+function _voWatch(ms, onDue, live){
+  const p0 = window.__pausedMs || 0, t0 = Date.now();
+  const chk = ()=>{ if(!live()) return;
+    if(window.__lessonPaused || document.hidden){ setTimeout(chk, 500); return; }
+    const shown = Date.now() - t0 - ((window.__pausedMs || 0) - p0);
+    if(shown >= ms) onDue(); else setTimeout(chk, Math.max(50, ms - shown)); };
+  setTimeout(chk, ms);
+}
 function play(src, onEnd){
   src = _av(src);
   stopAudio(); setPlaying(true);
@@ -6708,9 +6731,9 @@ function play(src, onEnd){
       a.onended=fire; a.onerror=onFail;
       /* [HI03 2026-12-14] WATCHDOG for the element path too: armed from the clip's real length once
          known, and a hard 30 s cap if the file stalls before its length is ever known */
-      const _wdCap=setTimeout(()=>{ if(!handled) fire(); },30000);
-      a.addEventListener("loadedmetadata",()=>{ if(isFinite(a.duration)){ clearTimeout(_wdCap);
-        setTimeout(fire, ((_tw ? Math.min(_tw[1],a.duration)-_tw[0] : a.duration) * 1000) + 3000); } },{ once:true });
+      let _wdKnown=false; _voWatch(30000, ()=>{ if(!handled && !_wdKnown) fire(); }, ()=> !done && myGen===_audioGen);
+      a.addEventListener("loadedmetadata",()=>{ if(isFinite(a.duration)){ _wdKnown=true;
+        _voWatch(((_tw ? Math.min(_tw[1],a.duration)-_tw[0] : a.duration) * 1000) + 3000, fire, ()=> !done && myGen===_audioGen); } },{ once:true });
       /* [30n] AN AUTOPLAY REFUSAL IS NOT A MISSING FILE. NotAllowedError/AbortError fire on every load
          before the child's first gesture; treating them as a load failure is what made a game with perfect
          human VO speak the OS voice on the landing. fire() here is NOT optional — play() already ran
@@ -6739,7 +6762,7 @@ function play(src, onEnd){
         /* [HI03 2026-12-14] WATCHDOG: if `ended` never arrives (context stalled, device glitch) the screen
            must not wait for ever - clip length + 3 s grace, then the chain moves on. fire() is once-only
            and generation-guarded, so a normal end or a newer clip makes this a no-op. */
-        setTimeout(fire, (_curVoMs || 0) + 3000);
+        _voWatch((_curVoMs || 0) + 3000, fire, ()=> !done && myGen===_audioGen);
       }catch(e){ try{source.disconnect();}catch(_){} currentVoiceSource=null; htmlFallback(); }
     }).catch(htmlFallback);
   } else { setTimeout(fire, 800); }   // [30o] no src: silent beat, never TTS
@@ -7341,6 +7364,7 @@ function armIdleVo(){
     // slide — measured in-browser, which is the only way this was visible. Slide teardown is what
     // really ends the watch, and after a correct answer the hold simply means nothing more is spoken.
     if(state.locked || state.hintActive || isPlaying || state.revealing || state.demoRunning){ _idleSince = 0; return; }
+    if(_away()){ _idleSince = 0; return; }   /* [HI03] QA 2026-12-15 BUG_13: another tab is not "idle on this page" */
     /* [HI03] QA 2026-12-14 BUG_07 case 3 / BUG_09 case 3: no reminder while the child is holding a card */
     if(document.querySelector(".dragging")){ _idleSince = 0; return; }
     if(!_idleSince){ _idleSince = Date.now(); return; }
@@ -15949,6 +15973,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
     let idleT = 0, over = false;
     const arm = ()=>{ clearTimeout(idleT); idleT = setTimeout(remind, 13000); };
     const remind = ()=>{ if(over || !live() || !mic.isConnected) return;
+      if(typeof _away === "function" && _away()){ arm(); return; }   /* QA 2026-12-15 BUG_13: not while the tab is away */
       if(typeof pointNudgeAt === "function") pointNudgeAt(mic);
       sayOpt(clip(nudgeId), ()=>{ if(!over && live()) arm(); }); };
     requestAnimationFrame(()=>{
@@ -15988,7 +16013,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       const ok = !!(sl && sl.phase === "tutorial" && nb && nb.classList.contains("active") && nb.classList.contains("hi03-seen")
                  && b && !b.classList.contains("is-start") && !b.classList.contains("hi03-vo")
                  && !(typeof isPlaying !== "undefined" && isPlaying) && !state.locked);
-      if(!ok){ quietSince = 0; return; }
+      if(!ok || (typeof _away === "function" && _away())){ quietSince = 0; return; }   /* BUG_13: a hidden tab is not idle */
       if(!quietSince){ quietSince = performance.now(); return; }
       if(performance.now() - quietSince < 10000) return;
       quietSince = 0;
@@ -16182,7 +16207,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       const armIdle = ()=>{ clearTimeout(idleT); if(done || d.demo) return;
         idleT = setTimeout(()=>{
           if(!alive() || done || !open) return;
-          if(isPlaying || document.body.classList.contains("hi03-vo")){ armIdle(); return; }
+          if(isPlaying || document.body.classList.contains("hi03-vo") || (typeof _away === "function" && _away())){ armIdle(); return; }
           /* QA 2026-12-14 BUG_02: the cards already pulse - no hand here, the line only */
           say(A(slide, "tap"), ()=> armIdle());
         }, 10000); };
