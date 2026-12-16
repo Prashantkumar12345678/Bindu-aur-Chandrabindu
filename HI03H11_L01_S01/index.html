@@ -7,6 +7,25 @@
      (Translate rewrites the text the engine drives). The lesson is never to be translated. -->
 <meta name="google" content="notranslate">
 <script>
+(function(){
+  /* QA 2026-12-16 BUG_18 «Tapping speaker results in ghost animation» (T4 पतंग / T6 ऊँट): a GREY speaker (pointer-events:none)
+     let the tap fall through to the word card under it, which said its word again with the split animation. A tap
+     on a disabled speaker now stops there - nothing under it reacts. Registered FIRST (here, before any engine listener) so no earlier capture handler sees it. */
+  ["pointerdown", "pointerup", "click", "touchstart", "mousedown"].forEach(ev => window.addEventListener(ev, (e)=>{
+    if(!document.body) return;
+    const pt = (e.touches && e.touches[0]) || e, x = pt.clientX, y = pt.clientY;
+    if(x == null) return;
+    const top = e.target && e.target.closest ? e.target : null;
+    if(top && top.closest(".tut-audio, .audio-chip, .sg-vo")) return;          /* a live speaker took the tap itself */
+    for(const sp of document.querySelectorAll(".tut-audio, .audio-chip")){
+      const r = sp.getBoundingClientRect(); if(r.width < 2 || r.height < 2) continue;
+      const cs = getComputedStyle(sp);
+      if(cs.display === "none" || cs.visibility === "hidden" || +cs.opacity === 0) continue;
+      if(x < r.left || x > r.right || y < r.top || y > r.bottom) continue;
+      e.stopImmediatePropagation(); e.preventDefault(); return;   /* on a speaker, but it did not take it: it is disabled */
+    }
+  }, true));
+})();
 /* [r139] QA BUG_02 - "when I switch tab or even minimise the browser it should pause, and when I get back to
    it, it should resume". Installed before anything else on the page, so it sees every sound source the
    lesson and the game create:
@@ -4516,6 +4535,10 @@ body.hi03-sad :is(.sf-opt, .fj-pad){ pointer-events:none !important; }
 
 
 body:has(.mx-mic.mx-rec) :is(.audio-chip, .tut-audio){ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; }
+
+
+body.spk-replay :is(.audio-chip, .tut-audio){ pointer-events:none !important; opacity:.45 !important; filter:grayscale(.75) !important; }
+body.spk-replay .tut-card, body.spk-replay .tut-card *{ pointer-events:none !important; }
 
 
 </style>
@@ -19151,6 +19174,7 @@ function mountSlide(idx){
        (window.__spkIntro) and in the gaps of a sequence (body.spk-busy), not only while a clip plays */
     if(window.__spkIntro || document.body.classList.contains("spk-busy")) return;
     if(window.__hi03Leaving === state.idx) return;   /* [HI03] BUG_16: leaving this page */
+    if(document.body.classList.contains("spk-replay")) return;   /* BUG_18: one replay at a time on T4/T6 */
     if(document.querySelector(".mx-mic.mx-rec")) return;   /* [HI03] QA 2026-12-15: deaf while the mic is listening (T3-T6) */
     if(isPlaying || state.revealing || state.demoRunning || (state.ownsAudio && !state.replayAudio)) return;
     state.audioReplays++;
@@ -19158,6 +19182,18 @@ function mountSlide(idx){
     /* [HI03] QA 2026-12-14 BUG_01 / BUG_06: a replay may open with a silent part (the word lit akshar by akshar)
        before its line - आगे is grey and dead from the tap, not only once the voice starts */
     window.__hi03ReplayAt = performance.now();
+    /* QA 2026-12-16 BUG_18 (T4 पतंग / T6 ऊँट): «tap krte hi speaker gray ho jaye, and jab tak pura animation complete na ho
+       tab tak wapas tap na ho» - on a MEET_PAIR page the tap greys the speaker AND freezes the word card at once; both
+       stay so until the replay (voice + the word's split animation) has been quiet for 0.6 s */
+    if(slide.type === "MEET_PAIR"){
+      const b = document.body, t0 = Date.now(); let q = 0; b.classList.add("spk-replay");
+      const iv = setInterval(()=>{
+        const busy = isPlaying || b.classList.contains("hi03-vo") || !!document.querySelector(".mx-say");
+        if(busy) q = 0; else if(!q) q = Date.now();
+        if((q && Date.now() - q > 600 && Date.now() - t0 > 800) || Date.now() - t0 > 20000 || CARD.slides[state.idx] !== slide){
+          clearInterval(iv); b.classList.remove("spk-replay"); }
+      }, 100);
+    }
     /* [HI03] QA 2026-12-15 BUG_12: the speaker greys आगे out, so the idle hand on it goes away at the tap
        (a replay that says «इस बटन पर टैप कीजिए।» brings it back itself, with आगे in colour) */
     if(typeof stopNudge === "function") stopNudge();
