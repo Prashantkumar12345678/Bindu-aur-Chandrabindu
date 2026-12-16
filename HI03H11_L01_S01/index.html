@@ -7102,6 +7102,9 @@ function stopNudge(){
   clearTimeout(state.nudgeTimer);
   if(state._handTravel){ try { state._handTravel.cancel(); } catch(e){} state._handTravel = null; }
   $("nudgeHand").classList.remove("show", "hand-sm");
+  /* QA 2026-12-16 BUG_18 / BUG_10 retest «ghost animation»: P1's faint card copy that rides with the hand goes WITH the hand
+     (a speaker tap, a hint, a drag, a page change) - it never loops on alone */
+  document.querySelectorAll(".wb-ghost").forEach(g => g.remove());
 }
 /* [HI03] user 2026-12-15 (G0): «hand nudge word ka uppar na aaye, box mai jo word likha hai uska just nicha and thoda
    chota hand nudge, bss screen ka bahar cutta na dikhe» - on these pages the drag hand starts INSIDE the word card,
@@ -7357,7 +7360,7 @@ function armIdleVo(){
      its instruction again over the running game (measured at 11.5 s after entry). */
   if(!slide || slide.type === "CELEBRATION" || slide.type === "MINI_GAME" || !IDLE_VO_PHASES.has(slide.phase)){ stopIdleVo(); return; }
   if(_idleVoTimer) return;                       // ticker already running for this slide
-  const ms = (CARD.scaffold_rules && CARD.scaffold_rules.idle_vo_replay_ms) || 7000;
+  const ms = 12000;   /* QA 2026-12-16 «ideal infinite loop ... 12 second baad VO aaye jis screen mai»: 12 s, every idle */
   _idleVoTimer = setInterval(()=>{
     const s = CARD.slides[state.idx];
     if(!s || s.type === "CELEBRATION" || s.type === "MINI_GAME" || !IDLE_VO_PHASES.has(s.phase)){ stopIdleVo(); return; }
@@ -7366,12 +7369,13 @@ function armIdleVo(){
     // _enableAll() that clears it). Treating it as terminal killed the ticker 0.6s into every guided
     // slide — measured in-browser, which is the only way this was visible. Slide teardown is what
     // really ends the watch, and after a correct answer the hold simply means nothing more is spoken.
-    if(state.locked || state.hintActive || isPlaying || state.revealing || state.demoRunning){ _idleSince = 0; return; }
+    if(state.locked || state.hintActive || isPlaying || state.demoRunning){ _idleSince = 0; return; }
     if(_away()){ _idleSince = 0; return; }   /* [HI03] QA 2026-12-15 BUG_13: another tab is not "idle on this page" */
     /* [HI03] QA 2026-12-14 BUG_07 case 3 / BUG_09 case 3: no reminder while the child is holding a card */
     if(document.querySelector(".dragging")){ _idleSince = 0; return; }
     if(!_idleSince){ _idleSince = Date.now(); return; }
-    if(Date.now() - _idleSince < ms) return;
+    /* QA 2026-12-16: the 12 s count from the END of the voice, also while words are still lighting up after it (state.revealing) - it only does not fire during one */
+    if(Date.now() - _idleSince < ms || state.revealing) return;
     // [27f] ONE reminder, then done for this slide. Mark spent and stop the ticker BEFORE speaking,
     // so a pointerdown arriving during the replay cannot re-arm it.
     /* [r150] Yasir: "the VO replays only 1 time - it should play after each 7 seconds, not just once, if the
@@ -13430,7 +13434,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         state.idleReplay = ()=>{ const nh = document.getElementById("nudgeHand");
           if(cc && !(nh && nh.classList.contains("show")) && typeof handOnAnswer === "function")
             handOnAnswer(wordOf(correctIdx) || cc.el, slide);
-          if(!h3Said){ h3Said = true; sayOpt(A(slide, "hint3") || A(slide, "hint2") || A(slide, "hint") || A(slide, "try_again"), ()=>{}); }
+          if(!isPlaying){ /* QA 2026-12-16 «ideal infinite loop ... 12 second baad VO aaye jis screen mai»: 12 s, every idle */ sayOpt(A(slide, "hint3") || A(slide, "hint2") || A(slide, "hint") || A(slide, "try_again"), ()=>{}); }
           return true; };
       };
 
@@ -13762,7 +13766,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
         state.idleReplay = ()=>{ const nh = document.getElementById("nudgeHand");
           if(tile.isConnected && !tile.classList.contains("snapped") && !(nh && nh.classList.contains("show")))
             withHand3(()=> train.nudgeTo(want, tile, slide));
-          if(!h3Said && tile.isConnected && !tile.classList.contains("snapped")){ h3Said = true;
+          if(!isPlaying && tile.isConnected && !tile.classList.contains("snapped")){   /* QA 2026-12-16 «ideal infinite loop ... 12 second baad VO aaye jis screen mai»: 12 s, every idle */
             sayOpt(clip(tile.dataset.h3) || A(slide, "hint3") || A(slide, "hint2") || A(slide, "hint") || A(slide, "try_again"), ()=>{}); }
           return true; };
       };
@@ -15696,6 +15700,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
                 withHand3(()=> train.nudgeTo(at, (want >= 0 ? from : null), slide,
                                              (want >= 0 ? bl : null)));
               if(from && want >= 0) from.addEventListener("pointerdown", wbDemoStop, { capture:true, once:true });
+              tray.addEventListener("pointerdown", wbDemoStop, { capture:true, once:true });   /* BUG_10 retest: ANY card picked up ends the ghost */
               if(bl && want >= 0) bl.classList.add("wb-pulse");
               if(from && from !== tile) from.classList.add("wb-callout");
               /* user 2026-12-07: the right letter card lights (orange) and stays lit while it is carried up */
@@ -15712,7 +15717,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
                   if(!from.isConnected || from.classList.contains("snapped")){ state.idleReplay = null; return false; }
                   const nh = document.getElementById("nudgeHand");
                   if(!(nh && nh.classList.contains("show"))) wbHand(from, bl);
-                  if(!h3Said){ h3Said = true; sayOpt(h3src, ()=>{}); }
+                  if(!isPlaying){ sayOpt(h3src, ()=>{}); }   /* QA 2026-12-16 «ideal infinite loop ... 12 second baad VO aaye jis screen mai»: 12 s, every idle */
                   return true; };
               }
             }
@@ -15974,7 +15979,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
     mic.setAttribute("aria-label", "बोलिए"); mic.innerHTML = MIC_CHIP_SVG;
     anchor.appendChild(mic);
     let idleT = 0, over = false;
-    const arm = ()=>{ clearTimeout(idleT); idleT = setTimeout(remind, 13000); };
+    const arm = ()=>{ clearTimeout(idleT); idleT = setTimeout(remind, 12000); };   /* QA 2026-12-16 «ideal infinite loop ... 12 second baad VO aaye jis screen mai»: 12 s, every idle */
     const remind = ()=>{ if(over || !live() || !mic.isConnected) return;
       if(typeof _away === "function" && _away()){ arm(); return; }   /* QA 2026-12-15 BUG_13: not while the tab is away */
       if(typeof pointNudgeAt === "function") pointNudgeAt(mic);
@@ -16018,7 +16023,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
                  && !(typeof isPlaying !== "undefined" && isPlaying) && !state.locked);
       if(!ok || (typeof _away === "function" && _away())){ quietSince = 0; return; }   /* BUG_13: a hidden tab is not idle */
       if(!quietSince){ quietSince = performance.now(); return; }
-      if(performance.now() - quietSince < 10000) return;
+      if(performance.now() - quietSince < 12000) return;   /* QA 2026-12-16 «ideal infinite loop ... 12 second baad VO aaye jis screen mai»: 12 s, every idle */
       quietSince = 0;
       const at = state.idx;
       if(typeof pointNudgeAt === "function") pointNudgeAt(nb);
@@ -16032,8 +16037,10 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
     window.__hi03NavSay = ()=>{
       const nb = document.getElementById("navBtn"), b = document.body;
       if(!nb || !nb.classList.contains("active")) return false;
-      nudgeAt = state.idx; b.classList.add("hi03-navnudge");
-      if(typeof pointNudgeAt === "function") pointNudgeAt(nb);
+      /* QA 2026-12-16 (checklist) «T1 m jb speaker tap krte h to NEXT BUTTON ko grey krde» + «jab speaker grey out ho to
+         hand nudge b gayab ho jae»: on the speaker the line plays with आगे GREY (no hi03-navnudge) and NO hand */
+      b.classList.remove("hi03-navnudge");
+      if(typeof stopNudge === "function") stopNudge();
       say(clip("vo_nav_nudge"), ()=>{});
       return true;
     };
@@ -16213,7 +16220,7 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
           if(isPlaying || document.body.classList.contains("hi03-vo") || (typeof _away === "function" && _away())){ armIdle(); return; }
           /* QA 2026-12-14 BUG_02: the cards already pulse - no hand here, the line only */
           say(A(slide, "tap"), ()=> armIdle());
-        }, 10000); };
+        }, 12000); };   /* QA 2026-12-16 «ideal infinite loop ... 12 second baad VO aaye jis screen mai»: 12 s, every idle */
       cards.forEach((el, i)=>{
         el.onclick = ()=>{
           if(!open || !alive()) return;
@@ -16448,11 +16455,11 @@ SlideModules.MATCH_VACHAN_PAIRS    = SlideModules.MATCH_GENDER_PAIRS;
       let ri = 0, ti = 0, tries = 0, busy = true, turn = null, sides = null;
       const R = ()=> rounds[ri];
       let idleTimer, guideSpeech = 0;
-      const armReminder = (delay=10000)=>{
+      const armReminder = (delay=12000)=>{   /* QA 2026-12-16 «ideal infinite loop ... 12 second baad VO aaye jis screen mai»: 12 s, every idle */
         clearTimeout(idleTimer);
         idleTimer = setTimeout(()=>{
           if(!alive() || finished || busy) return;
-          if(isPlaying || window.__lessonPaused){ armReminder(1200); return; }
+          if(isPlaying || window.__lessonPaused || document.hidden){ armReminder(1200); return; }
           sayWithLeaf(clip(R().again));
         }, delay);
       };
